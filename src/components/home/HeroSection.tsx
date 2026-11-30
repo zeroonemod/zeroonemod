@@ -1,6 +1,5 @@
 import { Globe } from 'lucide-react';
 import { ButtonLink, buttonClasses } from '@/components/ui/Button';
-import { UploadCard } from '@/components/home/UploadCard';
 
 export function HeroSection() {
   return (
@@ -36,10 +35,6 @@ export function HeroSection() {
           <a href="#services" className={buttonClasses('secondary', 'lg', 'w-full sm:w-auto')}>
             Explore our services
           </a>
-        </div>
-
-        <div id="upload" className="mt-8 flex w-full justify-center scroll-mt-24">
-          <UploadCard />
         </div>
       </div>
     </section>

@@ -1,48 +1,36 @@
-import { Cog, RotateCcw, TriangleAlert, Gauge } from 'lucide-react';
 import { ContentPage, NoticeCard, SubmitCta } from '@/components/content/ContentPage';
-import { ServiceGrid, type ServiceItem } from '@/components/content/ServiceList';
+import { NumberedServiceGrid, type NumberedService } from '@/components/content/ServiceList';
 
-const SERVICES: ServiceItem[] = [
+// Services and wording as agreed on 2026-11-30.
+const SERVICES: NumberedService[] = [
   {
-    icon: Cog,
-    title: 'TCU calibration',
-    description:
-      'Transmission control file adjustments for smoother, more consistent shifting on supported automatic gearboxes.',
-    items: ['Shift point adjustments', 'Shift firmness and timing', 'Torque limit review'],
+    title: 'TCU Performance Calibration',
+    description: 'Transmission calibration to improve shift performance and match the gearbox to the engine’s torque output.',
   },
-  {
-    icon: Gauge,
-    title: 'Supported TCU modifications',
-    description:
-      'Software changes to supported transmission control units, planned against your file and the gearbox fitted to your vehicle.',
-    items: ['Launch control strategy changes', 'Clutch engagement parameters', 'Converter lock-up behaviour'],
-  },
-  {
-    icon: RotateCcw,
-    title: 'Original file restoration',
-    description:
-      'Return the gearbox software to its factory calibration using the original file we stored when your job started.',
-    items: ['Restore from your stored original', 'Identification check before return'],
-  },
-  {
-    icon: TriangleAlert,
-    title: 'DTC off on request',
-    description:
-      'Selected diagnostic trouble codes switched off in the TCU software on request, where the file supports it. We confirm which codes can be removed after reviewing your file.',
-    items: ['Individual fault codes on request', 'Checked against your original file'],
-  },
+  { title: 'Restore to Original', description: 'Restore modified TCU software to its original factory configuration.' },
+  { title: 'Shift Strategy Optimization', description: 'Adjustment of supported shift points, shift response and transmission driving modes.' },
+  { title: 'Launch Control Calibration', description: 'Launch-control calibration for compatible transmission applications.' },
 ];
+
+const CUSTOM = {
+  title: 'Custom TCU file editing',
+  description:
+    'Have a specific transmission calibration requirement? Tell us what you need. We will review your request and assess technical compatibility.',
+};
 
 export function TcuServicesPage() {
   return (
     <ContentPage
-      label="TCU services"
+      label="ZEROONEMOD – TCU file services"
       title="TCU File Services"
-      intro="Remote file services for transmission control units. Every gearbox file is reviewed against its original calibration, and changes are limited to what the transmission supports."
-      description="TCU file services from ZEROONEMOD: transmission calibration, supported TCU modifications, original file restoration and DTC off on request."
+      intro="Professional transmission calibration and file editing for passenger vehicles."
+      description="TCU file services from ZEROONEMOD: TCU performance calibration, restore to original, shift strategy optimization, launch control calibration and custom TCU file editing."
       floatingSubmit
     >
-      <ServiceGrid services={SERVICES} />
+      <section className="flex flex-col gap-6">
+        <h2 className="eyebrow">TCU file services</h2>
+        <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
+      </section>
       <NoticeCard>
         Transmission support depends on the gearbox type, its control unit and software version. Compatibility and
         availability depend on the TCU, the vehicle and the original file. Not every

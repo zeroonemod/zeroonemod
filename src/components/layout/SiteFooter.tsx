@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, type LucideProps } from 'lucide-react';
+import { Facebook, Instagram, MapPin, type LucideProps } from 'lucide-react';
 import { FOOTER_LEGAL_LINKS, FOOTER_NAV_COLUMNS } from '@/lib/navigation';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import { useSocialLinks, whatsappLink } from '@/lib/socialLinks';
@@ -83,6 +83,10 @@ export function SiteFooter() {
               );
             })}
           </ul>
+          <p className="mt-1 flex items-center gap-2 text-sm text-neutral-300">
+            <MapPin className="h-4 w-4 shrink-0 text-brand-500" aria-hidden="true" />
+            Barcelona, Spain
+          </p>
         </div>
       </div>
 

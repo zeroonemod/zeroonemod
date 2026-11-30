@@ -26,10 +26,7 @@ export function TcuServicesPage() {
       intro="Professional transmission calibration and file editing for passenger vehicles."
       description="TCU file services from ZEROONEMOD: TCU performance calibration, restore to original, shift strategy optimization, launch control calibration and custom TCU file editing."
     >
-      <section className="flex flex-col gap-6">
-        <h2 className="eyebrow">TCU file services</h2>
-        <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
-      </section>
+      <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
       <NoticeCard>
         Transmission support depends on the gearbox type, its control unit and software version. Compatibility and
         availability depend on the TCU, the vehicle and the original file. Not every

@@ -99,6 +99,15 @@ function validateReview(form: WizardForm, errors: FormErrors) {
   if (!form.privacyConsent) errors.privacyConsent = 'You must accept the privacy terms to submit.';
 }
 
+/** "Create account" tab on the login page: the same details and password as the wizard's account path. */
+export function validateNewAccount(form: WizardForm): FormErrors {
+  const errors: FormErrors = {};
+  validateAbout(form, errors);
+  validatePassword(form, errors);
+  if (!form.privacyConsent) errors.privacyConsent = 'Please accept the privacy terms to create your account.';
+  return errors;
+}
+
 /** guest: contact only. new_account: details and a password. signed_in: details from the profile. */
 export type SubmitMode = 'guest' | 'new_account' | 'signed_in';
 

@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { LoadingState } from '@/components/ui/LoadingState';
 import { useAuth } from '@/features/auth/useAuth';
@@ -12,13 +12,20 @@ export function SubmitPage() {
     description: 'Submit your original ECU or TCU file with vehicle and control unit details for individual review.',
   });
   const { status } = useAuth();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   // Visitors choose guest or account first. Logged-in customers go straight to the wizard.
   const mode = status === 'signed_in' ? 'account' : params.get('as');
-  const choose = (next: 'guest' | 'account' | null) => {
-    setParams(next ? { as: next } : {});
+  const chooseGuest = () => {
+    setParams({ as: 'guest' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  // Account path: log in or create the account first, then come back here signed in (attached files are kept).
+  const chooseAccount = () => navigate('/login', { state: { from: '/submit' } });
+
+  if (status !== 'loading' && mode === 'account' && status !== 'signed_in') {
+    return <Navigate to="/login" replace state={{ from: '/submit' }} />;
+  }
 
   return (
     <PageLayout>
@@ -34,7 +41,7 @@ export function SubmitPage() {
         ) : mode === 'guest' ? (
           <SubmitWizard guest />
         ) : (
-          <SubmitChoice onGuest={() => choose('guest')} onAccount={() => choose('account')} />
+          <SubmitChoice onGuest={chooseGuest} onAccount={chooseAccount} />
         )}
       </section>
     </PageLayout>

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Paperclip } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -34,13 +33,6 @@ export function SubmitChoice({ onGuest, onAccount }: SubmitChoiceProps) {
       </div>
 
       <p className="text-sm leading-[1.5] text-neutral-400">Submit your file without creating an account. Our team will review your request and contact you with the next steps.</p>
-
-      <p className="border-t border-white/[0.08] pt-5 text-xs text-neutral-500">
-        Already have an account?{' '}
-        <Link to="/login" state={{ from: '/submit' }} className="text-neutral-300 underline underline-offset-4 hover:text-white">
-          Log in
-        </Link>
-      </p>
     </Card>
   );
 }

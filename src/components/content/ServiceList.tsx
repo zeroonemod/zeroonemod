@@ -30,9 +30,9 @@ export function NumberedServiceGrid({ services, custom }: { services: NumberedSe
           <li key={service.title} className="min-w-0">
             <Card padding="sm" className="flex h-full flex-col gap-2">
               <span className="font-mono text-xs font-semibold text-brand-400">{String(index + 1).padStart(2, '0')}</span>
-              <h2 id={service.id} className="scroll-mt-40 text-base font-semibold leading-snug text-white">
+              <h3 id={service.id} className="scroll-mt-40 text-base font-semibold leading-snug text-white">
                 {service.title}
-              </h2>
+              </h3>
               <p className="text-sm leading-[1.5] text-neutral-400">{service.description}</p>
             </Card>
           </li>
@@ -41,10 +41,10 @@ export function NumberedServiceGrid({ services, custom }: { services: NumberedSe
       {custom && (
         <div className="flex flex-col gap-3 rounded-2xl border border-brand-500/50 bg-brand-500/[0.06] p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2.5 text-base font-bold uppercase tracking-wide text-white">
+            <h3 className="flex items-center gap-2.5 text-base font-bold uppercase tracking-wide text-white">
               <Wrench className="h-5 w-5 text-brand-500" aria-hidden="true" />
               {custom.title}
-            </h2>
+            </h3>
             <span className="rounded-full border border-brand-500/50 px-2.5 py-0.5 text-xs font-semibold text-brand-400">Custom</span>
           </div>
           <p className="text-sm leading-[1.5] text-neutral-300">{custom.description}</p>

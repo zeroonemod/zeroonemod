@@ -1,10 +1,11 @@
+import { useEffect } from 'react';
 import { controlClass, Field, TextInput } from '@/components/ui/FormField';
 import { RadioCards } from '@/components/ui/RadioCards';
 import { CHEVRON, SelectInput } from '@/components/ui/Select';
 import { EcuStep } from '@/features/submission/steps/EcuStep';
 import {
   FUEL_OPTIONS,
-  GEARBOX_OPTIONS,
+  gearboxOptionsFor,
   POWER_UNITS,
   type GearboxType,
   type PowerUnit,
@@ -20,6 +21,13 @@ interface VehicleStepProps extends StepProps {
 
 export function VehicleStep({ previousVehicles = [], onApplyVehicle, ...props }: VehicleStepProps) {
   const { form, errors, update } = props;
+  const gearboxOptions = gearboxOptionsFor(form.fileType);
+
+  // Switching to ECU (or reusing a TCU vehicle) can leave a detailed gearbox type the list no longer shows.
+  useEffect(() => {
+    if (form.gearboxType && !gearboxOptions.some((option) => option.value === form.gearboxType)) update('gearboxType', '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.fileType, form.gearboxType]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -142,7 +150,7 @@ export function VehicleStep({ previousVehicles = [], onApplyVehicle, ...props }:
           id="gearboxType"
           label="Gearbox type"
           placeholder="Select gearbox type"
-          options={GEARBOX_OPTIONS}
+          options={gearboxOptions}
           value={form.gearboxType}
           onChange={(event) => update('gearboxType', event.target.value as GearboxType)}
           error={errors.gearboxType}

@@ -26,6 +26,11 @@ export const GEARBOX_OPTIONS: { value: GearboxType; label: string }[] = [
   { value: 'other', label: 'Other' },
 ];
 
+/** ECU jobs only need manual or automatic; TCU jobs keep the detailed list. */
+export function gearboxOptionsFor(fileType: FileType | ''): { value: GearboxType; label: string }[] {
+  return fileType === 'TCU' ? GEARBOX_OPTIONS : GEARBOX_OPTIONS.filter((option) => option.value === 'manual' || option.value === 'automatic');
+}
+
 export const POWER_UNITS = ['HP', 'kW'] as const;
 export type PowerUnit = (typeof POWER_UNITS)[number];
 

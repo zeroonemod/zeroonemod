@@ -1,48 +1,40 @@
-import { Cpu, Gauge, RotateCcw, Wind } from 'lucide-react';
 import { ContentPage, NoticeCard, SubmitCta } from '@/components/content/ContentPage';
-import { ServiceGrid, type ServiceItem } from '@/components/content/ServiceList';
+import { NumberedServiceGrid, type NumberedService } from '@/components/content/ServiceList';
 
-const SERVICES: ServiceItem[] = [
-  {
-    icon: Gauge,
-    id: 'stage-1',
-    title: 'Stage 1 calibration',
-    description:
-      'Engine control file adjustments focused on a smoother, more responsive delivery within the limits of your engine and standard components.',
-    items: ['Torque and power map review', 'Boost and fuelling adjustments', 'Throttle response tuning'],
-  },
-  {
-    icon: RotateCcw,
-    title: 'Original file restoration',
-    description:
-      'Return to the factory calibration when you need it, for servicing, warranty visits or resale. Your original file is stored and kept available for this purpose.',
-    items: ['Restore from your stored original', 'Checksum and identification check'],
-  },
-  {
-    icon: Cpu,
-    title: 'Supported ECU modifications',
-    description:
-      'Software changes to supported engine control units, planned individually against the file you send us and the vehicle it is fitted to.',
-    items: ['Limiter and rev range changes', 'Speed limiter adjustments', 'Component-specific parameter changes'],
-  },
-  {
-    icon: Wind,
-    title: 'Emissions-related',
-    description:
-      'Software-side adjustments to emissions systems where they are supported for the specific ECU. Availability depends on the file and local regulations.',
-    items: ['DPF and particulate filter strategies', 'AdBlue and SCR strategies', 'EGR strategy adjustments', 'DTC off on request'],
-  },
+const SERVICES: NumberedService[] = [
+  { id: 'stage-1', title: 'Stage 1 Calibration', description: 'Engine performance calibration for improved power and torque.' },
+  { title: 'Restore to Original', description: 'Restore modified ECU software to its original factory configuration.' },
+  { title: 'DTC Solutions', description: 'Software corrections for supported diagnostic fault-code issues.' },
+  { title: 'AdBlue / SCR Corrections', description: 'Software-related diagnosis and correction of SCR system issues.' },
+  { title: 'EGR Corrections', description: 'Software-related diagnosis and correction of EGR system issues.' },
+  { title: 'DPF / FAP Corrections', description: 'Software-related diagnosis and correction of particulate-filter issues.' },
+  { title: 'VMAX Adjustment', description: 'Adjustment of supported electronic vehicle speed-limit settings.' },
+  { title: 'GPF / OPF Corrections', description: 'Software-related diagnosis and correction of petrol particulate-filter issues.' },
+  { title: 'NOx System Corrections', description: 'Supported software-related corrections for NOx system faults.' },
+  { title: 'Lambda / O2 Sensor Corrections', description: 'Supported software-related corrections for oxygen-sensor faults.' },
+  { title: 'EVAP System Corrections', description: 'Supported software-related corrections for evaporative-emission system faults.' },
+  { title: 'Pops & Bangs', description: 'Exhaust overrun sound calibration for compatible petrol engines.' },
+  { title: 'Launch Control', description: 'Launch-control calibration for compatible ECU applications.' },
+  { title: 'Hardcut / Popcorn', description: 'Rev-limiter behaviour calibration for supported applications.' },
+  { title: 'Start/Stop Adjustment', description: 'Supported adjustments to automatic engine start/stop behaviour.' },
+  { title: 'Exhaust Flap Control', description: 'Software adjustments for compatible exhaust flap systems.' },
 ];
+
+const CUSTOM = {
+  title: 'Custom file editing',
+  description:
+    'Have a specific ECU modification or calibration requirement? Tell us what you need. We will review your request and assess technical compatibility.',
+};
 
 export function EcuServicesPage() {
   return (
     <ContentPage
       label="ECU services"
       title="ECU File Services"
-      intro="Remote file services for engine control units. Each request starts with your original file, is reviewed individually, and returns with a clear description of what has changed."
-      description="ECU file services from ZEROONEMOD: Stage 1 calibration, original file restoration, supported ECU modifications and emissions-related services."
+      intro="Professional ECU calibration and file editing for passenger vehicles."
+      description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, AdBlue/SCR, EGR, DPF/FAP, GPF/OPF, VMAX, pops & bangs, launch control and custom file editing."
     >
-      <ServiceGrid services={SERVICES} />
+      <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
       <NoticeCard>
         Not every ECU, software version or vehicle is supported. Compatibility and availability depend on the ECU,
         the vehicle and the original file, including the control unit software and its hardware condition. We confirm what is possible after reviewing your file. Modified files

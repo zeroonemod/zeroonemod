@@ -37,7 +37,6 @@ export function EcuServicesPage() {
       title="ECU File Services"
       intro="Professional ECU calibration and file editing for passenger vehicles."
       description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, AdBlue/SCR, EGR, DPF/FAP, GPF/OPF, NOx, lambda, pops & bangs, launch control, VMAX and custom file editing."
-      floatingSubmit
     >
       <section className="flex flex-col gap-6">
         <h2 className="eyebrow">Popular ECU file services</h2>

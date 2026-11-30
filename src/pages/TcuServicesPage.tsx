@@ -25,7 +25,6 @@ export function TcuServicesPage() {
       title="TCU File Services"
       intro="Professional transmission calibration and file editing for passenger vehicles."
       description="TCU file services from ZEROONEMOD: TCU performance calibration, restore to original, shift strategy optimization, launch control calibration and custom TCU file editing."
-      floatingSubmit
     >
       <section className="flex flex-col gap-6">
         <h2 className="eyebrow">TCU file services</h2>

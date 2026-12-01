@@ -370,6 +370,7 @@ const EVENT_LABELS: Record<string, (details: Record<string, unknown>) => string>
   messages_deleted: (d) => `Conversation deleted (${d.count} message${d.count === 1 ? '' : 's'})`,
   quotation_sent: (d) => `Quotation sent: ${formatMoney(Number(d.amount), String(d.currency ?? 'EUR'))}`,
   payment_link_updated: (d) => (d.set ? 'Payment link saved' : 'Payment link removed'),
+  stripe_link_created: (d) => `Stripe payment link created: ${formatMoney(Number(d.amount), String(d.currency ?? 'EUR'))}`,
   marked_paid: (d) =>
     `Marked as paid: ${formatMoney(Number(d.amount), String(d.currency ?? 'EUR'))} · ${PAYMENT_METHOD_LABELS[String(d.method)] ?? d.method}${d.provider ? ` (${d.provider})` : ''}`,
   file_uploaded: (d) => `File uploaded (${d.kind}): ${d.file}`,

@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Check, Copy, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
 import { NoticeLine, type Notice } from '@/components/ui/Alert';
 import { Button, buttonClasses } from '@/components/ui/Button';
@@ -15,7 +15,7 @@ import {
   customerName,
   PAYMENT_METHOD_LABELS,
   PAYMENT_METHODS,
-  vehicleLabel,
+  type JobEventRow,
   type JobFileRow,
   type JobRow,
   type PaymentMethod,
@@ -24,6 +24,8 @@ import {
 interface JobWorkflowPanelProps {
   job: JobRow;
   completed: JobFileRow[];
+  /** Activity log, used to know the amount of the payment link that was sent. */
+  events: JobEventRow[];
   onChanged: () => void;
 }
 
@@ -34,7 +36,7 @@ type StepState = 'done' | 'current' | 'next';
  * Only the current step shows its controls; finished steps collapse into one line.
  * The status follows automatically (price → Quotation Sent, paid → In Progress, sent → Delivered).
  */
-export function JobWorkflowPanel({ job, completed, onChanged }: JobWorkflowPanelProps) {
+export function JobWorkflowPanel({ job, completed, events, onChanged }: JobWorkflowPanelProps) {
   const priced = job.quote_amount !== null;
   const paid = job.payment_status === 'paid';
   const delivered = job.status === 'Delivered';
@@ -55,7 +57,7 @@ export function JobWorkflowPanel({ job, completed, onChanged }: JobWorkflowPanel
           state={payState}
           summary={paid ? `Paid${job.paid_at ? ` ${formatDate(job.paid_at)}` : ''}${job.payment_method ? ` · ${PAYMENT_METHOD_LABELS[job.payment_method]}` : ''}` : undefined}
         >
-          <PaymentStep job={job} onChanged={onChanged} />
+          <PaymentStep job={job} events={events} onChanged={onChanged} />
         </Step>
         <Step
           number={3}
@@ -185,31 +187,77 @@ function PriceStep({ job, onChanged }: { job: JobRow; onChanged: () => void }) {
 
 /* ------------------------------------------------------------------ payment */
 
-function paymentRequestText(job: JobRow) {
-  const name = job.customer_first_name ? ` ${job.customer_first_name}` : '';
-  const vehicle = job.vehicle_make ? ` (${vehicleLabel(job)})` : '';
-  const price = formatMoney(job.quote_amount ?? 0, job.quote_currency);
-  return {
-    subject: `ZEROONEMOD ${job.reference}: payment request ${price}`,
-    body: `Hello${name},\n\nThe price for your file ${job.reference}${vehicle} is ${price}.\n\nPayment details:\n\n\nAs soon as the payment is received, we complete your file and send it to you.\n\nKind regards,\nZEROONEMOD`,
-  };
+/** Amount of the newest Stripe link, from the activity log, to warn when the price changed after it was sent. */
+function latestLinkAmount(events: JobEventRow[]): number | null {
+  const event = events.find((item) => item.action === 'stripe_link_created');
+  const amount = Number((event?.details as { amount?: unknown } | undefined)?.amount);
+  return Number.isFinite(amount) ? amount : null;
 }
 
-function PaymentStep({ job, onChanged }: { job: JobRow; onChanged: () => void }) {
+/** Result of the last link creation, kept across the panel refresh that follows it. */
+const pendingNotice = new Map<string, Notice>();
+
+function PaymentStep({ job, events, onChanged }: { job: JobRow; events: JobEventRow[]; onChanged: () => void }) {
   const [method, setMethod] = useState<PaymentMethod>(job.payment_method ?? 'bank_transfer');
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<Notice>(null);
+  const [busy, setBusy] = useState<'link' | 'email' | 'paid' | null>(null);
+  const [notice, setNotice] = useState<Notice>(() => pendingNotice.get(job.id) ?? null);
+  useEffect(() => {
+    // Shown once: clear it a moment after the refreshed panel has picked it up.
+    const timer = window.setTimeout(() => pendingNotice.delete(job.id), 2000);
+    return () => window.clearTimeout(timer);
+  }, [job.id]);
   const email = job.customer_email;
   const phone = job.customer_phone;
-  const { subject, body } = paymentRequestText(job);
   const price = formatMoney(job.quote_amount ?? 0, job.quote_currency);
+  const link = job.payment_link;
+  const linkAmount = latestLinkAmount(events);
+  const outdated = Boolean(link) && linkAmount !== null && linkAmount !== Number(job.quote_amount);
+  const name = job.customer_first_name ? ` ${job.customer_first_name}` : '';
+  const whatsappText = link ? `Hello${name}, the price for your file ${job.reference} is ${price}. You can pay securely by card or PayPal here: ${link}` : '';
 
-  const copy = async () => {
-    setNotice((await copyText(`${subject}\n\n${body}`)) ? { tone: 'success', text: 'Payment request copied.' } : { tone: 'error', text: 'Could not copy. Please try again.' });
+  const emailLink = async (): Promise<Notice> => {
+    if (!email) return { tone: 'success', text: 'Payment link ready. This customer has no email: send it by WhatsApp or copy it.' };
+    const result = await callFunction<{ sent?: boolean }>('notify', { jobId: job.id, event: 'payment_link' });
+    return result.sent
+      ? { tone: 'success', text: `Payment link emailed to ${email}.` }
+      : { tone: 'error', text: 'The link is ready but the email was not sent. Copy the link or use WhatsApp.' };
+  };
+
+  const createLink = async () => {
+    setBusy('link');
+    setNotice(null);
+    try {
+      await callFunction('stripe-payment-link', { jobId: job.id });
+      const result = await emailLink();
+      pendingNotice.set(job.id, result);
+      setNotice(result);
+      onChanged();
+    } catch (error) {
+      setNotice({ tone: 'error', text: errorMessage(error) });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const resend = async () => {
+    setBusy('email');
+    setNotice(null);
+    try {
+      setNotice(await emailLink());
+    } catch (error) {
+      setNotice({ tone: 'error', text: errorMessage(error) });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const copyLink = async () => {
+    if (!link) return;
+    setNotice((await copyText(link)) ? { tone: 'success', text: 'Payment link copied.' } : { tone: 'error', text: 'Could not copy. Please try again.' });
   };
 
   const markPaid = async () => {
-    setBusy(true);
+    setBusy('paid');
     setNotice(null);
     try {
       await runRpc('admin_mark_paid', {
@@ -224,63 +272,90 @@ function PaymentStep({ job, onChanged }: { job: JobRow; onChanged: () => void })
     } catch (error) {
       setNotice({ tone: 'error', text: errorMessage(error) });
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3">
-        <p className="text-xs leading-relaxed text-neutral-400">Send the payment request to the customer. The email opens ready to send; add your payment details.</p>
-        <div className="flex flex-wrap gap-2">
-          {email && (
-            <a href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`} className={buttonClasses('secondary', 'sm')}>
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              Email customer
-            </a>
+      {!link || outdated ? (
+        <div className="flex flex-col gap-3">
+          {outdated && (
+            <p className="rounded-lg border border-brand-500/40 bg-brand-500/[0.06] px-3 py-2 text-xs leading-relaxed text-neutral-200">
+              The current link is for {formatMoney(linkAmount ?? 0, job.quote_currency)}, but the price is now {price}. Create a new link: the old one stops working.
+            </p>
           )}
-          {phone && (
-            <a
-              href={`https://wa.me/${phone.replace(/\D/g, '').replace(/^00/, '')}?text=${encodeURIComponent(body)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses('secondary', 'sm')}
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              WhatsApp
-            </a>
-          )}
-          <Button variant="secondary" size="sm" onClick={copy}>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            Copy text
+          <Button onClick={createLink} disabled={busy !== null} className="w-full sm:w-auto sm:self-start">
+            {busy === 'link' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
+            {email ? `Send payment link · ${price}` : `Create payment link · ${price}`}
           </Button>
+          <p className="text-xs leading-relaxed text-neutral-500">
+            Creates a secure Stripe page for {price} (card, PayPal, Apple Pay, Google Pay){email ? ` and emails it to ${email}` : ''}. The job turns Paid by itself when the customer pays, and Stripe emails the invoice.
+          </p>
         </div>
-      </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-neutral-200">
+            Payment link sent for <span className="font-semibold text-white">{price}</span>. Waiting for the customer to pay.
+          </p>
+          <p className="truncate rounded-lg border border-white/10 bg-surface-sunken px-3 py-2 font-mono text-xs text-neutral-400" title={link}>
+            {link}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" size="sm" onClick={copyLink}>
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              Copy link
+            </Button>
+            {phone && (
+              <a
+                href={`https://wa.me/${phone.replace(/\D/g, '').replace(/^00/, '')}?text=${encodeURIComponent(whatsappText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses('secondary', 'sm')}
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                WhatsApp
+              </a>
+            )}
+            {email && (
+              <Button variant="secondary" size="sm" onClick={resend} disabled={busy !== null}>
+                {busy === 'email' ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Mail className="h-3.5 w-3.5" aria-hidden="true" />}
+                Email again
+              </Button>
+            )}
+          </div>
+          <p className="text-xs text-neutral-500">The job turns Paid by itself when the customer pays.</p>
+        </div>
+      )}
 
-      <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-5 sm:flex-row sm:items-end">
-        <div className="sm:w-48">
-          <SelectInput id="paid-method" label="Paid by" value={method} onChange={(event) => setMethod(event.target.value as PaymentMethod)} options={PAYMENT_METHODS} />
-        </div>
-        <ConfirmButton
-          variant="primary"
-          size="md"
-          busy={busy}
-          message={`Mark ${job.reference} as paid: ${price}, ${PAYMENT_METHOD_LABELS[method]}?`}
-          confirmLabel="Yes, mark as paid"
-          onConfirm={markPaid}
-        >
-          <Check className="h-4 w-4" aria-hidden="true" />
-          Mark as paid · {price}
-        </ConfirmButton>
-      </div>
       <NoticeLine notice={notice} />
+
+      <details className="border-t border-white/[0.06] pt-4">
+        <summary className="cursor-pointer list-none text-sm text-neutral-400 underline underline-offset-4 hover:text-white">Paid another way? (bank transfer, partner)</summary>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="sm:w-48">
+            <SelectInput id="paid-method" label="Paid by" value={method} onChange={(event) => setMethod(event.target.value as PaymentMethod)} options={PAYMENT_METHODS} />
+          </div>
+          <ConfirmButton
+            variant="secondary"
+            size="md"
+            busy={busy === 'paid'}
+            message={`Mark ${job.reference} as paid: ${price}, ${PAYMENT_METHOD_LABELS[method]}?`}
+            confirmLabel="Yes, mark as paid"
+            onConfirm={markPaid}
+          >
+            <Check className="h-4 w-4" aria-hidden="true" />
+            Mark as paid · {price}
+          </ConfirmButton>
+        </div>
+      </details>
     </div>
   );
 }
 
 /* ----------------------------------------------------------------- delivery */
 
-function DeliveryStep({ job, completed, onChanged }: JobWorkflowPanelProps) {
+function DeliveryStep({ job, completed, onChanged }: Omit<JobWorkflowPanelProps, 'events'>) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const hasFile = completed.length > 0;

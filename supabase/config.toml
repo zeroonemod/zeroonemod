@@ -23,3 +23,6 @@ verify_jwt = false
 
 [functions.create-account]
 verify_jwt = false
+
+[functions.stripe-payment-link]
+verify_jwt = false

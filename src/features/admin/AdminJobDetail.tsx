@@ -114,7 +114,7 @@ export function AdminJobDetail() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-6">
           {isAdmin ? (
-            <JobWorkflowPanel key={`flow-${version}`} job={job} completed={files.filter((f) => f.kind === 'completed')} onChanged={onChanged} />
+            <JobWorkflowPanel key={`flow-${version}`} job={job} completed={files.filter((f) => f.kind === 'completed')} events={events} onChanged={onChanged} />
           ) : (
             <StatusPanel key={`status-${version}`} job={job} onChanged={onChanged} />
           )}

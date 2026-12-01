@@ -60,7 +60,7 @@ export function GuestRequestDetail({ job, files, notes, events, payments, onChan
         </div>
         <div className="flex min-w-0 flex-col gap-6">
           {isAdmin ? (
-            <JobWorkflowPanel key={`flow-${job.updated_at}`} job={job} completed={files.filter((f) => f.kind === 'completed')} onChanged={onChanged} />
+            <JobWorkflowPanel key={`flow-${job.updated_at}`} job={job} completed={files.filter((f) => f.kind === 'completed')} events={events} onChanged={onChanged} />
           ) : (
             <StatusPanel key={`status-${job.updated_at}`} job={job} onChanged={onChanged} />
           )}

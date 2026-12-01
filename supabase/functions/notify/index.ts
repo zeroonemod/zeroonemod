@@ -147,15 +147,13 @@ Deno.serve(async (req) => {
           heading: 'Your payment link is ready',
           paragraphs: [
             hello,
-            hasAccount
-              ? 'You can now complete the payment from your account. The modified file is released once payment is confirmed.'
-              : 'You can now complete the payment with the button below. The modified file is released once payment is confirmed.',
+            'Your file has been reviewed and the price is ready. Pay securely with card or PayPal using the button below. We complete your file and send it to you as soon as the payment is confirmed. You receive the invoice by email after paying.',
           ],
           details: [
             ['Job reference', job.reference],
             ...(job.quote_amount !== null ? [['Price', formatMoney(Number(job.quote_amount), job.quote_currency)] as [string, string]] : []),
           ],
-          button: { label: 'Pay now', url: hasAccount ? jobUrl(job.reference) : job.payment_link },
+          button: { label: 'Pay now', url: job.payment_link },
         };
         break;
       case 'delivered':

@@ -15,6 +15,7 @@ function page<K extends string>(loader: () => Promise<Record<K, ComponentType>>,
 const SubmitPage = page(() => import('@/pages/SubmitPage'), 'SubmitPage');
 const AboutPage = page(() => import('@/pages/AboutPage'), 'AboutPage');
 const ContactPage = page(() => import('@/pages/ContactPage'), 'ContactPage');
+const PaymentCompletePage = page(() => import('@/pages/PaymentCompletePage'), 'PaymentCompletePage');
 const EcuServicesPage = page(() => import('@/pages/EcuServicesPage'), 'EcuServicesPage');
 const TcuServicesPage = page(() => import('@/pages/TcuServicesPage'), 'TcuServicesPage');
 const HowItWorksPage = page(() => import('@/pages/HowItWorksPage'), 'HowItWorksPage');
@@ -64,6 +65,7 @@ export default function App() {
               <Route path="/submit" element={<SubmitPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/payment-complete" element={<PaymentCompletePage />} />
               <Route path="/ecu-services" element={<EcuServicesPage />} />
               <Route path="/tcu-services" element={<TcuServicesPage />} />
               <Route path="/how-it-works" element={<HowItWorksPage />} />

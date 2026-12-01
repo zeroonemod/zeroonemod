@@ -54,7 +54,7 @@ export function SiteHeader() {
             Partner log in
           </Link>
           <Link to="/submit" className={buttonClasses('primary', 'sm', 'hidden whitespace-nowrap lg:inline-flex')}>
-            Submit a file
+            Submit File
           </Link>
           <button
             type="button"
@@ -92,7 +92,7 @@ export function SiteHeader() {
             </li>
             <li className="py-4">
               <Link to="/submit" onClick={closeMenu} className={buttonClasses('primary', 'lg', 'w-full')}>
-                Submit a file
+                Submit File
               </Link>
             </li>
           </ul>

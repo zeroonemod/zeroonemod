@@ -9,7 +9,7 @@ export function FinalCtaSection() {
           Start the guided form, add your original file and we will take it from there.
         </p>
         <ButtonLink to="/submit" size="lg">
-          Submit a file
+          Submit File
         </ButtonLink>
       </div>
     </section>

@@ -30,7 +30,7 @@ export function HeroSection() {
 
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
           <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">
-            Submit a file
+            Submit File
           </ButtonLink>
           <a href="#services" className={buttonClasses('secondary', 'lg', 'w-full sm:w-auto')}>
             Explore our services

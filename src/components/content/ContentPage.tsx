@@ -65,7 +65,7 @@ export function SubmitCta() {
   return (
     <div className="flex justify-center">
       <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">
-        Submit a file
+        Submit File
       </ButtonLink>
     </div>
   );

@@ -39,7 +39,7 @@ export function ContactPage() {
             </div>
           </Card>
           <p className="text-sm leading-[1.5] text-neutral-400">
-            For a file quotation, use Submit a file so we receive your vehicle and control unit details.
+            For a file quotation, use Submit File so we receive your vehicle and control unit details.
           </p>
         </aside>
         <ContactForm />

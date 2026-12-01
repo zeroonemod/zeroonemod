@@ -71,7 +71,7 @@ export function ContactForm() {
         <AnimatedCheck size="md" />
         <h2 className="text-2xl font-bold leading-[1.2]">Thank you, your message has been sent</h2>
         <p className="text-sm leading-[1.5] text-neutral-400">
-          We have received your message and will reply by email. For a file quotation, please use Submit a file so we
+          We have received your message and will reply by email. For a file quotation, please use Submit File so we
           receive your vehicle and control unit details.
         </p>
       </Card>

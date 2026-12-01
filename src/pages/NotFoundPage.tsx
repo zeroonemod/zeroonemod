@@ -14,7 +14,7 @@ export function NotFoundPage() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink to="/">Back to home</ButtonLink>
           <ButtonLink to="/submit" variant="secondary">
-            Submit a file
+            Submit File
           </ButtonLink>
         </div>
       </section>

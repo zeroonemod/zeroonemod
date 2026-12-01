@@ -49,12 +49,12 @@ export function FeatureCard({ icon: Icon, title, description }: FeatureCardProps
   );
 }
 
-export function NoticeCard({ children }: { children: ReactNode }) {
+export function NoticeCard({ children, title = 'Compatibility notice' }: { children: ReactNode; title?: string }) {
   return (
     <div className="flex items-start gap-4 rounded-2xl border border-white/20 bg-surface-raised p-6 sm:p-8">
       <Info className="mt-0.5 h-5 w-5 shrink-0 text-neutral-300" aria-hidden="true" />
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold text-white">Compatibility notice</p>
+        <p className="text-sm font-semibold text-white">{title}</p>
         <p className="text-sm leading-[1.5] text-neutral-400">{children}</p>
       </div>
     </div>

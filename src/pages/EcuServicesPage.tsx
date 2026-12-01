@@ -19,7 +19,7 @@ const SERVICES: NumberedService[] = [
   { title: 'Start/Stop Adjustment', description: 'Supported adjustments to automatic engine start/stop behaviour.' },
   { title: 'Exhaust Flap Control', description: 'Software adjustments for compatible exhaust flap systems.' },
   {
-    title: 'VMAX Adjustment',
+    title: 'Vmax Adjustment',
     description: 'Adjustment or removal of the electronic vehicle speed limiter, where technically and legally permitted.',
   },
 ];
@@ -36,18 +36,12 @@ export function EcuServicesPage() {
       label="ZEROONEMOD – ECU file services"
       title="ECU File Services"
       intro="Professional ECU calibration and file editing for passenger vehicles."
-      description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, AdBlue/SCR, EGR, DPF/FAP, GPF/OPF, NOx, lambda, pops & bangs, launch control, VMAX and custom file editing."
+      description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, AdBlue/SCR, EGR, DPF/FAP, GPF/OPF, NOx, lambda, pops & bangs, launch control, Vmax and custom file editing."
     >
       <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
-      <NoticeCard>
-        <span className="block">
-          <strong className="font-semibold text-white">Note:</strong> Emissions-related modifications are intended exclusively for motorsport,
-          competition and off-road vehicles used where legally permitted. They are not intended for vehicles used on public roads.
-        </span>
-        <span className="mt-3 block">
-          Not every ECU, software version or vehicle is supported. Compatibility depends on the ECU, the vehicle and the original file. We
-          confirm what is possible after reviewing your file.
-        </span>
+      <NoticeCard title="Compatibility & Compliance Notice">
+        <span className="block">Emissions-related modifications are for motorsport and off-road use only, where legally permitted.</span>
+        <span className="mt-2 block">Service availability depends on vehicle and ECU compatibility, confirmed after file review.</span>
       </NoticeCard>
       <SubmitCta />
     </ContentPage>

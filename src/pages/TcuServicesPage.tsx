@@ -27,11 +27,12 @@ export function TcuServicesPage() {
       description="TCU file services from ZEROONEMOD: TCU performance calibration, restore to original, shift strategy optimization, launch control calibration and custom TCU file editing."
     >
       <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
-      <NoticeCard>
-        Transmission support depends on the gearbox type, its control unit and software version. Compatibility and
-        availability depend on the TCU, the vehicle and the original file. Not every
-        transmission can be modified safely. We confirm compatibility after reviewing your file, and you remain
-        responsible for checking local regulations before using any modified file.
+      <NoticeCard title="Compatibility Notice">
+        <span className="block">
+          TCU services depend on the transmission, control unit and software version. Compatibility is confirmed after reviewing the
+          original file. Not all applications are supported.
+        </span>
+        <span className="mt-2 block">You are responsible for ensuring that any modifications comply with applicable regulations.</span>
       </NoticeCard>
       <SubmitCta />
     </ContentPage>

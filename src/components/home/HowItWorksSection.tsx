@@ -16,7 +16,7 @@ const STEPS = [
 
 export function HowItWorksSection() {
   return (
-    <section className="border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
+    <section id="how-it-works" className="scroll-mt-24 border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 sm:px-8">
         <SectionHeading
           eyebrow="How it works"

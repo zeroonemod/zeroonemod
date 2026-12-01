@@ -24,12 +24,18 @@ export function SiteHeader() {
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-8">
         <div className="hidden items-center justify-start lg:flex">
           <nav aria-label="Primary">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-6 xl:gap-8">
               {HEADER_LINKS.map((link) => (
                 <li key={link.to}>
-                  <NavLink to={link.to} className={desktopLinkClass}>
-                    {link.label}
-                  </NavLink>
+                  {link.to.includes('#') ? (
+                    <Link to={link.to} className={desktopLinkClass({ isActive: false })}>
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <NavLink to={link.to} className={desktopLinkClass}>
+                      {link.label}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>
@@ -68,9 +74,15 @@ export function SiteHeader() {
           <ul className="mx-auto flex max-w-7xl flex-col px-4">
             {HEADER_LINKS.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to} onClick={closeMenu} className={mobileLinkClass}>
-                  {link.label}
-                </NavLink>
+                {link.to.includes('#') ? (
+                  <Link to={link.to} onClick={closeMenu} className={mobileLinkClass({ isActive: false })}>
+                    {link.label}
+                  </Link>
+                ) : (
+                  <NavLink to={link.to} onClick={closeMenu} className={mobileLinkClass}>
+                    {link.label}
+                  </NavLink>
+                )}
               </li>
             ))}
             <li>

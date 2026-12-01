@@ -1,4 +1,7 @@
+/** Header menu: homepage sections first (they scroll to the section), then pages. */
 export const HEADER_LINKS = [
+  { label: 'Services', to: '/#services' },
+  { label: 'How it works', to: '/#how-it-works' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ] as const;

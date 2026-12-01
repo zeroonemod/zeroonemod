@@ -70,7 +70,7 @@ export async function emailAddresses(admin: AdminClient): Promise<EmailAddresses
   return {
     notification: data?.notification_email || Deno.env.get('NOTIFICATION_EMAIL') || 'admin@zeroonemod.com',
     support: data?.support_email || 'info@zeroonemod.com',
-    billing: data?.billing_email || 'billing@zeroonemod.com',
+    billing: data?.billing_email || 'finance@zeroonemod.com',
   };
 }
 

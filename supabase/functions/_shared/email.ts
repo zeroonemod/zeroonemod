@@ -14,7 +14,7 @@ export interface EmailContent {
 export interface EmailMessage extends EmailContent {
   to: string;
   replyTo?: string;
-  /** Sender address, for example billing@zeroonemod.com. Default: EMAIL_FROM. */
+  /** Sender address, for example finance@zeroonemod.com. Default: EMAIL_FROM. */
   fromAddress?: string;
 }
 

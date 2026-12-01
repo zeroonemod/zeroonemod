@@ -96,9 +96,9 @@ function EmailSettings({ settings, onSaved }: { settings: AdminSettings; onSaved
     <Panel title="Email addresses">
       <form onSubmit={save} noValidate className="flex flex-col gap-5">
         <div className="grid gap-5 lg:grid-cols-3">
-          <TextInput id="email-admin" label="Admin notifications" type="email" hint="New jobs, guest requests, customer messages, extra files and partner requests." value={notification} onChange={(e) => setNotification(e.target.value)} />
+          <TextInput id="email-admin" label="Admin notifications" type="email" hint="Technical: new jobs, guest requests, customer messages, extra files, partner requests. Also sends the completed files to customers." value={notification} onChange={(e) => setNotification(e.target.value)} />
           <TextInput id="email-support" label="Info and support" type="email" hint="Public contact address. Receives the contact form; customers reply here." value={support} onChange={(e) => setSupport(e.target.value)} />
-          <TextInput id="email-billing" label="Billing" type="email" hint="Sends quotations, payment links and download links; customers reply here about payments." value={billing} onChange={(e) => setBilling(e.target.value)} />
+          <TextInput id="email-billing" label="Finance" type="email" hint="Sends quotations and payment links and receives payment confirmations. Customers reply here about payments." value={billing} onChange={(e) => setBilling(e.target.value)} />
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <NoticeLine notice={notice} />

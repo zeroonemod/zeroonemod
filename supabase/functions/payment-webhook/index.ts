@@ -39,10 +39,10 @@ Deno.serve(async (req) => {
 
     const addresses = await emailAddresses(admin);
     await sendEmail({
-      to: addresses.notification,
+      to: addresses.billing,
       subject: `Payment received ${job.reference} · ${formatMoney(payment.amount, payment.currency.toUpperCase())}`,
       heading: 'Payment received',
-      paragraphs: ['The customer paid online. The job is now marked as paid and In Progress: upload the completed file and send it.'],
+      paragraphs: ['The customer paid online. The job is now marked as paid and In Progress, ready for the completed file.'],
       details: [
         ['Job reference', job.reference],
         ['Amount', formatMoney(payment.amount, payment.currency.toUpperCase())],

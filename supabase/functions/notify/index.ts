@@ -71,8 +71,9 @@ Deno.serve(async (req) => {
 
     const hello = job.customer_first_name ? `Hello ${job.customer_first_name},` : 'Hello,';
     const addresses = await emailAddresses(admin);
-    // Payment-related emails come from billing; everything else to customers from info (support).
-    const BILLING_EVENTS: NotifyEvent[] = ['quotation_sent', 'payment_link', 'download_link'];
+    // Payment emails come from finance, file delivery from admin (technical), everything else from info (support).
+    const FINANCE_EVENTS: NotifyEvent[] = ['quotation_sent', 'payment_link'];
+    const DELIVERY_EVENTS: NotifyEvent[] = ['delivered', 'download_link'];
     let message: EmailMessage | null = null;
 
     switch (event) {
@@ -97,7 +98,7 @@ Deno.serve(async (req) => {
           button: { label: links.length === 1 ? 'Download your file' : 'Download first file', url: links[0][1] },
           footnote: links.length > 1 ? links.map(([name, url]) => `${name}: ${url}`).join('\n') : undefined,
         };
-        const sent = await sendEmail({ ...message, fromAddress: addresses.billing });
+        const sent = await sendEmail({ ...message, fromAddress: addresses.notification });
         if (sent) {
           await admin.from('job_events').insert({ job_id: job.id, actor_id: caller.user.id, action: 'download_link_sent', details: { files: links.length, days: DOWNLOAD_LINK_DAYS } });
         }
@@ -191,7 +192,11 @@ Deno.serve(async (req) => {
     }
 
     if (message && message.to !== addresses.notification) {
-      message.fromAddress = BILLING_EVENTS.includes(event) ? addresses.billing : addresses.support;
+      message.fromAddress = FINANCE_EVENTS.includes(event)
+        ? addresses.billing
+        : DELIVERY_EVENTS.includes(event)
+          ? addresses.notification
+          : addresses.support;
     }
     const sent = message ? await sendEmail(message) : false;
     return json(req, { sent });

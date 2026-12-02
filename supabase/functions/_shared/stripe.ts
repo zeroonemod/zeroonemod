@@ -1,8 +1,18 @@
 // Minimal Stripe REST client (form-encoded requests), so no SDK is needed in the edge functions.
 const STRIPE_API = 'https://api.stripe.com/v1';
 
+/** Thrown for problems that are safe to show the admin. Every other error is replaced by a generic message. */
+export class StripeSetupError extends Error {}
+
+/** The secret key only (sk_... or rk_...). Extra text pasted into the secret is ignored, never sent. */
+function secretKey(): string | null {
+  const raw = Deno.env.get('STRIPE_SECRET_KEY') ?? '';
+  const key = raw.trim().split(/\s+/)[0] ?? '';
+  return /^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(key) ? key : null;
+}
+
 export function stripeConfigured(): boolean {
-  return Boolean(Deno.env.get('STRIPE_SECRET_KEY'));
+  return secretKey() !== null;
 }
 
 /** Flattens { a: { b: 1 } } into Stripe's form keys: a[b]=1. */
@@ -17,17 +27,25 @@ function encode(params: Record<string, unknown>, prefix = '', out = new URLSearc
 }
 
 export async function stripeRequest<T = Record<string, unknown>>(path: string, params: Record<string, unknown> = {}): Promise<T> {
-  const key = Deno.env.get('STRIPE_SECRET_KEY');
-  if (!key) throw new Error('Stripe is not set up yet.');
-  const response = await fetch(`${STRIPE_API}${path}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: encode(params),
-  });
-  const data = await response.json();
+  const key = secretKey();
+  if (!key) throw new StripeSetupError('The Stripe secret key is missing or not valid. Check STRIPE_SECRET_KEY in Supabase.');
+  let response: Response;
+  try {
+    response = await fetch(`${STRIPE_API}${path}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: encode(params),
+    });
+  } catch {
+    // Never pass the low-level error on: it can contain the request headers.
+    throw new StripeSetupError('Stripe could not be reached. Please try again in a moment.');
+  }
+  const data = await response.json().catch(() => null);
   if (!response.ok) {
-    console.error('stripe request failed', path, data?.error?.message);
-    throw new Error(data?.error?.message ?? 'Stripe request failed.');
+    console.error('stripe request failed', path, response.status, data?.error?.type);
+    throw new StripeSetupError(
+      response.status === 401 ? 'Stripe rejected the secret key. Check STRIPE_SECRET_KEY in Supabase.' : 'Stripe could not create the payment link. Please try again.',
+    );
   }
   return data as T;
 }

@@ -4,7 +4,7 @@
 // payment-webhook function marks the job as paid. Stripe creates the invoice after payment.
 import { json, preflight, readJson, siteUrl } from '../_shared/http.ts';
 import { adminClient, getCaller, logEvent } from '../_shared/supabase.ts';
-import { stripeConfigured, stripeRequest } from '../_shared/stripe.ts';
+import { StripeSetupError, stripeConfigured, stripeRequest } from '../_shared/stripe.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SERVICE_NAMES: Record<string, string> = {
@@ -92,7 +92,9 @@ Deno.serve(async (req) => {
 
     return json(req, { url: paymentLink, amount, currency: currency.toUpperCase() });
   } catch (error) {
-    console.error('stripe-payment-link failed', error);
-    return json(req, { error: error instanceof Error ? error.message : 'The payment link could not be created.' }, 500);
+    // Only our own setup messages reach the browser; anything else stays in the server log.
+    if (error instanceof StripeSetupError) return json(req, { error: error.message }, 502);
+    console.error('stripe-payment-link failed', error instanceof Error ? error.name : 'unknown');
+    return json(req, { error: 'The payment link could not be created. Please try again.' }, 500);
   }
 });

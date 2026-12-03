@@ -22,7 +22,7 @@ import { GUEST_WIZARD_STEPS, INITIAL_FORM, WIZARD_STEPS, type FormErrors, type S
 const LAST_STEP = WIZARD_STEPS.length - 1;
 
 const STEP_TITLES = [
-  { title: 'Your file', description: 'Choose the control unit, attach your original file and tell us what you need.' },
+  { title: 'Your file', description: 'Choose the control unit, attach your decrypted file and tell us what you need.' },
   { title: 'Vehicle and ECU', description: 'These details help us check file compatibility.' },
   { title: 'About you and confirm', description: 'Check your summary, then confirm to send the file for review.' },
 ];

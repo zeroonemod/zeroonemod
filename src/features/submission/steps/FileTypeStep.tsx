@@ -13,8 +13,8 @@ export function FileTypeStep({ form, errors, update }: StepProps) {
         onChange={(value) => update('fileType', value)}
         error={errors.fileType}
         options={[
-          { value: 'ECU', label: 'ECU (engine control unit)', description: 'Engine management file.', icon: <Cpu className="h-5 w-5" aria-hidden="true" /> },
-          { value: 'TCU', label: 'TCU (transmission control unit)', description: 'Gearbox control file.', icon: <Gauge className="h-5 w-5" aria-hidden="true" /> },
+          { value: 'ECU', label: 'ECU (engine control unit)', icon: <Cpu className="h-5 w-5" aria-hidden="true" /> },
+          { value: 'TCU', label: 'TCU (transmission control unit)', icon: <Gauge className="h-5 w-5" aria-hidden="true" /> },
         ]}
       />
 

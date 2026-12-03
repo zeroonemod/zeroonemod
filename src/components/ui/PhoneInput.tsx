@@ -1,49 +1,14 @@
 import { controlClass, describedBy, Field } from '@/components/ui/FormField';
 import { CHEVRON } from '@/components/ui/Select';
+import { COUNTRIES } from '@/lib/countries';
 
-/** Country calling codes, most relevant markets first, then the rest of Europe and a few others. */
-export const DIAL_CODES: { code: string; country: string }[] = [
-  { code: '+34', country: 'ES' },
-  { code: '+355', country: 'AL' },
-  { code: '+383', country: 'XK' },
-  { code: '+39', country: 'IT' },
-  { code: '+351', country: 'PT' },
-  { code: '+33', country: 'FR' },
-  { code: '+49', country: 'DE' },
-  { code: '+44', country: 'GB' },
-  { code: '+389', country: 'MK' },
-  { code: '+382', country: 'ME' },
-  { code: '+381', country: 'RS' },
-  { code: '+30', country: 'GR' },
-  { code: '+31', country: 'NL' },
-  { code: '+32', country: 'BE' },
-  { code: '+41', country: 'CH' },
-  { code: '+43', country: 'AT' },
-  { code: '+352', country: 'LU' },
-  { code: '+353', country: 'IE' },
-  { code: '+385', country: 'HR' },
-  { code: '+386', country: 'SI' },
-  { code: '+387', country: 'BA' },
-  { code: '+359', country: 'BG' },
-  { code: '+40', country: 'RO' },
-  { code: '+36', country: 'HU' },
-  { code: '+420', country: 'CZ' },
-  { code: '+421', country: 'SK' },
-  { code: '+48', country: 'PL' },
-  { code: '+45', country: 'DK' },
-  { code: '+46', country: 'SE' },
-  { code: '+47', country: 'NO' },
-  { code: '+358', country: 'FI' },
-  { code: '+370', country: 'LT' },
-  { code: '+371', country: 'LV' },
-  { code: '+372', country: 'EE' },
-  { code: '+356', country: 'MT' },
-  { code: '+357', country: 'CY' },
-  { code: '+90', country: 'TR' },
-  { code: '+1', country: 'US/CA' },
-  { code: '+212', country: 'MA' },
-  { code: '+971', country: 'AE' },
-];
+/** Calling codes from the shared country list; a code shared by several countries (+1) appears once. */
+export const DIAL_CODES: { code: string; country: string }[] = COUNTRIES.reduce<{ code: string; country: string }[]>((list, item) => {
+  const existing = list.find((entry) => entry.code === item.code);
+  if (existing) existing.country = `${existing.country}/${item.iso}`;
+  else list.push({ code: item.code, country: item.iso });
+  return list;
+}, []);
 
 export const DEFAULT_DIAL_CODE = '+34';
 

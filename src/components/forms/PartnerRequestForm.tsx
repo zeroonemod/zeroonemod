@@ -5,6 +5,8 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { CheckboxField, TextArea, TextInput } from '@/components/ui/FormField';
 import { HoneypotField } from '@/components/ui/HoneypotField';
+import { SelectInput } from '@/components/ui/Select';
+import { COUNTRIES, countryByName } from '@/lib/countries';
 import { DEFAULT_DIAL_CODE, fullPhone, isValidLocalNumber, PhoneInput } from '@/components/ui/PhoneInput';
 import { describeRequestError, isValidEmail, submitRequest } from '@/lib/requestForms';
 
@@ -37,7 +39,7 @@ function validate(values: PartnerValues, consent: boolean): PartnerErrors {
   if (!values.companyName.trim()) errors.companyName = 'Enter your company name.';
   if (!values.contactName.trim()) errors.contactName = 'Enter the contact person name.';
   if (!isValidEmail(values.email)) errors.email = 'Enter a valid email address.';
-  if (!values.country.trim()) errors.country = 'Enter your country.';
+  if (!values.country.trim()) errors.country = 'Choose your country.';
   // Partners are contacted by phone: the number is required, with its country code.
   if (!values.phone.trim()) errors.phone = 'Enter your phone number.';
   else if (!isValidLocalNumber(values.phone)) errors.phone = 'Enter a valid phone number, for example 610 07 04 48.';
@@ -54,6 +56,12 @@ export function PartnerRequestForm() {
 
   const update = (key: keyof PartnerValues, value: string) => {
     setValues((current) => ({ ...current, [key]: value }));
+  };
+
+  // Choosing the country also sets the phone prefix (it can still be changed by hand).
+  const chooseCountry = (name: string) => {
+    const country = countryByName(name);
+    setValues((current) => ({ ...current, country: name, phoneCode: country ? country.code : current.phoneCode }));
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -127,24 +135,24 @@ export function PartnerRequestForm() {
           onChange={(event) => update('email', event.target.value)}
           error={errors.email}
         />
-        <PhoneInput
-          id="partner-phone"
-          label="Phone"
-          code={values.phoneCode}
-          number={values.phone}
-          onCodeChange={(code) => update('phoneCode', code)}
-          onNumberChange={(number) => update('phone', number)}
-          error={errors.phone}
+        <SelectInput
+          id="partner-country"
+          label="Country"
+          placeholder="Select your country"
+          options={COUNTRIES.map((country) => ({ value: country.name, label: country.name }))}
+          value={values.country}
+          onChange={(event) => chooseCountry(event.target.value)}
+          error={errors.country}
         />
         <div className="sm:col-span-2 sm:max-w-sm">
-          <TextInput
-            id="partner-country"
-            label="Country"
-            autoComplete="country-name"
-            maxLength={80}
-            value={values.country}
-            onChange={(event) => update('country', event.target.value)}
-            error={errors.country}
+          <PhoneInput
+            id="partner-phone"
+            label="Phone"
+            code={values.phoneCode}
+            number={values.phone}
+            onCodeChange={(code) => update('phoneCode', code)}
+            onNumberChange={(number) => update('phone', number)}
+            error={errors.phone}
           />
         </div>
       </div>

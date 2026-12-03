@@ -7,6 +7,8 @@ import { adminJobUrl, type EmailMessage, formatMoney, jobUrl, sendEmail } from '
 
 const ADMIN_EVENTS = ['status_changed', 'quotation_sent', 'payment_link', 'delivered', 'admin_message', 'download_link'] as const;
 const DOWNLOAD_LINK_DAYS = 7;
+/** How long completed files stay in the customer account (retention setting: 730 days). */
+const FILE_KEEP_YEARS = 2;
 const CUSTOMER_EVENTS = ['customer_message', 'additional_files'] as const;
 type NotifyEvent = (typeof ADMIN_EVENTS)[number] | (typeof CUSTOMER_EVENTS)[number];
 
@@ -93,7 +95,11 @@ Deno.serve(async (req) => {
           to: customerEmail!,
           subject: `Your file is ready · ${job.reference}`,
           heading: 'Your modified file is ready',
-          paragraphs: [hello, `Your completed file is ready. The secure download link below is valid for ${DOWNLOAD_LINK_DAYS} days.`],
+          paragraphs: [
+            hello,
+            `Your completed file is ready. The secure download link below is valid for ${DOWNLOAD_LINK_DAYS} days.`,
+            'If you need to download it again after the link has expired, simply reply to this email and we will send you a new link.',
+          ],
           details: [['Job reference', job.reference], ...links.map(([name]) => ['File', name] as [string, string])],
           button: { label: links.length === 1 ? 'Download your file' : 'Download first file', url: links[0][1] },
           footnote: links.length > 1 ? links.map(([name, url]) => `${name}: ${url}`).join('\n') : undefined,
@@ -160,16 +166,32 @@ Deno.serve(async (req) => {
           button: { label: 'Pay now', url: job.payment_link },
         };
         break;
-      case 'delivered':
+      case 'delivered': {
+        const { data: files } = await admin.from('job_files').select('file_name, storage_path').eq('job_id', job.id).eq('kind', 'completed');
+        const links: [string, string][] = [];
+        for (const file of files ?? []) {
+          const { data } = await admin.storage.from('job-files').createSignedUrl(file.storage_path, DOWNLOAD_LINK_DAYS * 86_400, { download: file.file_name });
+          if (data) links.push([file.file_name, data.signedUrl]);
+        }
         message = {
           to: customerEmail!,
           subject: `Your file is ready · ${job.reference}`,
           heading: 'Your modified file is ready',
-          paragraphs: [hello, 'Your completed file is now available in your account. Download links are secure and expire after a few minutes, so open the download from your account each time.'],
-          details: [['Job reference', job.reference]],
-          button: { label: 'Download your file', url: jobUrl(job.reference) },
+          paragraphs: [
+            hello,
+            links.length
+              ? `Your completed file is ready. The download link below is valid for ${DOWNLOAD_LINK_DAYS} days.`
+              : 'Your completed file is ready in your account.',
+            `If you need to download it again after the link has expired, log in to your account: your file stays there for ${FILE_KEEP_YEARS} years. ${jobUrl(job.reference)}`,
+          ],
+          details: [['Job reference', job.reference], ...links.map(([name]) => ['File', name] as [string, string])],
+          button: links.length
+            ? { label: links.length === 1 ? 'Download your file' : 'Download first file', url: links[0][1] }
+            : { label: 'Open your account', url: jobUrl(job.reference) },
+          footnote: links.length > 1 ? links.map(([name, url]) => `${name}: ${url}`).join('\n') : undefined,
         };
         break;
+      }
       case 'admin_message':
         message = {
           to: customerEmail!,

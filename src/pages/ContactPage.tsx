@@ -4,8 +4,13 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { Card } from '@/components/ui/Card';
 import { FaqSection } from '@/components/home/FaqSection';
 import { SITE_CONFIG } from '@/lib/siteConfig';
+import { useSocialLinks, whatsappLink } from '@/lib/socialLinks';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 export function ContactPage() {
+  const { whatsapp } = useSocialLinks();
+  const whatsappUrl = whatsappLink(whatsapp);
+
   return (
     <ContentPage
       label="Contact"
@@ -28,6 +33,22 @@ export function ContactPage() {
                 </a>
               </div>
             </div>
+            {whatsappUrl && (
+              <div className="flex items-start gap-4">
+                <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0 text-neutral-300" aria-hidden="true" />
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-semibold text-white">WhatsApp</p>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-neutral-400 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
+                  >
+                    {whatsapp}
+                  </a>
+                </div>
+              </div>
+            )}
             <div className="flex items-start gap-4">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-neutral-300" aria-hidden="true" />
               <div className="flex flex-col gap-1">

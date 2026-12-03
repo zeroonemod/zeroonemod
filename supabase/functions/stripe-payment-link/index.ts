@@ -10,7 +10,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SERVICE_NAMES: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original file restoration',
-  decoding: 'Decoding',
+  decoding: 'Corrections',
   other_modification: 'File modification',
   not_sure: 'File service',
 };

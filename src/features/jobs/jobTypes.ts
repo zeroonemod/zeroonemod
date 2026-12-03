@@ -14,7 +14,7 @@ export type JobStatus = (typeof JOB_STATUSES)[number];
 export const SERVICE_LABELS: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original restoration',
-  decoding: 'Decoding',
+  decoding: 'Corrections',
   other_modification: 'Other modification',
   not_sure: 'Not sure yet',
 };

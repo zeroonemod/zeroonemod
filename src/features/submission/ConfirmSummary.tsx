@@ -37,11 +37,12 @@ export function ConfirmSummary({ form, files, photos, guest = false }: ConfirmSu
   ];
 
   return (
-    <dl className="grid gap-x-4 gap-y-2 rounded-xl border border-white/10 bg-surface-sunken p-4 text-sm sm:grid-cols-[8rem_1fr]">
+    <dl className="grid min-w-0 gap-x-4 gap-y-2 rounded-xl border border-white/10 bg-surface-sunken p-4 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="text-xs uppercase tracking-wider text-neutral-500">{label}</dt>
-          <dd className="break-words text-neutral-100">{value || '-'}</dd>
+          {/* Long file names have no spaces: let them break anywhere so they stay inside the box. */}
+          <dd className="min-w-0 text-neutral-100 [overflow-wrap:anywhere]">{value || '-'}</dd>
         </div>
       ))}
     </dl>

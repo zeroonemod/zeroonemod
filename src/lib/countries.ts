@@ -5,7 +5,7 @@
 export const COUNTRIES: { name: string; iso: string; code: string }[] = [
   { name: 'Spain', iso: 'ES', code: '+34' },
   { name: 'Albania', iso: 'AL', code: '+355' },
-  { name: 'Kosovo', iso: 'XK', code: '+383' },
+  { name: 'Kosova', iso: 'XK', code: '+383' },
   { name: 'Italy', iso: 'IT', code: '+39' },
   { name: 'Portugal', iso: 'PT', code: '+351' },
   { name: 'France', iso: 'FR', code: '+33' },

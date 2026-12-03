@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { NoticeLine, type Notice } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { ConfirmButton } from '@/components/ui/ConfirmButton';
-import { TextArea } from '@/components/ui/FormField';
+import { TextArea, TextInput } from '@/components/ui/FormField';
 import { LoadingState } from '@/components/ui/LoadingState';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { callFunction, errorMessage } from '@/lib/api';
@@ -62,6 +62,7 @@ export function AdminPersonDetail({ kind }: { kind: 'customer' | 'partner' }) {
   const navigate = useNavigate();
   const [bundle, setBundle] = useState<PersonBundle | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'not_found' | 'error'>('loading');
+  const [partnerCompany, setPartnerCompany] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [pricingNotes, setPricingNotes] = useState('');
@@ -120,6 +121,19 @@ export function AdminPersonDetail({ kind }: { kind: 'customer' | 'partner' }) {
     }
   };
 
+  const makePartner = async () => {
+    setBusy(true);
+    setNotice(null);
+    try {
+      await callFunction('admin-users', { action: 'make_partner', userId: profile.id, companyName: partnerCompany.trim() });
+      // The account now lives under Partners.
+      navigate(`/admin/partners/${profile.id}`, { replace: true });
+    } catch (error) {
+      setNotice({ tone: 'error', text: errorMessage(error) });
+      setBusy(false);
+    }
+  };
+
   const saveNotes = async () => {
     setNotesNotice(null);
     const { error } = await supabase.rpc('admin_set_partner_notes', { p_profile: profile.id, p_notes: pricingNotes });
@@ -167,6 +181,30 @@ export function AdminPersonDetail({ kind }: { kind: 'customer' | 'partner' }) {
               Delete personal data (GDPR)
             </ConfirmButton>
           </div>
+          {profile.role === 'customer' && (
+            <div className="mt-5 flex flex-col gap-3 border-t border-white/[0.08] pt-5">
+              <p className="text-sm font-medium text-neutral-200">Make partner</p>
+              <p className="text-xs leading-relaxed text-neutral-500">
+                Turns this customer into a partner. Their details and jobs stay, and they receive a short email from info@.
+              </p>
+              {!profile.company_name && (
+                <div className="sm:max-w-sm">
+                  <TextInput id="partner-company" label="Company name" value={partnerCompany} onChange={(event) => setPartnerCompany(event.target.value)} />
+                </div>
+              )}
+              <ConfirmButton
+                variant="primary"
+                busy={busy}
+                disabled={!profile.company_name && !partnerCompany.trim()}
+                className="sm:max-w-md sm:self-start"
+                message={`Make ${profile.full_name || profile.email} a partner${profile.company_name ? ` (${profile.company_name})` : partnerCompany.trim() ? ` (${partnerCompany.trim()})` : ''}?`}
+                confirmLabel="Yes, make partner"
+                onConfirm={makePartner}
+              >
+                Make partner
+              </ConfirmButton>
+            </div>
+          )}
           <div className="mt-3">
             <NoticeLine notice={notice} />
           </div>

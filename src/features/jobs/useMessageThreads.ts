@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
+/** Fired after messages are marked read, sent or deleted, so every unread counter refreshes. */
+export const MESSAGES_CHANGED = 'zom:messages-changed';
+
+export function announceMessagesChanged() {
+  window.dispatchEvent(new Event(MESSAGES_CHANGED));
+}
+
 export interface MessageThread {
   jobId: string;
   reference: string;
@@ -61,6 +68,15 @@ export function useMessageThreads(viewer: 'customer' | 'admin') {
 
   useEffect(() => {
     void reload();
+    // Unread badges in the menus stay mounted while you move around: refresh them when messages
+    // are read, sent or deleted elsewhere on the page, and when you come back to the tab.
+    const refresh = () => void reload();
+    window.addEventListener(MESSAGES_CHANGED, refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.removeEventListener(MESSAGES_CHANGED, refresh);
+      window.removeEventListener('focus', refresh);
+    };
   }, [reload]);
 
   const unreadTotal = (threads ?? []).reduce((sum, thread) => sum + thread.unread, 0);

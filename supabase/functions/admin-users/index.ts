@@ -2,7 +2,8 @@
 // invite or create partner accounts, enable or disable accounts, convert guest requests
 // into customer jobs (optionally with an account), and process GDPR deletion.
 import { EMAIL, json, oneOf, optionalText, preflight, readJson, siteUrl, text } from '../_shared/http.ts';
-import { adminClient, type AdminClient, getCaller } from '../_shared/supabase.ts';
+import { adminClient, type AdminClient, emailAddresses, getCaller } from '../_shared/supabase.ts';
+import { sendEmail } from '../_shared/email.ts';
 
 const BUCKET = 'job-files';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -23,6 +24,8 @@ Deno.serve(async (req) => {
     switch (body.action) {
       case 'invite_partner':
         return json(req, await invitePartner(admin, body));
+      case 'make_partner':
+        return json(req, await makePartner(admin, body));
       case 'set_active':
         return json(req, await setActive(admin, body, caller.user.id));
       case 'create_staff':
@@ -59,22 +62,30 @@ async function invitePartner(admin: AdminClient, body: Record<string, unknown>) 
   let userId = existing?.id as string | undefined;
   let invited = false;
 
+  let setupLink: string | null = null;
   if (userId) {
     // Existing customer becomes a partner. They keep their password and job history.
     await admin.auth.admin.updateUserById(userId, { app_metadata: { role: 'partner' }, ban_duration: 'none' });
   } else {
-    const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
-      redirectTo: `${siteUrl()}/dashboard/profile`,
-      data: { full_name: fullName },
+    const { data, error } = await admin.auth.admin.generateLink({
+      type: 'invite',
+      email,
+      options: { redirectTo: `${siteUrl()}/dashboard`, data: { full_name: fullName } },
     });
-    if (error || !data.user) throw new Error(error?.message ?? 'The invitation could not be sent.');
+    if (error || !data.user) throw new Error(error?.message ?? 'The partner account could not be created.');
     userId = data.user.id;
+    setupLink = data.properties?.action_link ?? null;
     invited = true;
     await admin.auth.admin.updateUserById(userId, { app_metadata: { role: 'partner' } });
   }
 
-  const { error: profileError } = await admin.from('profiles').upsert({ id: userId, email, ...details });
+  // New partners choose their own password the first time they open the link.
+  const { error: profileError } = await admin
+    .from('profiles')
+    .upsert({ id: userId, email, ...details, ...(invited ? { must_change_password: true } : {}) });
   if (profileError) throw profileError;
+
+  await sendPartnerEmail(admin, email, fullName, setupLink);
 
   if (requestId) {
     await admin.from('partner_requests').update({ status: 'approved', reviewed_at: new Date().toISOString(), user_id: userId }).eq('id', requestId);
@@ -298,4 +309,46 @@ async function convertGuest(admin: AdminClient, body: Record<string, unknown>, c
 
   await admin.from('job_events').insert({ job_id: jobId, actor_id: callerId, action: 'converted_from_guest', details: { account } });
   return { ok: true, account };
+}
+
+/** Welcome email to a new or upgraded partner, sent from info@ (the public contact address). */
+async function sendPartnerEmail(admin: AdminClient, email: string, fullName: string, setupLink: string | null) {
+  const addresses = await emailAddresses(admin);
+  const firstName = fullName.split(' ')[0];
+  await sendEmail({
+    to: email,
+    fromAddress: addresses.support,
+    subject: 'Your ZEROONEMOD partner account is ready',
+    heading: 'Welcome to ZEROONEMOD',
+    paragraphs: [
+      `Hello ${firstName},`,
+      setupLink
+        ? 'Your partner request has been approved. Use the button below to open your account and choose your password. The link works once.'
+        : 'Your account is now a partner account. Log in with your usual email and password to send files and follow your jobs.',
+    ],
+    button: setupLink ? { label: 'Set up my account', url: setupLink } : { label: 'Log in', url: `${siteUrl()}/login` },
+  });
+}
+
+/** An existing customer becomes a partner with one click; their details and job history stay. */
+async function makePartner(admin: AdminClient, body: Record<string, unknown>) {
+  const userId = typeof body.userId === 'string' && UUID.test(body.userId) ? body.userId : null;
+  if (!userId) throw new Error('Invalid request');
+  const companyInput = optionalText(body.companyName, 120);
+  if (companyInput === undefined) throw new Error('The company name is too long.');
+
+  const { data: profile } = await admin.from('profiles').select('id, email, full_name, company_name, role').eq('id', userId).maybeSingle();
+  if (!profile) throw new Error('Account not found.');
+  if (profile.role !== 'customer') throw new Error('Only customer accounts can be made partners.');
+  const companyName = companyInput || profile.company_name;
+  if (!companyName) throw new Error('Enter the company name first.');
+
+  const { error } = await admin
+    .from('profiles')
+    .update({ role: 'partner', customer_type: 'workshop', company_name: companyName })
+    .eq('id', userId);
+  if (error) throw error;
+  await admin.auth.admin.updateUserById(userId, { app_metadata: { role: 'partner' } });
+  if (profile.email) await sendPartnerEmail(admin, profile.email, profile.full_name || 'there', null);
+  return { ok: true };
 }

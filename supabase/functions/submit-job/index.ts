@@ -125,7 +125,7 @@ Deno.serve(async (req) => {
       sendEmail({
         to: await notificationEmail(admin),
         replyTo: email,
-        subject: `New submission ${job.reference} · ${serviceLine}`,
+        subject: `New submission ${job.reference} · ${serviceLine}${accountStatus === 'created' ? ' · new account' : ''}`,
         heading: `New submission ${job.reference}`,
         paragraphs: ['A new file has been submitted and is waiting for review.'],
         details: [

@@ -9,7 +9,7 @@ import { supabase } from '@/lib/supabase';
 import { useIsAdmin } from '@/features/auth/RequireAuth';
 import { AdminPageHeader, EmptyRow } from '@/features/admin/adminShared';
 import { MessageThreadList } from '@/features/jobs/MessageThreadList';
-import { useMessageThreads } from '@/features/jobs/useMessageThreads';
+import { announceMessagesChanged, useMessageThreads } from '@/features/jobs/useMessageThreads';
 import { formatDateTime } from '@/features/jobs/jobFormat';
 
 interface ContactMessage {
@@ -52,6 +52,7 @@ export function AdminMessagesPage() {
     if (rpcError) setNotice({ tone: 'error', text: errorMessage(rpcError) });
     else setNotice({ tone: 'success', text: `Conversation of ${reference} deleted.` });
     await reload();
+    announceMessagesChanged();
     setBusyId(null);
   };
 

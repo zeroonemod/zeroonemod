@@ -6,6 +6,7 @@ import { notify } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { formatDateTime } from '@/features/jobs/jobFormat';
 import { MESSAGE_COLUMNS, type JobMessageRow } from '@/features/jobs/jobTypes';
+import { announceMessagesChanged } from '@/features/jobs/useMessageThreads';
 
 export interface MessageTemplate {
   id: string;
@@ -50,12 +51,14 @@ export function JobMessages({ jobId, viewer, templates = [] }: JobMessagesProps)
         const rows = data as JobMessageRow[];
         setMessages(rows);
         if (rows.some((m) => m.sender_role === unreadFrom && !m[readField])) {
+          // A Supabase query only runs when it is awaited or then()'d: without this it was never sent.
           void supabase
             .from('job_messages')
             .update({ [readField]: new Date().toISOString() })
             .eq('job_id', jobId)
             .eq('sender_role', unreadFrom)
-            .is(readField, null);
+            .is(readField, null)
+            .then(() => announceMessagesChanged());
         }
       });
     return () => {
@@ -82,6 +85,7 @@ export function JobMessages({ jobId, viewer, templates = [] }: JobMessagesProps)
     notify(jobId, viewer === 'admin' ? 'admin_message' : 'customer_message');
     setDraft('');
     setReloadKey((key) => key + 1);
+    announceMessagesChanged();
   };
 
   return (

@@ -1,8 +1,9 @@
 // Creates a customer account from the "Create account" tab on the login page, before any file is sent.
 // The visitor chooses the password; the browser then signs in with it and can continue to the submission
 // or the customer area. Same account data as the submission wizard's account path.
-import { clientIp, EMAIL, json, oneOf, optionalText, preflight, readJson, text } from '../_shared/http.ts';
-import { adminClient, isRateLimited } from '../_shared/supabase.ts';
+import { clientIp, EMAIL, json, oneOf, optionalText, preflight, readJson, siteUrl, text } from '../_shared/http.ts';
+import { adminClient, isRateLimited, notificationEmail } from '../_shared/supabase.ts';
+import { sendEmail } from '../_shared/email.ts';
 
 const CUSTOMER_TYPES = ['individual', 'workshop'] as const;
 const INVALID = 'Some details are missing or invalid. Please check the form and try again.';
@@ -61,6 +62,23 @@ Deno.serve(async (req) => {
       customer_type: customerType,
       country,
       phone,
+    });
+
+    // Let the admin know someone signed up.
+    await sendEmail({
+      to: await notificationEmail(admin),
+      replyTo: email,
+      subject: `New customer account · ${fullName}`,
+      heading: 'New customer account',
+      paragraphs: ['Someone just created an account on zeroonemod.com.'],
+      details: [
+        ['Name', fullName],
+        ['Email', email],
+        ['Country', country],
+        ['Customer type', customerType === 'workshop' ? `Workshop / Service${companyName ? ` · ${companyName}` : ''}` : 'Individual'],
+        ...(phone ? [['Phone', phone] as [string, string]] : []),
+      ],
+      button: { label: 'Open in admin', url: `${siteUrl()}/admin/customers/${data.user.id}` },
     });
 
     return json(req, { ok: true });

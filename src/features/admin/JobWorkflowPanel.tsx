@@ -3,7 +3,7 @@ import { Check, Copy, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
 import { NoticeLine, type Notice } from '@/components/ui/Alert';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { ConfirmButton } from '@/components/ui/ConfirmButton';
-import { TextInput } from '@/components/ui/FormField';
+import { TextArea, TextInput } from '@/components/ui/FormField';
 import { SelectInput } from '@/components/ui/Select';
 import { callFunction, errorMessage, notify } from '@/lib/api';
 import { copyText } from '@/lib/clipboard';
@@ -147,6 +147,7 @@ function Step({
 function PriceStep({ job, onChanged }: { job: JobRow; onChanged: () => void }) {
   const paid = job.payment_status === 'paid';
   const [amount, setAmount] = useState(job.quote_amount !== null ? String(job.quote_amount) : '');
+  const [note, setNote] = useState(job.quote_notes ?? '');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
 
@@ -157,8 +158,8 @@ function PriceStep({ job, onChanged }: { job: JobRow; onChanged: () => void }) {
     setBusy(true);
     setNotice(null);
     try {
-      await runRpc('admin_send_quotation', { p_job: job.id, p_amount: value, p_currency: 'EUR', p_notes: job.quote_notes ?? '' });
-      notify(job.id, 'quotation_sent');
+      // The customer is emailed once, with the price, this note and the payment link (step 2).
+      await runRpc('admin_send_quotation', { p_job: job.id, p_amount: value, p_currency: 'EUR', p_notes: note.trim() });
       onChanged();
     } catch (error) {
       setNotice({ tone: 'error', text: errorMessage(error) });
@@ -180,6 +181,15 @@ function PriceStep({ job, onChanged }: { job: JobRow; onChanged: () => void }) {
           Save price
         </Button>
       </div>
+      <TextArea
+        id="job-price-note"
+        label="Note to the customer"
+        optional
+        hint="Shown with the price in the payment email and in the customer's account, for example what is included."
+        maxLength={3000}
+        value={note}
+        onChange={(event) => setNote(event.target.value)}
+      />
       <NoticeLine notice={notice} />
     </form>
   );

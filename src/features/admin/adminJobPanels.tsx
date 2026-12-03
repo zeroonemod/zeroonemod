@@ -59,8 +59,9 @@ export function StatusControl({ job, onChanged }: PanelProps) {
     setNotice(null);
     try {
       await runRpc('admin_set_job_status', { p_job: job.id, p_status: status });
-      notify(job.id, status === 'Delivered' ? 'delivered' : 'status_changed');
-      setNotice({ tone: 'success', text: 'Status updated. The customer has been emailed.' });
+      // Customers get only the price + payment link email and the delivery email.
+      if (status === 'Delivered') notify(job.id, 'delivered');
+      setNotice({ tone: 'success', text: status === 'Delivered' ? 'Delivered. The customer has been emailed.' : 'Status updated.' });
       onChanged();
     } catch (error) {
       setNotice({ tone: 'error', text: errorMessage(error) });
@@ -96,7 +97,7 @@ export function StatusControl({ job, onChanged }: PanelProps) {
       {confirming && (
         <div role="group" aria-label="Confirm status" className="mt-4 flex flex-col gap-3 rounded-lg border border-brand-500/40 bg-brand-500/[0.06] p-4">
           <p className="text-sm leading-[1.5] text-neutral-100">
-            Mark {job.reference} as <span className="font-semibold text-white">Completed</span>? The customer is emailed that the job is done.
+            Mark {job.reference} as <span className="font-semibold text-white">Completed</span>?
           </p>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="ghost" size="sm" onClick={() => setConfirming(false)} autoFocus>

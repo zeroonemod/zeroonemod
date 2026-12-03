@@ -62,9 +62,11 @@ Deno.serve(async (req) => {
     const companyName = text(body.companyName, 120);
     const contactName = text(body.contactName, 120);
     const country = text(body.country, 80);
-    const phone = optionalText(body.phone, 30);
+    // Required since 2026-12: "+34 610 07 04 48" (country code + 6 to 14 digits).
+    const phone = text(body.phone, 30);
+    const phoneOk = Boolean(phone && /^\+\d{1,4} [0-9 ()-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 7);
     const message = optionalText(body.message, 2000);
-    if (!companyName || !contactName || !country || phone === undefined || message === undefined) {
+    if (!companyName || !contactName || !country || !phoneOk || message === undefined) {
       return json(req, { error: INVALID }, 400);
     }
 

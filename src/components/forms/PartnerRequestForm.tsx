@@ -5,12 +5,14 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { CheckboxField, TextArea, TextInput } from '@/components/ui/FormField';
 import { HoneypotField } from '@/components/ui/HoneypotField';
+import { DEFAULT_DIAL_CODE, fullPhone, isValidLocalNumber, PhoneInput } from '@/components/ui/PhoneInput';
 import { describeRequestError, isValidEmail, submitRequest } from '@/lib/requestForms';
 
 interface PartnerValues {
   companyName: string;
   contactName: string;
   email: string;
+  phoneCode: string;
   phone: string;
   country: string;
   message: string;
@@ -23,6 +25,7 @@ const EMPTY_VALUES: PartnerValues = {
   companyName: '',
   contactName: '',
   email: '',
+  phoneCode: DEFAULT_DIAL_CODE,
   phone: '',
   country: '',
   message: '',
@@ -35,9 +38,9 @@ function validate(values: PartnerValues, consent: boolean): PartnerErrors {
   if (!values.contactName.trim()) errors.contactName = 'Enter the contact person name.';
   if (!isValidEmail(values.email)) errors.email = 'Enter a valid email address.';
   if (!values.country.trim()) errors.country = 'Enter your country.';
-  if (values.phone.trim() && !/^[+0-9 ()-]{6,30}$/.test(values.phone.trim())) {
-    errors.phone = 'Enter a valid phone number.';
-  }
+  // Partners are contacted by phone: the number is required, with its country code.
+  if (!values.phone.trim()) errors.phone = 'Enter your phone number.';
+  else if (!isValidLocalNumber(values.phone)) errors.phone = 'Enter a valid phone number, for example 610 07 04 48.';
   if (!consent) errors.consent = 'Please accept the privacy terms to send your request.';
   return errors;
 }
@@ -66,7 +69,7 @@ export function PartnerRequestForm() {
         companyName: values.companyName.trim(),
         contactName: values.contactName.trim(),
         email: values.email.trim(),
-        phone: values.phone.trim(),
+        phone: fullPhone(values.phoneCode, values.phone),
         country: values.country.trim(),
         message: values.message.trim(),
         website: values.website,
@@ -124,16 +127,13 @@ export function PartnerRequestForm() {
           onChange={(event) => update('email', event.target.value)}
           error={errors.email}
         />
-        <TextInput
+        <PhoneInput
           id="partner-phone"
           label="Phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          optional
-          maxLength={30}
-          value={values.phone}
-          onChange={(event) => update('phone', event.target.value)}
+          code={values.phoneCode}
+          number={values.phone}
+          onCodeChange={(code) => update('phoneCode', code)}
+          onNumberChange={(number) => update('phone', number)}
           error={errors.phone}
         />
         <div className="sm:col-span-2 sm:max-w-sm">

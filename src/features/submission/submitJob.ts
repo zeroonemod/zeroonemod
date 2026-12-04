@@ -41,7 +41,7 @@ function jobDetailsPayload(form: WizardForm) {
       powerUnit: power ? form.powerUnit : null,
       torque: form.torque.trim() ? Number(form.torque.trim()) : null,
       gearboxType: form.gearboxType,
-      previouslyModified: form.previouslyModified === 'yes',
+      previouslyModified: form.previouslyModified === 'yes' ? true : form.previouslyModified === 'no' ? false : null,
     },
     ecu: {
       manufacturer: form.manufacturer.trim(),

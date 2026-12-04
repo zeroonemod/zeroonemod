@@ -157,15 +157,17 @@ export function VehicleStep({ previousVehicles = [], onApplyVehicle, ...props }:
         />
       </div>
 
-      <RadioCards<'yes' | 'no'>
+      <RadioCards<'yes' | 'no' | 'not_sure'>
         legend="Is the file previously modified?"
         name="previouslyModified"
+        columns="three"
         value={form.previouslyModified}
         onChange={(value) => update('previouslyModified', value)}
         error={errors.previouslyModified}
         options={[
-          { value: 'yes', label: 'Yes', description: 'The file has already been modified before.' },
-          { value: 'no', label: 'No', description: 'This is the original, untouched file.' },
+          { value: 'yes', label: 'Yes' },
+          { value: 'no', label: 'No' },
+          { value: 'not_sure', label: 'Not sure' },
         ]}
       />
 

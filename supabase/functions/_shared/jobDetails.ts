@@ -45,7 +45,7 @@ export interface JobDetails {
   vehicle_power_unit: string | null;
   vehicle_torque_nm: number | null;
   gearbox_type: string;
-  file_previously_modified: boolean;
+  file_previously_modified: boolean | null;
   ecu_manufacturer: string | null;
   ecu_hardware_number: string | null;
   ecu_software_number: string | null;
@@ -87,7 +87,7 @@ export function parseJobDetails(body: Record<string, unknown>): JobDetails | nul
     comments === undefined || manufacturer === undefined || hardware === undefined || software === undefined || identification === undefined ||
     (power !== null && (!Number.isFinite(power) || power <= 0 || power > 3000 || !powerUnit)) ||
     (torque !== null && (!Number.isInteger(torque) || torque <= 0 || torque > 5000)) ||
-    typeof modified !== 'boolean';
+    (modified !== null && typeof modified !== 'boolean');
   if (invalid) return null;
 
   return {
@@ -104,7 +104,7 @@ export function parseJobDetails(body: Record<string, unknown>): JobDetails | nul
     vehicle_power_unit: powerUnit,
     vehicle_torque_nm: torque,
     gearbox_type: gearbox,
-    file_previously_modified: modified as boolean,
+    file_previously_modified: modified as boolean | null,
     ecu_manufacturer: manufacturer,
     ecu_hardware_number: hardware,
     ecu_software_number: software,
@@ -158,7 +158,7 @@ export function vehicleSummary(details: JobDetails): [string, string][] {
     ['Vehicle', `${details.vehicle_year} ${details.vehicle_make} ${details.vehicle_model} · ${details.vehicle_engine} · ${details.vehicle_fuel_type}`],
     ['Power / torque', [power, torque].filter(Boolean).join(' · ') || '-'],
     ['Gearbox', GEARBOX_LABELS[details.gearbox_type]],
-    ['Previously modified', details.file_previously_modified ? 'Yes' : 'No'],
+    ['Previously modified', details.file_previously_modified === null ? 'Not sure' : details.file_previously_modified ? 'Yes' : 'No'],
     ['VIN', details.vehicle_vin],
   ];
 }

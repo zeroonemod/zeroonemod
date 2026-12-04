@@ -30,7 +30,7 @@ export function JobVehicleDetails({ job }: { job: JobRow }) {
       <Detail label="Gearbox" value={job.gearbox_type ? GEARBOX_LABELS[job.gearbox_type] ?? job.gearbox_type : null} />
       <Detail
         label="File modified before"
-        value={job.file_previously_modified === null ? null : job.file_previously_modified ? 'Yes' : 'No'}
+        value={job.file_previously_modified === null ? 'Not sure' : job.file_previously_modified ? 'Yes' : 'No'}
       />
       <Detail label={`${job.file_type} manufacturer`} value={job.ecu_manufacturer} />
       <Detail label="Hardware number" value={job.ecu_hardware_number} mono />

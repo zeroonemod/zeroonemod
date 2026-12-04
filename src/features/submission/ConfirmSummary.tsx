@@ -23,7 +23,7 @@ export function ConfirmSummary({ form, files, photos, guest = false }: ConfirmSu
     ['Vehicle', `${form.year} ${form.make.trim()} ${form.model.trim()} · ${form.engine.trim()} · ${form.fuelType}`],
     ['Power / torque', [power, torque].filter(Boolean).join(' · ')],
     ['Gearbox', gearboxLabel],
-    ['Modified before', form.previouslyModified === 'yes' ? 'Yes' : form.previouslyModified === 'no' ? 'No' : ''],
+    ['Modified before', form.previouslyModified === 'yes' ? 'Yes' : form.previouslyModified === 'no' ? 'No' : form.previouslyModified === 'not_sure' ? 'Not sure' : ''],
     ['VIN', form.vin.trim().toUpperCase()],
     ...(guest
       ? ([

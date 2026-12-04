@@ -55,7 +55,7 @@ export interface WizardForm {
   powerUnit: PowerUnit;
   torque: string;
   gearboxType: GearboxType | '';
-  previouslyModified: 'yes' | 'no' | '';
+  previouslyModified: 'yes' | 'no' | 'not_sure' | '';
   manufacturer: string;
   hardwareNumber: string;
   softwareNumber: string;

@@ -102,7 +102,7 @@ export function LoginPage() {
         <p className="text-center text-sm leading-[1.5] text-neutral-400">
           Workshop or business?{' '}
           <Link to="/b2b-partnerships" className="text-white underline underline-offset-4 hover:text-neutral-300">
-            Request partner access
+            Become a client
           </Link>
         </p>
         {from === '/submit' && status !== 'mfa_required' && (

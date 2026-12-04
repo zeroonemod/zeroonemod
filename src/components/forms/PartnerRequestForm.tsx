@@ -187,7 +187,7 @@ export function PartnerRequestForm() {
               Sending
             </>
           ) : (
-            'Request partner access'
+            'Become a client'
           )}
         </Button>
       </div>

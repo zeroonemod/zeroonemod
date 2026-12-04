@@ -19,7 +19,7 @@ export function B2BSection() {
             </p>
           </div>
           <ButtonLink to="/b2b-partnerships" variant="secondary" size="lg" className="w-full md:w-auto">
-            Become a partner
+            Become a client
           </ButtonLink>
         </Card>
       </div>

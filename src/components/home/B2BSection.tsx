@@ -12,6 +12,7 @@ export function B2BSection() {
             <IconBadge>
               <Briefcase className="h-5 w-5" aria-hidden="true" />
             </IconBadge>
+            <p className="eyebrow">B2B</p>
             <h2 className="text-2xl font-bold leading-[1.2] sm:text-3xl">Dedicated services for workshops and automotive professionals</h2>
             <p className="text-sm leading-[1.5] text-neutral-400 sm:text-base">
               Recurring customer relationships, direct communication and a private partner area with job history and

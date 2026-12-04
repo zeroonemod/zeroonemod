@@ -56,7 +56,7 @@ export function B2BPartnershipsPage() {
       >
         <div className="flex flex-col gap-4">
           <h2 id="partner-request-heading" className="text-2xl font-bold leading-[1.2] sm:text-3xl">
-            Request customer access
+            Request client access
           </h2>
           <p className="text-sm leading-[1.5] text-neutral-400">
             Tell us about your business. Each request is reviewed by our team. Sending this form does not create an

@@ -51,7 +51,7 @@ export function SiteHeader() {
             to="/login"
             className="hidden text-xs font-medium uppercase tracking-[0.14em] text-neutral-400 transition-colors duration-200 hover:text-white lg:inline-block"
           >
-            Client log in
+            Log in / Create account
           </Link>
           <Link to="/submit" className={buttonClasses('primary', 'sm', 'hidden whitespace-nowrap lg:inline-flex')}>
             Submit File
@@ -87,7 +87,7 @@ export function SiteHeader() {
             ))}
             <li>
               <NavLink to="/login" onClick={closeMenu} className={mobileLinkClass}>
-                Client log in
+                Log in / Create account
               </NavLink>
             </li>
             <li className="py-4">

@@ -217,7 +217,7 @@ async function deleteCustomerData(admin: AdminClient, body: Record<string, unkno
 }
 
 const VIN = /^[A-HJ-NPR-Z0-9]{17}$/;
-const SERVICES = ['stage1_calibration', 'original_restoration', 'decoding', 'other_modification', 'not_sure'] as const;
+const SERVICES = ['stage1_calibration', 'original_restoration', 'decoding', 'dtc_solutions', 'other_modification', 'not_sure'] as const;
 const FUEL_TYPES = ['Petrol', 'Diesel', 'Hybrid', 'Other'] as const;
 
 /**

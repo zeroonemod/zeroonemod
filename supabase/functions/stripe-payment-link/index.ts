@@ -11,7 +11,8 @@ const SERVICE_NAMES: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original file restoration',
   decoding: 'Corrections',
-  other_modification: 'File modification',
+  dtc_solutions: 'DTC Solutions',
+  other_modification: 'Custom request',
   not_sure: 'File service',
 };
 

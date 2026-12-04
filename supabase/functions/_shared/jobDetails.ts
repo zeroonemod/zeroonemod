@@ -5,7 +5,7 @@ import { BUCKET, type UploadedFile } from './files.ts';
 import type { AdminClient } from './supabase.ts';
 
 const FILE_TYPES = ['ECU', 'TCU'] as const;
-const SERVICES = ['stage1_calibration', 'original_restoration', 'decoding', 'other_modification', 'not_sure'] as const;
+const SERVICES = ['stage1_calibration', 'original_restoration', 'decoding', 'dtc_solutions', 'other_modification', 'not_sure'] as const;
 const FUEL_TYPES = ['Petrol', 'Diesel', 'Hybrid', 'Other'] as const;
 const GEARBOX_TYPES = ['manual', 'automatic', 'dual_clutch', 'cvt', 'other'] as const;
 const POWER_UNITS = ['HP', 'kW'] as const;
@@ -17,7 +17,8 @@ export const SERVICE_LABELS: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original file restoration',
   decoding: 'Corrections (DPF, AdBlue, EGR)',
-  other_modification: 'Other supported modification',
+  dtc_solutions: 'DTC Solutions',
+  other_modification: 'Custom request',
   not_sure: 'Not sure',
 };
 

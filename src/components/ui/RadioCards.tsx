@@ -5,6 +5,8 @@ interface RadioCardOption<T extends string> {
   label: string;
   description?: string;
   icon?: ReactNode;
+  /** Takes the whole row in a multi-column grid. */
+  wide?: boolean;
 }
 
 interface RadioCardsProps<T extends string> {
@@ -32,7 +34,7 @@ export function RadioCards<T extends string>({ legend, name, options, value, onC
             <label
               key={option.value}
               htmlFor={id}
-              className={`flex cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/40 ${
+              className={`flex cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/40 ${option.wide ? 'sm:col-span-full' : ''} ${
                 checked
                   ? 'border-brand-500/60 bg-brand-500/[0.06]'
                   : 'border-white/10 bg-surface-sunken hover:border-white/25'

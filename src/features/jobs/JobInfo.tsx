@@ -35,7 +35,7 @@ export function JobVehicleDetails({ job }: { job: JobRow }) {
       <Detail label={`${job.file_type} manufacturer`} value={job.ecu_manufacturer} />
       <Detail label="Hardware number" value={job.ecu_hardware_number} mono />
       <Detail label="Software number" value={job.ecu_software_number} mono />
-      <Detail label="Identification numbers" value={job.ecu_identification_numbers} mono />
+      <Detail label="Serial number" value={job.ecu_identification_numbers} mono />
     </DetailGrid>
   );
 }

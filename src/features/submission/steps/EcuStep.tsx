@@ -75,6 +75,17 @@ export function EcuStep({ form, errors, update }: StepProps) {
           error={errors.softwareNumber}
           autoComplete="off"
         />
+        <div className="sm:col-span-full">
+          <TextInput
+            id="identificationNumbers"
+            label="Serial number"
+            optional
+            value={form.identificationNumbers}
+            onChange={(event) => update('identificationNumbers', event.target.value)}
+            error={errors.identificationNumbers}
+            autoComplete="off"
+          />
+        </div>
       </div>
 
       <TextInput

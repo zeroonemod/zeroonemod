@@ -6,7 +6,7 @@ export function ServiceStep({ form, errors, update }: StepProps) {
   return (
     <div className="flex flex-col gap-8">
       <RadioCards<RequestedService>
-        legend="What service do you need?"
+        legend="Popular services"
         name="requestedService"
         value={form.requestedService}
         onChange={(value) => update('requestedService', value)}

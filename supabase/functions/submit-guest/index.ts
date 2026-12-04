@@ -1,6 +1,6 @@
 // Guest request: the same file, service, vehicle and ECU/TCU details as a normal submission,
 // plus an email and/or phone number. No account is created and no name is required.
-import { clientIp, EMAIL, json, optionalText, preflight, readJson, siteUrl } from '../_shared/http.ts';
+import { clientIp, EMAIL, json, optionalText, preflight, readJson } from '../_shared/http.ts';
 import { adminClient, isRateLimited, logEvent, notificationEmail } from '../_shared/supabase.ts';
 import { attachOriginals, DRAFT_ID, parseFiles, pendingFilesPresent } from '../_shared/files.ts';
 import { attachPhotos, parseJobDetails, parsePhotos, vehicleSummary } from '../_shared/jobDetails.ts';
@@ -73,7 +73,6 @@ Deno.serve(async (req) => {
             heading: 'Thank you for submitting your file',
             paragraphs: ['We will contact you.'],
             details: [['Reference', job.reference]],
-            footnote: `ZEROONEMOD · ${siteUrl().replace(/^https?:\/\//, '')}`,
           })
         : Promise.resolve(false),
       sendEmail({

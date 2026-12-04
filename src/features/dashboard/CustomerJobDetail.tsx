@@ -12,7 +12,7 @@ import { FileDownloadList, FileUploader } from '@/features/jobs/JobFileActions';
 import { JobVehicleDetails } from '@/features/jobs/JobInfo';
 import { JobMessages } from '@/features/jobs/JobMessages';
 import { formatDate, formatMoney } from '@/features/jobs/jobFormat';
-import { FILE_COLUMNS, JOB_COLUMNS, JOB_STATUSES, SERVICE_LABELS, vehicleLabel, type JobFileRow, type JobRow } from '@/features/jobs/jobTypes';
+import { FILE_COLUMNS, JOB_COLUMNS, SERVICE_LABELS, statusesFor, vehicleLabel, type JobFileRow, type JobRow } from '@/features/jobs/jobTypes';
 
 interface LoadedJob {
   job: JobRow;
@@ -89,7 +89,7 @@ export function CustomerJobDetail({ reference }: { reference: string }) {
 
       <Card padding="sm">
         <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-neutral-400">Progress</h2>
-        <StatusStepper steps={JOB_STATUSES} current={job.status} />
+        <StatusStepper steps={statusesFor(job.status)} current={job.status} />
       </Card>
 
       {job.status === 'Awaiting Information' && (
@@ -183,14 +183,14 @@ export function CustomerJobDetail({ reference }: { reference: string }) {
           <Card padding="lg">
             <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white">
               <Download className="h-5 w-5 text-brand-500" aria-hidden="true" />
-              Your modified file
+              Your requested file
             </h2>
             {canDownload ? (
               <FileDownloadList files={completed} emptyText="No modified file yet." />
             ) : (
               <div className="flex items-center gap-3 rounded-lg border border-dashed border-white/15 px-4 py-4 text-sm text-neutral-400">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{isPaid ? 'Your modified file will appear here when it is ready.' : 'Available after payment'}</span>
+                <span>{isPaid ? 'Your requested file will appear here when it is ready.' : 'Available after payment'}</span>
               </div>
             )}
           </Card>

@@ -11,6 +11,14 @@ export const JOB_STATUSES = [
 
 export type JobStatus = (typeof JOB_STATUSES)[number];
 
+/** Statuses that are set by the workflow, not by hand. They are listed only while a job is in that status. */
+export const WORKFLOW_ONLY_STATUSES: readonly JobStatus[] = ['Under Review', 'Awaiting Information', 'In Progress', 'Completed'];
+
+/** The steps shown for one job: the main statuses, plus the job's own status when it is a workflow-only one. */
+export function statusesFor(current: string): JobStatus[] {
+  return JOB_STATUSES.filter((status) => !WORKFLOW_ONLY_STATUSES.includes(status) || status === current);
+}
+
 export const SERVICE_LABELS: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original restoration',

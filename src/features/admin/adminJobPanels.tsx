@@ -14,7 +14,7 @@ import { Panel } from '@/features/admin/adminShared';
 import { FileDownloadList } from '@/features/jobs/JobFileActions';
 import { formatDateTime, formatMoney } from '@/features/jobs/jobFormat';
 import {
-  JOB_STATUSES,
+  statusesFor,
   PAYMENT_METHOD_LABELS,
   type JobEventRow,
   type JobFileRow,
@@ -44,9 +44,7 @@ export function StatusPanel({ job, onChanged }: PanelProps) {
 
 /** Status select with the Completed confirmation; used by the staff Status panel and inside Job progress. */
 export function StatusControl({ job, onChanged }: PanelProps) {
-  // Under Review, Awaiting Information, In Progress and Completed are set by the workflow steps, not by hand.
-  const HIDDEN: JobStatus[] = ['Under Review', 'Awaiting Information', 'In Progress', 'Completed'];
-  const statusOptions = JOB_STATUSES.filter((value) => !HIDDEN.includes(value) || value === job.status);
+  const statusOptions = statusesFor(job.status);
   const [status, setStatus] = useState<JobStatus>(job.status);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);

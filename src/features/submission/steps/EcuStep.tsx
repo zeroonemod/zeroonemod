@@ -17,7 +17,7 @@ export function EcuStep({ form, errors, update }: StepProps) {
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <p className="text-xs leading-relaxed text-neutral-400">
-            Add at least one clear photo of the label with the identification number, or a photo from your diagnostic session that shows the hardware or software numbers.
+            Add at least one clear photo of the label with the identification number, or a photo from your diagnostic session that shows the same information.
           </p>
         </div>
         {photos.length > 0 && (

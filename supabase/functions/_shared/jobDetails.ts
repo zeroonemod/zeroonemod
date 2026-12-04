@@ -16,7 +16,7 @@ const MAX_PHOTOS = 5;
 export const SERVICE_LABELS: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original file restoration',
-  decoding: 'Corrections (DPF, AdBlue, etc.)',
+  decoding: 'Corrections (DPF, AdBlue, EGR)',
   other_modification: 'Other supported modification',
   not_sure: 'Not sure',
 };

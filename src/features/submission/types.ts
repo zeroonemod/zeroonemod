@@ -10,7 +10,7 @@ export type CustomerType = 'individual' | 'workshop';
 export const SERVICE_OPTIONS: { value: RequestedService; label: string; description: string }[] = [
   { value: 'stage1_calibration', label: 'Stage 1 calibration', description: 'Performance calibration for supported files.' },
   { value: 'original_restoration', label: 'Original file restoration', description: 'Revert to stock.' },
-  { value: 'decoding', label: 'Corrections (DPF, AdBlue, etc.)', description: 'Supported corrections for compatible files.' },
+  { value: 'decoding', label: 'Corrections (DPF, AdBlue, EGR)', description: 'Check all other supported corrections on our ECU Services page.' },
   { value: 'other_modification', label: 'Custom request', description: 'Please describe your request in the comment section.' },
 ];
 

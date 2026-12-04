@@ -8,6 +8,7 @@ import { HoneypotField } from '@/components/ui/HoneypotField';
 import { SelectInput } from '@/components/ui/Select';
 import { ApiError, callFunction, errorMessage } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
+import { PhoneField } from '@/components/ui/PhoneInput';
 import { countryOptions } from '@/lib/countries';
 import { CUSTOMER_TYPE_OPTIONS, INITIAL_FORM, type CustomerType, type FormErrors, type WizardForm } from '@/features/submission/types';
 import { validateNewAccount } from '@/features/submission/validation';
@@ -94,7 +95,7 @@ export function CreateAccountForm({ onCreated, onLogIn }: CreateAccountFormProps
       {form.customerType === 'workshop' && (
         <TextInput id="su-company" label="Company name" autoComplete="organization" value={form.companyName} onChange={(e) => update('companyName', e.target.value)} error={errors.companyName} />
       )}
-      <TextInput id="su-phone" label="Phone" type="tel" optional inputMode="tel" autoComplete="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)} error={errors.phone} />
+      <PhoneField id="su-phone" label="Phone" optional value={form.phone} onChange={(value) => update('phone', value)} error={errors.phone} />
       <div className="flex flex-col gap-5">
         <TextInput
           id="su-password"

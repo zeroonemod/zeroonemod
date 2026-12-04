@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckboxField, TextInput } from '@/components/ui/FormField';
 import { SelectInput } from '@/components/ui/Select';
+import { PhoneField } from '@/components/ui/PhoneInput';
 import { countryOptions } from '@/lib/countries';
 import { HoneypotField } from '@/components/ui/HoneypotField';
 import { ConfirmSummary } from '@/features/submission/ConfirmSummary';
@@ -80,17 +81,7 @@ export function AboutStep({ form, errors, update, files, photos, accountComplete
             <div className="hidden sm:block" aria-hidden="true" />
           )}
           <div className="sm:col-span-2 sm:max-w-sm">
-            <TextInput
-              id="phone"
-              label="Phone"
-              type="tel"
-              optional
-              autoComplete="tel"
-              inputMode="tel"
-              value={form.phone}
-              onChange={(event) => update('phone', event.target.value)}
-              error={errors.phone}
-            />
+            <PhoneField id="phone" label="Phone" optional value={form.phone} onChange={(value) => update('phone', value)} error={errors.phone} />
           </div>
           {!signedIn && (
             <>

@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/FormField';
 import { SelectInput } from '@/components/ui/Select';
+import { PhoneField } from '@/components/ui/PhoneInput';
 import { countryOptions } from '@/lib/countries';
 import { useAuth } from '@/features/auth/useAuth';
 import { TwoFactorSettings } from '@/features/auth/TwoFactorSettings';
@@ -104,7 +105,7 @@ export function CustomerProfile() {
         <p className="mt-1 text-sm text-neutral-400">Signed in as {user?.email}</p>
         <form onSubmit={saveDetails} className="mt-6 grid gap-5 sm:grid-cols-2">
           <TextInput id="profile-name" label="Full name" value={details.full_name} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, full_name: e.target.value })} autoComplete="name" />
-          <TextInput id="profile-phone" label="Phone" type="tel" optional value={details.phone} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, phone: e.target.value })} autoComplete="tel" />
+          <PhoneField id="profile-phone" label="Phone" optional value={details.phone} onChange={(value) => setDetails({ ...details, phone: value })} />
           <TextInput id="profile-company" label="Company" optional value={details.company_name} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, company_name: e.target.value })} autoComplete="organization" />
           <SelectInput id="profile-country" label="Country" optional placeholder="Select your country" options={countryOptions(details.country)} value={details.country} onChange={(e) => setDetails({ ...details, country: e.target.value })} />
           <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">

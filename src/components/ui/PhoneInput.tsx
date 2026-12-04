@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { controlClass, describedBy, Field } from '@/components/ui/FormField';
 import { CHEVRON } from '@/components/ui/Select';
 import { COUNTRIES } from '@/lib/countries';
@@ -70,5 +71,41 @@ export function PhoneInput({ id, label, code, number, onCodeChange, onNumberChan
         />
       </div>
     </Field>
+  );
+}
+
+/** Splits a stored "+34 610 07 04 48" into its calling code and number part. */
+function splitPhone(value: string): { code: string; number: string } {
+  const text = value.trim();
+  const match = /^(\+\d{1,4})\s*(.*)$/.exec(text);
+  if (!match) return { code: DEFAULT_DIAL_CODE, number: text };
+  // A longer code wins, so +355 is not read as +3.
+  const known = DIAL_CODES.map((item) => item.code).filter((code) => text.startsWith(code)).sort((a, b) => b.length - a.length)[0];
+  if (!known) return { code: DEFAULT_DIAL_CODE, number: text.replace(/^\+\d*\s*/, '') };
+  return { code: known, number: text.slice(known.length).trim() };
+}
+
+interface PhoneFieldProps extends Omit<PhoneInputProps, 'code' | 'number' | 'onCodeChange' | 'onNumberChange'> {
+  /** The whole number as one string, "+34 610 07 04 48"; empty when no number is typed. */
+  value: string;
+  onChange: (value: string) => void;
+}
+
+/** PhoneInput for forms that keep the phone as one string: the calling code is always chosen and always saved with the number. */
+export function PhoneField({ value, onChange, ...rest }: PhoneFieldProps) {
+  const [code, setCode] = useState(() => splitPhone(value).code);
+  const number = splitPhone(value).number;
+  const emit = (nextCode: string, nextNumber: string) => onChange(nextNumber.trim() ? fullPhone(nextCode, nextNumber) : '');
+  return (
+    <PhoneInput
+      {...rest}
+      code={code}
+      number={number}
+      onCodeChange={(next) => {
+        setCode(next);
+        emit(next, number);
+      }}
+      onNumberChange={(next) => emit(code, next)}
+    />
   );
 }

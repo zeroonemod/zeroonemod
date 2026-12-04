@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckboxField, TextInput } from '@/components/ui/FormField';
 import { HoneypotField } from '@/components/ui/HoneypotField';
+import { PhoneField } from '@/components/ui/PhoneInput';
 import { ConfirmSummary } from '@/features/submission/ConfirmSummary';
 import type { StepProps } from '@/features/submission/types';
 
@@ -27,19 +28,7 @@ export function GuestContactStep({ form, errors, update, files, photos }: GuestC
           onChange={(event) => update('email', event.target.value)}
           error={errors.email}
         />
-        <TextInput
-          id="phone"
-          label="Phone number"
-          optional
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          maxLength={30}
-          placeholder="+34 600 000 000"
-          value={form.phone}
-          onChange={(event) => update('phone', event.target.value)}
-          error={errors.phone}
-        />
+        <PhoneField id="phone" label="Phone number" optional value={form.phone} onChange={(value) => update('phone', value)} error={errors.phone} />
         {errors.contact && (
           <p role="alert" className="-mt-3 text-sm text-red-400 sm:col-span-2">
             {errors.contact}

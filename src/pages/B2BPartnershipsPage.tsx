@@ -38,7 +38,7 @@ const BENEFITS = [
 export function B2BPartnershipsPage() {
   return (
     <ContentPage
-      label="Partnerships"
+      label="Partnerships & Accounts"
       title="B2B Partnerships"
       intro="ZEROONEMOD works with workshops, garages, tuning businesses and automotive professionals who need reliable remote file services for their own customers."
       description="B2B partnerships with ZEROONEMOD for workshops, garages, tuning businesses and automotive professionals."

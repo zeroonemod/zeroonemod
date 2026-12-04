@@ -17,6 +17,7 @@ export function ServiceStep({ form, errors, update }: StepProps) {
         id="serviceComments"
         label="Comments"
         optional
+        placeholder="Please describe your specific request if you cannot find it in the list."
         value={form.serviceComments}
         onChange={(event) => update('serviceComments', event.target.value)}
         error={errors.serviceComments}

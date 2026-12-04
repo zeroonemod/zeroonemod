@@ -22,7 +22,7 @@ export function JobVehicleDetails({ job }: { job: JobRow }) {
       <Detail label="Submitted" value={formatDate(job.created_at)} />
       <Detail label="Service" value={`${job.file_type} · ${SERVICE_LABELS[job.requested_service] ?? job.requested_service}`} />
       <Detail label="Vehicle" value={vehicleLabel(job)} />
-      <Detail label="Engine capacity" value={job.vehicle_engine} />
+      <Detail label="Engine Capacity" value={job.vehicle_engine} />
       <Detail label="Fuel type" value={job.vehicle_fuel_type} />
       <Detail label="VIN" value={job.vehicle_vin} mono />
       <Detail label="Power" value={job.vehicle_power ? `${job.vehicle_power} ${job.vehicle_power_unit ?? ''}` : null} />

@@ -56,19 +56,24 @@ export function EcuStep({ form, errors, update }: StepProps) {
         )}
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         {(
           [
-            ['hardwareNumber', 'ECU supplier part number'],
-            ['manufacturer', 'Car manufacturer part number'],
-            ['softwareNumber', 'Hardware / software version number'],
-            ['identificationNumbers', 'Serial number'],
-          ] as const
-        ).map(([key, label]) => (
+            ['hardwareNumber', 'ECU supplier part number', 'Ex: 10 digits starting with 0281 (diesel) or 0261 (petrol)'],
+            ['manufacturer', 'Car manufacturer part number', undefined],
+            ['softwareNumber', 'Hardware / software version number', undefined],
+            ['identificationNumbers', 'Serial number', undefined],
+          ] as ReadonlyArray<readonly [
+            "hardwareNumber" | "manufacturer" | "softwareNumber" | "identificationNumbers",
+            string,
+            string | undefined,
+          ]>
+        ).map(([key, label, placeholder]) => (
           <TextInput
             key={key}
             id={key}
             label={label}
+            placeholder={placeholder}
             optional
             value={form[key]}
             onChange={(event) => update(key, event.target.value)}

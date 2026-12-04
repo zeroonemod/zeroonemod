@@ -11,19 +11,24 @@ interface ContentPageProps {
   title: string;
   intro?: string;
   description: string;
+  /** Optional button shown on the right of the heading. */
+  action?: ReactNode;
   children: ReactNode;
 }
 
-export function ContentPage({ label, title, intro, description, children }: ContentPageProps) {
+export function ContentPage({ label, title, intro, description, action, children }: ContentPageProps) {
   useDocumentMeta({ title: `${title} | ZEROONEMOD`, description });
 
   return (
     <PageLayout>
       <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 py-16 sm:px-8 sm:py-24">
-        <header className="flex max-w-3xl flex-col gap-4">
-          <p className="eyebrow">{label}</p>
-          <h1 className="text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl">{title}</h1>
-          {intro && <p className="text-base leading-[1.5] text-neutral-400 sm:text-lg">{intro}</p>}
+        <header className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div className="flex max-w-3xl flex-col gap-4">
+            <p className="eyebrow">{label}</p>
+            <h1 className="text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl">{title}</h1>
+            {intro && <p className="text-base leading-[1.5] text-neutral-400 sm:text-lg">{intro}</p>}
+          </div>
+          {action && <div className="shrink-0 md:pt-8">{action}</div>}
         </header>
         {children}
       </div>

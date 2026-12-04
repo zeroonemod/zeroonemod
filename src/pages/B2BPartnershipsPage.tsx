@@ -1,5 +1,6 @@
 import { Briefcase, FolderOpen, History, Lock, MessageSquare, Send } from 'lucide-react';
 import { ContentPage, FeatureCard } from '@/components/content/ContentPage';
+import { ButtonLink } from '@/components/ui/Button';
 
 const BENEFITS = [
   {
@@ -41,6 +42,11 @@ export function B2BPartnershipsPage() {
       title="B2B Partnerships"
       intro="ZEROONEMOD works with workshops, garages, tuning businesses and automotive professionals who need reliable remote file services for their own customers."
       description="B2B partnerships with ZEROONEMOD for workshops, garages, tuning businesses and automotive professionals."
+      action={
+        <ButtonLink to="/login?tab=create" size="lg">
+          Create account
+        </ButtonLink>
+      }
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {BENEFITS.map((benefit) => (

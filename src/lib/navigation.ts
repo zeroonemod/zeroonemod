@@ -8,14 +8,14 @@ export interface HeaderLink {
 
 export const HEADER_LINKS: readonly HeaderLink[] = [
   { label: 'Services', to: '/#services' },
+  { label: 'Workflow', to: '/#how-it-works' },
+  { label: 'B2B', to: '/#b2b' },
   {
     label: 'About',
     to: '/about',
     children: [
       { label: 'About us', to: '/about' },
       { label: 'Why ZEROONEMOD', to: '/#why' },
-      { label: 'Workflow', to: '/#how-it-works' },
-      { label: 'B2B', to: '/#b2b' },
     ],
   },
   { label: 'Contact', to: '/contact' },

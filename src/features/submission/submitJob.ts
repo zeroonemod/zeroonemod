@@ -1,7 +1,7 @@
 import { callFunction } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { JOB_FILES_BUCKET as BUCKET, toStorageFileName } from '@/lib/storagePaths';
-import type { WizardForm } from '@/features/submission/types';
+import { SERVICE_OPTIONS, type WizardForm } from '@/features/submission/types';
 
 export type AccountStatus = 'signed_in' | 'created' | 'exists' | 'invited' | 'unavailable';
 
@@ -28,8 +28,8 @@ function jobDetailsPayload(form: WizardForm) {
   const power = form.power.trim().replace(',', '.');
   return {
     fileType: form.fileType,
-    requestedService: form.requestedService,
-    serviceComments: form.serviceComments.trim(),
+    requestedService: form.requestedServices[0],
+    serviceComments: serviceCommentsFor(form),
     vehicle: {
       make: form.make.trim(),
       model: form.model.trim(),
@@ -120,4 +120,11 @@ export async function submitJob(form: WizardForm, files: File[], photos: File[],
   }
 
   return { reference: result.reference, accountStatus: result.accountStatus as AccountStatus };
+}
+
+/** The job stores one main service; any extra choices are listed at the start of the comments. */
+function serviceCommentsFor(form: WizardForm): string {
+  const labels = SERVICE_OPTIONS.filter((option) => form.requestedServices.includes(option.value)).map((option) => option.label);
+  const note = labels.length > 1 ? `Services requested: ${labels.join(', ')}.` : '';
+  return [note, form.serviceComments.trim()].filter(Boolean).join('\n').slice(0, 1000);
 }

@@ -23,7 +23,7 @@ const LAST_STEP = WIZARD_STEPS.length - 1;
 
 const STEP_TITLES = [
   { title: 'Your file', description: 'Choose the control unit, attach your decrypted file and tell us what you need.' },
-  { title: 'Vehicle and ECU', description: 'These details help us check file compatibility.' },
+  { title: 'Vehicle and ECU', description: '' },
   { title: 'About you and confirm', description: 'Check your summary, then confirm to send the file for review.' },
 ];
 
@@ -183,7 +183,7 @@ export function SubmitWizard({ guest = false }: { guest?: boolean }) {
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl font-bold leading-[1.2] tracking-tight sm:text-3xl">{current.title}</h2>
-            <p className="text-sm leading-[1.5] text-neutral-400">{current.description}</p>
+            {current.description && <p className="text-sm leading-[1.5] text-neutral-400">{current.description}</p>}
           </div>
 
           {step === 0 && <YourFileStep {...baseProps} />}

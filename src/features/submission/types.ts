@@ -43,7 +43,7 @@ export const CUSTOMER_TYPE_OPTIONS: { value: CustomerType; label: string }[] = [
 
 export interface WizardForm {
   fileType: FileType | '';
-  requestedService: RequestedService | '';
+  requestedServices: RequestedService[];
   serviceComments: string;
   make: string;
   model: string;
@@ -77,7 +77,7 @@ export type FormErrors = Partial<Record<keyof WizardForm | 'files' | 'photos' | 
 
 export const INITIAL_FORM: WizardForm = {
   fileType: '',
-  requestedService: '',
+  requestedServices: [],
   serviceComments: '',
   make: '',
   model: '',

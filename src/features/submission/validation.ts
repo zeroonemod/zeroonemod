@@ -15,7 +15,7 @@ function validateFileType(form: WizardForm, hasFiles: boolean, errors: FormError
 }
 
 function validateService(form: WizardForm, errors: FormErrors) {
-  if (!form.requestedService) errors.requestedService = 'Choose the service you need.';
+  if (!form.requestedServices.length) errors.requestedServices = 'Choose at least one service.';
   if (form.serviceComments.length > 1000) errors.serviceComments = 'Please keep comments under 1000 characters.';
 }
 

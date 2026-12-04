@@ -9,7 +9,7 @@ interface ConfirmSummaryProps {
 }
 
 export function ConfirmSummary({ form, files, photos, guest = false }: ConfirmSummaryProps) {
-  const serviceLabel = SERVICE_OPTIONS.find((option) => option.value === form.requestedService)?.label ?? '';
+  const serviceLabel = SERVICE_OPTIONS.filter((option) => form.requestedServices.includes(option.value)).map((option) => option.label).join(', ');
   const customerTypeLabel = CUSTOMER_TYPE_OPTIONS.find((option) => option.value === form.customerType)?.label ?? '';
   const gearboxLabel = GEARBOX_OPTIONS.find((option) => option.value === form.gearboxType)?.label ?? '';
   const power = form.power.trim() ? `${form.power.trim()} ${form.powerUnit}` : '';

@@ -11,7 +11,7 @@ export const SERVICE_OPTIONS: { value: RequestedService; label: string; descript
   { value: 'stage1_calibration', label: 'Stage 1 calibration', description: 'Performance calibration for supported files.' },
   { value: 'original_restoration', label: 'Original file restoration', description: 'Revert to stock.' },
   { value: 'decoding', label: 'Corrections (DPF, AdBlue, etc.)', description: 'Supported corrections for compatible files.' },
-  { value: 'other_modification', label: 'Other supported modification', description: 'Any other modification we currently offer.' },
+  { value: 'other_modification', label: 'Other', description: 'Any other modification we currently offer.' },
 ];
 
 export const FUEL_OPTIONS = ['Petrol', 'Diesel', 'Hybrid', 'Other'] as const;

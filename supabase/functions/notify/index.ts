@@ -150,10 +150,8 @@ Deno.serve(async (req) => {
         if (!job.payment_link) return json(req, { sent: false });
         message = {
           to: customerEmail!,
-          subject: job.quote_amount !== null
-            ? `Your service costs ${formatMoney(Number(job.quote_amount), job.quote_currency)} · ${job.reference}`
-            : `Payment link for ${job.reference}`,
-          heading: job.quote_amount !== null ? `Your service costs ${formatMoney(Number(job.quote_amount), job.quote_currency)}` : 'Your payment link is ready',
+          subject: `Your quotation and payment link · ${job.reference}`,
+          heading: 'Your quotation and payment link',
           paragraphs: [
             hello,
             'We have reviewed your file. Pay securely with card or PayPal using the button below. We complete your file and send it to you as soon as the payment is confirmed. You receive the invoice by email after paying.',

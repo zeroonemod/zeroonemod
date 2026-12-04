@@ -26,7 +26,7 @@ const ORIGINAL_FILE_HELP = (
   </>
 );
 
-const DEFAULT_TITLE = 'Drag and drop your original ECU/TCU file or click to upload';
+const DEFAULT_TITLE = 'Drag and drop your ECU/TCU file or click to upload';
 
 export function UploadDropzone({
   onFilesSelected,
@@ -99,7 +99,7 @@ export function UploadDropzone({
             {title === DEFAULT_TITLE ? (
               <>
                 {/* Phones have no drag and drop: a short, direct instruction. */}
-                <span className="sm:hidden">Tap to upload your original ECU/TCU file</span>
+                <span className="sm:hidden">Tap to upload your ECU/TCU file</span>
                 <span className="hidden sm:inline">{title}</span>
               </>
             ) : (

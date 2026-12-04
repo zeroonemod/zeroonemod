@@ -32,7 +32,7 @@ export function AttachedFiles({ error }: { error?: string }) {
 
       <UploadDropzone
         onFilesSelected={addFiles}
-        title={files.length > 0 ? 'Add another file' : 'Drag and drop your original ECU/TCU file or click to upload'}
+        title={files.length > 0 ? 'Add another file' : 'Drag and drop your ECU/TCU file or click to upload'}
         error={error}
       />
     </>

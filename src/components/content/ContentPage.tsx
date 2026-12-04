@@ -28,7 +28,7 @@ export function ContentPage({ label, title, intro, description, action, children
             <h1 className="text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl">{title}</h1>
             {intro && <p className="text-base leading-[1.5] text-neutral-400 sm:text-lg">{intro}</p>}
           </div>
-          {action && <div className="shrink-0 md:pt-8">{action}</div>}
+          {action && <div className="shrink-0 md:pt-16">{action}</div>}
         </header>
         {children}
       </div>

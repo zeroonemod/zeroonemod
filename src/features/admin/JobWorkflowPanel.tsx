@@ -80,7 +80,7 @@ export function JobWorkflowPanel({ job, completed, events, onChanged }: JobWorkf
         </summary>
         <div className="mt-4">
           <p className="mb-4 text-xs leading-relaxed text-neutral-500">
-            Only for special cases, for example Awaiting Information when you need something from the customer. The steps above set the status by themselves.
+            Only for special cases. The steps above set the status by themselves.
           </p>
           <StatusControl key={job.updated_at} job={job} onChanged={onChanged} />
         </div>

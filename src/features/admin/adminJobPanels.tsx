@@ -11,7 +11,6 @@ import { copyText } from '@/lib/clipboard';
 import { JOB_FILES_BUCKET } from '@/lib/storagePaths';
 import { supabase } from '@/lib/supabase';
 import { Panel } from '@/features/admin/adminShared';
-import { useIsAdmin } from '@/features/auth/RequireAuth';
 import { FileDownloadList } from '@/features/jobs/JobFileActions';
 import { formatDateTime, formatMoney } from '@/features/jobs/jobFormat';
 import {
@@ -45,8 +44,9 @@ export function StatusPanel({ job, onChanged }: PanelProps) {
 
 /** Status select with the Completed confirmation; used by the staff Status panel and inside Job progress. */
 export function StatusControl({ job, onChanged }: PanelProps) {
-  const isAdmin = useIsAdmin();
-  const statusOptions = JOB_STATUSES.filter((value) => isAdmin || value !== 'Delivered' || job.status === 'Delivered');
+  // Under Review, Awaiting Information, In Progress and Delivered are set by the workflow steps, not by hand.
+  const HIDDEN: JobStatus[] = ['Under Review', 'Awaiting Information', 'In Progress', 'Delivered'];
+  const statusOptions = JOB_STATUSES.filter((value) => !HIDDEN.includes(value) || value === job.status);
   const [status, setStatus] = useState<JobStatus>(job.status);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);

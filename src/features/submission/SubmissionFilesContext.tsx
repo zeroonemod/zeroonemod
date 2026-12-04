@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
-export const MAX_HARDWARE_PHOTOS = 5;
+export const MAX_HARDWARE_PHOTOS = 2;
 
 interface SubmissionFilesValue {
   /** Original ECU/TCU files. */

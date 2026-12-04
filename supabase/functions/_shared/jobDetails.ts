@@ -11,7 +11,7 @@ const GEARBOX_TYPES = ['manual', 'automatic', 'dual_clutch', 'cvt', 'other'] as 
 const POWER_UNITS = ['HP', 'kW'] as const;
 const VIN = /^[A-HJ-NPR-Z0-9]{17}$/;
 const STORAGE_NAME = /^[A-Za-z0-9._-]{1,120}$/;
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 2;
 
 export const SERVICE_LABELS: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
@@ -112,7 +112,7 @@ export function parseJobDetails(body: Record<string, unknown>): JobDetails | nul
   };
 }
 
-/** Optional photos of the ECU/TCU label, uploaded like the files. Images only, at most 5. */
+/** Optional photos of the ECU/TCU label, uploaded like the files. Images only, at most 2. */
 /** At least one photo of the ECU/TCU label is required (it replaces typing the numbers by hand). */
 export function parsePhotos(value: unknown): UploadedFile[] | null {
   if (!Array.isArray(value) || value.length === 0 || value.length > MAX_PHOTOS) return null;

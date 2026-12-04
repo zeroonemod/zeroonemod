@@ -18,16 +18,7 @@ export function FileTypeStep({ form, errors, update }: StepProps) {
         ]}
       />
 
-      <div className="flex flex-col gap-4">
-        <div>
-          <p className="text-sm font-medium text-neutral-200">Original file(s)</p>
-          <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-            Upload the untouched original file from your ECU or TCU. Any format, multiple files allowed.
-          </p>
-        </div>
-
-        <AttachedFiles error={errors.files} />
-      </div>
+      <AttachedFiles error={errors.files} />
     </div>
   );
 }

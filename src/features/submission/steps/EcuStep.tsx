@@ -56,6 +56,27 @@ export function EcuStep({ form, errors, update }: StepProps) {
         )}
       </div>
 
+      <div className="grid gap-6 sm:grid-cols-2">
+        <TextInput
+          id="hardwareNumber"
+          label="Hardware number"
+          optional
+          value={form.hardwareNumber}
+          onChange={(event) => update('hardwareNumber', event.target.value)}
+          error={errors.hardwareNumber}
+          autoComplete="off"
+        />
+        <TextInput
+          id="softwareNumber"
+          label="Software number"
+          optional
+          value={form.softwareNumber}
+          onChange={(event) => update('softwareNumber', event.target.value)}
+          error={errors.softwareNumber}
+          autoComplete="off"
+        />
+      </div>
+
       <TextInput
         id="manufacturer"
         label="ECU / TCU manufacturer"

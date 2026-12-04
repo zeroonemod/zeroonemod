@@ -173,7 +173,9 @@ export function VehicleStep({ previousVehicles = [], onApplyVehicle, ...props }:
 
       <div className="flex flex-col gap-6 border-t border-white/[0.08] pt-8">
         <div>
-          <p className="text-sm font-semibold text-neutral-200">ECU/TCU details</p>
+          <p className="text-sm font-semibold text-neutral-200">
+            ECU/TCU details <span className="font-normal text-neutral-400">(upload photo or type manually)</span>
+          </p>
         </div>
         <EcuStep {...props} />
       </div>

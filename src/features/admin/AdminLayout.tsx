@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Briefcase, HelpCircle, Handshake, LayoutDashboard, LogOut, Menu, MessageSquare, Settings, Users, X } from 'lucide-react';
+import { Briefcase, HelpCircle, LayoutDashboard, LogOut, Menu, MessageSquare, Settings, Users, X } from 'lucide-react';
 import { Wordmark } from '@/components/layout/Wordmark';
 import { useAuth } from '@/features/auth/useAuth';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -10,7 +10,6 @@ const ADMIN_NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, staff: true },
   { to: '/admin/jobs', label: 'Jobs', icon: Briefcase, end: false, staff: true },
   { to: '/admin/customers', label: 'Customers', icon: Users, end: false, staff: false },
-  { to: '/admin/partners', label: 'Partners', icon: Handshake, end: false, staff: false },
   { to: '/admin/messages', label: 'Messages', icon: MessageSquare, end: false, staff: true },
   { to: '/admin/faq', label: 'FAQ', icon: HelpCircle, end: false, staff: false },
   { to: '/admin/settings', label: 'Settings', icon: Settings, end: false, staff: false },

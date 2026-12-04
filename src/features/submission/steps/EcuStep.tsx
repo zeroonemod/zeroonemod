@@ -49,7 +49,7 @@ export function EcuStep({ form, errors, update }: StepProps) {
             accept="image/*"
             icon={<Camera className="h-5 w-5" aria-hidden="true" />}
             onFilesSelected={addPhotos}
-            title={photos.length > 0 ? 'Add another photo' : 'Upload label photo'}
+            title={photos.length > 0 ? 'Add another photo' : 'Upload photo'}
             description={photos.length > 0 ? 'Optional: the identification number or another side of the label.' : 'Photo of the ECU/TCU label where the serial numbers are printed.'}
             error={errors.photos}
           />

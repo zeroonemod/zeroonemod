@@ -22,7 +22,7 @@ function validateService(form: WizardForm, errors: FormErrors) {
 function validateVehicle(form: WizardForm, errors: FormErrors) {
   requireText(errors, 'make', form.make, 'Enter the vehicle make.', 60);
   requireText(errors, 'model', form.model, 'Enter the vehicle model.', 60);
-  requireText(errors, 'engine', form.engine, 'Enter the engine code or description.', 80);
+  requireText(errors, 'engine', form.engine, 'Enter the engine capacity.', 80);
   if (!form.fuelType) errors.fuelType = 'Choose the fuel type.';
 
   const year = Number(form.year);

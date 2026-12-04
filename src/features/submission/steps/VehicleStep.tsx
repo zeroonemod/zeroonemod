@@ -76,7 +76,7 @@ export function VehicleStep({ previousVehicles = [], onApplyVehicle, ...props }:
         />
         <TextInput
           id="engine"
-          label="Engine"
+          label="Engine capacity"
           placeholder="e.g. 2.0 TDI, code CUNA"
           value={form.engine}
           onChange={(event) => update('engine', event.target.value)}

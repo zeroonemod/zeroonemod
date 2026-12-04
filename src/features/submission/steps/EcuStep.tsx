@@ -16,7 +16,6 @@ export function EcuStep({ form, errors, update }: StepProps) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-medium text-neutral-200">ECU / TCU label photos</p>
           <p className="text-xs leading-relaxed text-neutral-400">
             Add at least one clear photo of the label with the hardware and software numbers (serial numbers). You can add up to{' '}
             {MAX_HARDWARE_PHOTOS} photos, for example a second one with the identification number.

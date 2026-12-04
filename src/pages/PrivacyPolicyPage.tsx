@@ -64,7 +64,7 @@ export function PrivacyPolicyPage() {
             <LegalParagraphs>
               <p>
                 We keep job files and related records for as long as needed to deliver and support the service, and
-                then for the periods required by law. Contact and partner request messages are kept only as long as
+                then for the periods required by law. Files you upload and the files we deliver are deleted automatically one year after the job was created; the job record and payment details are kept. Contact and partner request messages are kept only as long as
                 needed to answer them and resolve the matter. Original files may be removed earlier on request, unless
                 we must keep them for legal reasons.
               </p>

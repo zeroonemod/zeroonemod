@@ -43,7 +43,7 @@ export function B2BPartnershipsPage() {
       intro="ZEROONEMOD works with workshops, garages, tuning businesses and automotive professionals who need reliable remote file services for their own customers."
       description="B2B partnerships with ZEROONEMOD for workshops, garages, tuning businesses and automotive professionals."
       action={
-        <ButtonLink to="/login?tab=create" size="lg">
+        <ButtonLink to="/login?tab=create" size="lg" className="min-w-[14rem]">
           Create account
         </ButtonLink>
       }

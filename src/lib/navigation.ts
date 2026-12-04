@@ -1,10 +1,25 @@
 /** Header menu: homepage sections first (they scroll to the section), then pages. */
-export const HEADER_LINKS = [
+export interface HeaderLink {
+  label: string;
+  to: string;
+  /** Small dropdown under the link; the first entry is the page itself. */
+  children?: readonly { label: string; to: string }[];
+}
+
+export const HEADER_LINKS: readonly HeaderLink[] = [
   { label: 'Services', to: '/#services' },
-  { label: 'How it works', to: '/#how-it-works' },
-  { label: 'About', to: '/about' },
+  {
+    label: 'About',
+    to: '/about',
+    children: [
+      { label: 'About us', to: '/about' },
+      { label: 'Why ZEROONEMOD', to: '/#why' },
+      { label: 'Workflow', to: '/#how-it-works' },
+      { label: 'B2B', to: '/#b2b' },
+    ],
+  },
   { label: 'Contact', to: '/contact' },
-] as const;
+];
 
 /** Footer navigation, shown as two columns: services first, then company pages. */
 export const FOOTER_NAV_COLUMNS = [

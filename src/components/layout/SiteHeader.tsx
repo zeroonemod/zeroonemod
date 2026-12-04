@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { HEADER_LINKS } from '@/lib/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { HEADER_LINKS, type HeaderLink } from '@/lib/navigation';
 import { buttonClasses } from '@/components/ui/Button';
 import { Wordmark } from '@/components/layout/Wordmark';
 
@@ -15,6 +15,58 @@ const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'text-white' : 'text-neutral-300'
   }`;
 
+/** Desktop link with a small dropdown: opens on hover, focus or click, closes on Escape, outside click or navigation. */
+function DesktopDropdown({ link }: { link: HeaderLink }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+  const location = useLocation();
+
+  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: MouseEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <li ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen(true)}
+        className={`${desktopLinkClass({ isActive: location.pathname === link.to })} inline-flex items-center gap-1`}
+      >
+        {link.label}
+        <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <ul className="absolute left-0 top-full z-50 min-w-[13rem] rounded-xl border border-white/10 bg-canvas p-2 shadow-2xl">
+          {link.children?.map((child) => (
+            <li key={child.to}>
+              <Link
+                to={child.to}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-300 transition-colors duration-200 hover:bg-white/5 hover:text-white"
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -25,19 +77,23 @@ export function SiteHeader() {
         <div className="hidden items-center justify-start lg:flex">
           <nav aria-label="Primary">
             <ul className="flex items-center gap-6 xl:gap-8">
-              {HEADER_LINKS.map((link) => (
-                <li key={link.to}>
-                  {link.to.includes('#') ? (
-                    <Link to={link.to} className={desktopLinkClass({ isActive: false })}>
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <NavLink to={link.to} className={desktopLinkClass}>
-                      {link.label}
-                    </NavLink>
-                  )}
-                </li>
-              ))}
+              {HEADER_LINKS.map((link) =>
+                link.children ? (
+                  <DesktopDropdown key={link.label} link={link} />
+                ) : (
+                  <li key={link.to}>
+                    {link.to.includes('#') ? (
+                      <Link to={link.to} className={desktopLinkClass({ isActive: false })}>
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <NavLink to={link.to} className={desktopLinkClass}>
+                        {link.label}
+                      </NavLink>
+                    )}
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
         </div>
@@ -72,19 +128,21 @@ export function SiteHeader() {
       {menuOpen && (
         <nav id="mobile-menu" aria-label="Mobile" className="border-t border-white/[0.08] bg-canvas shadow-2xl lg:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col px-4">
-            {HEADER_LINKS.map((link) => (
-              <li key={link.to}>
-                {link.to.includes('#') ? (
-                  <Link to={link.to} onClick={closeMenu} className={mobileLinkClass({ isActive: false })}>
-                    {link.label}
-                  </Link>
-                ) : (
-                  <NavLink to={link.to} onClick={closeMenu} className={mobileLinkClass}>
-                    {link.label}
-                  </NavLink>
-                )}
-              </li>
-            ))}
+            {HEADER_LINKS.flatMap((link) =>
+              (link.children ?? [link]).map((item) => (
+                <li key={item.to}>
+                  {item.to.includes('#') ? (
+                    <Link to={item.to} onClick={closeMenu} className={mobileLinkClass({ isActive: false })}>
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <NavLink to={item.to} onClick={closeMenu} className={mobileLinkClass}>
+                      {item.label}
+                    </NavLink>
+                  )}
+                </li>
+              )),
+            )}
             <li>
               <NavLink to="/login" onClick={closeMenu} className={mobileLinkClass}>
                 Log in / Create account

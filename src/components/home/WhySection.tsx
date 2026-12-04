@@ -34,7 +34,7 @@ const REASONS: ReasonItem[] = [
 
 export function WhySection() {
   return (
-    <section className="border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
+    <section id="why" className="scroll-mt-24 border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 sm:px-8">
         <SectionHeading
           eyebrow="Why ZEROONEMOD"

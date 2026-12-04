@@ -6,7 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export function B2BSection() {
   return (
-    <section className="border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
+    <section id="b2b" className="scroll-mt-24 border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 sm:px-8">
         <SectionHeading eyebrow="B2B" />
         <Card padding="lg" className="group flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">

@@ -59,7 +59,7 @@ export function EcuStep({ form, errors, update }: StepProps) {
       <div className="grid items-end gap-6 sm:grid-cols-2">
         {(
           [
-            ['hardwareNumber', 'ECU supplier part number', '10 digits'],
+            ['hardwareNumber', 'ECU supplier part number', undefined],
             ['manufacturer', 'Car manufacturer part number', undefined],
             ['softwareNumber', 'Hardware / software version number', undefined],
             ['identificationNumbers', 'Serial number', undefined],

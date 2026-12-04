@@ -124,7 +124,7 @@ export function CustomerJobDetail({ reference }: { reference: string }) {
             <p className="mt-5 whitespace-pre-wrap border-t border-white/[0.08] pt-5 text-sm leading-[1.5] text-neutral-300">{job.service_comments}</p>
           )}
           <div className="mt-5 border-t border-white/[0.08] pt-5">
-            <p className="mb-3 text-sm font-medium text-neutral-200">Your files</p>
+            <p className="mb-3 text-sm font-medium text-neutral-200">Your decrypted files</p>
             <FileDownloadList
               files={originals}
               emptyText={job.files_deleted_at ? 'Files were removed under our retention policy.' : 'No original files on this job.'}

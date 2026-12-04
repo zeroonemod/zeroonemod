@@ -51,3 +51,10 @@ export const DEFAULT_COUNTRY = COUNTRIES[0];
 export function countryByName(name: string) {
   return COUNTRIES.find((country) => country.name === name);
 }
+
+/** Options for a country dropdown. A saved value that is not in the list stays selectable. */
+export function countryOptions(current = ''): { value: string; label: string }[] {
+  const options = COUNTRIES.map((country) => ({ value: country.name, label: country.name }));
+  if (current && !options.some((option) => option.value === current)) options.unshift({ value: current, label: current });
+  return options;
+}

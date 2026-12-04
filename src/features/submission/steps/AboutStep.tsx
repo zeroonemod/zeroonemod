@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckboxField, TextInput } from '@/components/ui/FormField';
 import { SelectInput } from '@/components/ui/Select';
+import { countryOptions } from '@/lib/countries';
 import { HoneypotField } from '@/components/ui/HoneypotField';
 import { ConfirmSummary } from '@/features/submission/ConfirmSummary';
 import { CUSTOMER_TYPE_OPTIONS, type CustomerType, type StepProps } from '@/features/submission/types';
@@ -48,10 +49,11 @@ export function AboutStep({ form, errors, update, files, photos, accountComplete
             hint="We send your order updates and reference here."
           />
           )}
-          <TextInput
+          <SelectInput
             id="country"
             label="Country"
-            autoComplete="country-name"
+            placeholder="Select your country"
+            options={countryOptions(form.country)}
             value={form.country}
             onChange={(event) => update('country', event.target.value)}
             error={errors.country}

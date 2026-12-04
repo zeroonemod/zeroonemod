@@ -5,6 +5,8 @@ import { NoticeLine, type Notice } from '@/components/ui/Alert';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/FormField';
+import { SelectInput } from '@/components/ui/Select';
+import { countryOptions } from '@/lib/countries';
 import { useAuth } from '@/features/auth/useAuth';
 import { TwoFactorSettings } from '@/features/auth/TwoFactorSettings';
 import { supabase } from '@/lib/supabase';
@@ -104,7 +106,7 @@ export function CustomerProfile() {
           <TextInput id="profile-name" label="Full name" value={details.full_name} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, full_name: e.target.value })} autoComplete="name" />
           <TextInput id="profile-phone" label="Phone" type="tel" optional value={details.phone} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, phone: e.target.value })} autoComplete="tel" />
           <TextInput id="profile-company" label="Company" optional value={details.company_name} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, company_name: e.target.value })} autoComplete="organization" />
-          <TextInput id="profile-country" label="Country" optional value={details.country} onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails({ ...details, country: e.target.value })} autoComplete="country-name" />
+          <SelectInput id="profile-country" label="Country" optional placeholder="Select your country" options={countryOptions(details.country)} value={details.country} onChange={(e) => setDetails({ ...details, country: e.target.value })} />
           <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
             <NoticeLine notice={detailsNotice} />
             <Button type="submit" disabled={savingDetails} className="w-full sm:ml-auto sm:w-auto">

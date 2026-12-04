@@ -8,6 +8,7 @@ import { HoneypotField } from '@/components/ui/HoneypotField';
 import { SelectInput } from '@/components/ui/Select';
 import { ApiError, callFunction, errorMessage } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
+import { countryOptions } from '@/lib/countries';
 import { CUSTOMER_TYPE_OPTIONS, INITIAL_FORM, type CustomerType, type FormErrors, type WizardForm } from '@/features/submission/types';
 import { validateNewAccount } from '@/features/submission/validation';
 
@@ -80,7 +81,7 @@ export function CreateAccountForm({ onCreated, onLogIn }: CreateAccountFormProps
         <TextInput id="su-last" label="Last name" autoComplete="family-name" value={form.lastName} onChange={(e) => update('lastName', e.target.value)} error={errors.lastName} />
       </div>
       <TextInput id="su-email" label="Email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={form.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
-      <TextInput id="su-country" label="Country" autoComplete="country-name" value={form.country} onChange={(e) => update('country', e.target.value)} error={errors.country} />
+      <SelectInput id="su-country" label="Country" placeholder="Select your country" options={countryOptions(form.country)} value={form.country} onChange={(e) => update('country', e.target.value)} error={errors.country} />
       <SelectInput
           id="su-type"
           label="Customer type"

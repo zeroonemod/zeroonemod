@@ -6,8 +6,8 @@ import { MAX_HARDWARE_PHOTOS, useSubmissionFiles } from '@/features/submission/S
 import type { StepProps } from '@/features/submission/types';
 
 /**
- * ECU/TCU details: photos of the unit's label are required and replace typing the hardware,
- * software and identification numbers by hand. The manufacturer stays optional.
+ * ECU/TCU details: a photo of the unit label, or the part and serial numbers typed by hand.
+ * All four number fields are optional; at least a photo or one number is needed.
  */
 export function EcuStep({ form, errors, update }: StepProps) {
   const { photos, addPhotos, removePhoto } = useSubmissionFiles();
@@ -57,47 +57,26 @@ export function EcuStep({ form, errors, update }: StepProps) {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextInput
-          id="hardwareNumber"
-          label="Hardware number"
-          optional
-          value={form.hardwareNumber}
-          onChange={(event) => update('hardwareNumber', event.target.value)}
-          error={errors.hardwareNumber}
-          autoComplete="off"
-        />
-        <TextInput
-          id="softwareNumber"
-          label="Software number"
-          optional
-          value={form.softwareNumber}
-          onChange={(event) => update('softwareNumber', event.target.value)}
-          error={errors.softwareNumber}
-          autoComplete="off"
-        />
-        <div className="sm:col-span-full">
+        {(
+          [
+            ['hardwareNumber', 'ECU supplier part number'],
+            ['manufacturer', 'Car manufacturer part number'],
+            ['softwareNumber', 'Hardware / software version number'],
+            ['identificationNumbers', 'Serial number'],
+          ] as const
+        ).map(([key, label]) => (
           <TextInput
-            id="identificationNumbers"
-            label="Serial number"
+            key={key}
+            id={key}
+            label={label}
             optional
-            value={form.identificationNumbers}
-            onChange={(event) => update('identificationNumbers', event.target.value)}
-            error={errors.identificationNumbers}
+            value={form[key]}
+            onChange={(event) => update(key, event.target.value)}
+            error={errors[key]}
             autoComplete="off"
           />
-        </div>
+        ))}
       </div>
-
-      <TextInput
-        id="manufacturer"
-        label="ECU / TCU manufacturer"
-        optional
-        placeholder="e.g. Bosch, Continental, Delphi"
-        value={form.manufacturer}
-        onChange={(event) => update('manufacturer', event.target.value)}
-        error={errors.manufacturer}
-        autoComplete="off"
-      />
     </div>
   );
 }

@@ -294,9 +294,9 @@ function ConvertGuestPanel({ job, onChanged }: { job: JobRow; onChanged: () => v
           {field('engine', 'Engine')}
           <SelectInput id="convert-fuel" label="Fuel type" placeholder="Select" value={form.fuelType} onChange={(e) => set('fuelType', e.target.value)} options={FUEL_OPTIONS.map((fuel) => ({ value: fuel, label: fuel }))} />
           {field('vin', 'VIN', { maxLength: 17, className: 'font-mono uppercase' })}
-          {field('manufacturer', 'ECU/TCU manufacturer', { optional: true })}
-          {field('hardwareNumber', 'Hardware number', { optional: true })}
-          {field('softwareNumber', 'Software number', { optional: true })}
+          {field('hardwareNumber', 'ECU supplier part number', { optional: true })}
+          {field('manufacturer', 'Car manufacturer part number', { optional: true })}
+          {field('softwareNumber', 'Hardware / software version number', { optional: true })}
         </fieldset>
 
         <div className="grid gap-4 border-t border-white/[0.08] pt-6 sm:grid-cols-2">

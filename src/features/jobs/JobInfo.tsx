@@ -32,9 +32,9 @@ export function JobVehicleDetails({ job }: { job: JobRow }) {
         label="File modified before"
         value={job.file_previously_modified === null ? 'Not sure' : job.file_previously_modified ? 'Yes' : 'No'}
       />
-      <Detail label={`${job.file_type} manufacturer`} value={job.ecu_manufacturer} />
-      <Detail label="Hardware number" value={job.ecu_hardware_number} mono />
-      <Detail label="Software number" value={job.ecu_software_number} mono />
+      <Detail label="ECU supplier part number" value={job.ecu_hardware_number} mono />
+      <Detail label="Car manufacturer part number" value={job.ecu_manufacturer} mono />
+      <Detail label="Hardware / software version number" value={job.ecu_software_number} mono />
       <Detail label="Serial number" value={job.ecu_identification_numbers} mono />
     </DetailGrid>
   );

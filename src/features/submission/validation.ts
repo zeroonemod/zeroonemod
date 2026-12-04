@@ -49,7 +49,8 @@ function validateVehicleExtras(form: WizardForm, errors: FormErrors) {
 }
 
 function validateEcu(form: WizardForm, hasPhotos: boolean, errors: FormErrors) {
-  if (!hasPhotos && !form.hardwareNumber.trim() && !form.softwareNumber.trim() && !form.identificationNumbers.trim()) errors.photos = 'Upload a photo, or type the hardware, software or serial number below.';
+  const typed = [form.hardwareNumber, form.manufacturer, form.softwareNumber, form.identificationNumbers].some((value) => value.trim());
+  if (!hasPhotos && !typed) errors.photos = 'Upload a photo, or type at least one of the numbers below.';
   if (form.manufacturer.trim().length > 80) errors.manufacturer = 'Please keep this under 80 characters.';
   if (form.hardwareNumber.trim().length > 80) errors.hardwareNumber = 'Please keep this under 80 characters.';
   if (form.softwareNumber.trim().length > 80) errors.softwareNumber = 'Please keep this under 80 characters.';

@@ -29,11 +29,14 @@ export function useMessageThreads(viewer: 'customer' | 'admin') {
   const [error, setError] = useState(false);
 
   const reload = useCallback(async () => {
-    const { data, error: queryError } = await supabase
+    let query = supabase
       .from('job_messages')
       .select('job_id, sender_role, body, created_at, customer_read_at, admin_read_at, jobs!inner(reference, customer_first_name, customer_last_name, vehicle_year, vehicle_make, vehicle_model)')
       .order('created_at', { ascending: false })
       .limit(1000);
+    // A job the admin removed from the dashboard stays visible to the customer only.
+    if (viewer === 'admin') query = query.is('jobs.admin_removed_at', null);
+    const { data, error: queryError } = await query;
     if (queryError || !Array.isArray(data)) {
       setError(true);
       return;

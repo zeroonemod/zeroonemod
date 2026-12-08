@@ -2,7 +2,7 @@
 // invite or create partner accounts, enable or disable accounts, convert guest requests
 // into customer jobs (optionally with an account), and process GDPR deletion.
 import { EMAIL, json, oneOf, optionalText, preflight, readJson, siteUrl, text } from '../_shared/http.ts';
-import { adminClient, type AdminClient, emailAddresses, getCaller } from '../_shared/supabase.ts';
+import { adminClient, type AdminClient, emailAddresses, getCaller, logEvent } from '../_shared/supabase.ts';
 import { sendEmail } from '../_shared/email.ts';
 import { eraseCustomer } from '../_shared/erase.ts';
 
@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
       case 'create_staff':
         return json(req, await createStaff(admin, body));
       case 'delete_job':
-        return json(req, await deleteJob(admin, body));
+        return json(req, await deleteJob(admin, body, caller.user.id));
       case 'convert_guest':
         return json(req, await convertGuest(admin, body, caller.user.id));
       case 'delete_customer_data':
@@ -107,16 +107,23 @@ async function setActive(admin: AdminClient, body: Record<string, unknown>, call
 }
 
 /**
- * Permanently deletes one job: its storage files, then the job row. Messages, notes, file records
- * and the activity log go with it (ON DELETE CASCADE). Jobs with a recorded payment are kept for
- * the accounting records.
+ * "Delete job" in the admin area. A job whose customer has an account is only hidden from the
+ * admin: the customer keeps it. A job without an account (guest) is deleted permanently with its
+ * storage files; messages, notes, file records and the activity log go with it (ON DELETE CASCADE).
  */
-async function deleteJob(admin: AdminClient, body: Record<string, unknown>) {
+async function deleteJob(admin: AdminClient, body: Record<string, unknown>, callerId: string) {
   const jobId = typeof body.jobId === 'string' && UUID.test(body.jobId) ? body.jobId : null;
   if (!jobId) throw new Error('Invalid request');
 
-  const { data: job } = await admin.from('jobs').select('id, reference').eq('id', jobId).maybeSingle();
+  const { data: job } = await admin.from('jobs').select('id, reference, user_id').eq('id', jobId).maybeSingle();
   if (!job) throw new Error('Job not found.');
+
+  if (job.user_id) {
+    const { error } = await admin.from('jobs').update({ admin_removed_at: new Date().toISOString() }).eq('id', jobId);
+    if (error) throw error;
+    await logEvent(admin, jobId, callerId, 'removed_from_admin');
+    return { ok: true, reference: job.reference, filesRemoved: 0 };
+  }
 
   const { count, error: paymentError } = await admin.from('payments').select('id', { count: 'exact', head: true }).eq('job_id', jobId);
   if (paymentError) throw paymentError;

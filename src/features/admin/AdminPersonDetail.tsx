@@ -39,7 +39,7 @@ async function loadPerson(id: string): Promise<PersonBundle | 'not_found' | 'err
   const { data: profile, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', id).maybeSingle();
   if (error) return 'error';
   if (!profile) return 'not_found';
-  const { data: jobs, error: jobsError } = await supabase.from('jobs').select(JOB_COLUMNS).eq('user_id', id).order('created_at', { ascending: false });
+  const { data: jobs, error: jobsError } = await supabase.from('jobs').select(JOB_COLUMNS).eq('user_id', id).is('admin_removed_at', null).order('created_at', { ascending: false });
   if (jobsError) return 'error';
   const jobIds = (jobs ?? []).map((job) => job.id as string);
   const [files, payments, notes] = await Promise.all([

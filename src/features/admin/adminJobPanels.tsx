@@ -304,19 +304,22 @@ export function NotesPanel({ jobId, notes, onChanged }: { jobId: string; notes: 
 
 /* -------------------------------------------------------------- delete job */
 
-/** Permanently deletes the job and everything attached to it. Jobs with a recorded payment are kept. */
+/** With a customer account the job only leaves the admin area; without one it is deleted permanently. */
 export function DeleteJobPanel({ job, hasPayments }: { job: JobRow; hasPayments: boolean }) {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [typed, setTyped] = useState('');
+  // Removing from the dashboard destroys nothing, so only a permanent delete of a paid job needs the typed reference.
+  const keptForCustomer = Boolean(job.user_id);
+  const needsTyped = hasPayments && !keptForCustomer;
   const typedOk = typed.trim().toUpperCase() === job.reference;
 
   const remove = async () => {
     setBusy(true);
     setNotice(null);
     try {
-      await callFunction('admin-users', { action: 'delete_job', jobId: job.id, confirmReference: hasPayments ? job.reference : undefined });
+      await callFunction('admin-users', { action: 'delete_job', jobId: job.id, confirmReference: needsTyped ? job.reference : undefined });
       navigate('/admin/jobs', { replace: true, state: { deleted: job.reference } });
     } catch (error) {
       setNotice({ tone: 'error', text: errorMessage(error) });
@@ -327,11 +330,13 @@ export function DeleteJobPanel({ job, hasPayments }: { job: JobRow; hasPayments:
   return (
     <Panel title="Delete job">
       <p className="mb-4 text-sm leading-[1.5] text-neutral-400">
-        {hasPayments
-          ? 'This job has a recorded payment. Deleting it also removes the payment record, so only do this for tests or mistakes.'
-          : 'Permanently removes this job with its files, messages, notes and activity log. Use it for tests, spam or duplicates.'}
+        {keptForCustomer
+          ? 'Removes this job from your dashboard only. The customer still sees it with its files and messages.'
+          : hasPayments
+            ? 'This job has a recorded payment. Deleting it also removes the payment record, so only do this for tests or mistakes.'
+            : 'Permanently removes this job with its files, messages, notes and activity log. Use it for tests, spam or duplicates.'}
       </p>
-      {hasPayments && (
+      {needsTyped && (
         <div className="mb-4 max-w-xs">
           <TextInput
             id="delete-confirm"
@@ -346,8 +351,12 @@ export function DeleteJobPanel({ job, hasPayments }: { job: JobRow; hasPayments:
       )}
       <ConfirmButton
         busy={busy}
-        disabled={hasPayments && !typedOk}
-        message={`Permanently delete ${job.reference}? Its files, ${hasPayments ? 'payment record, ' : ''}messages, notes and activity log are deleted too. This cannot be undone.`}
+        disabled={needsTyped && !typedOk}
+        message={
+          keptForCustomer
+            ? `Remove ${job.reference} from your dashboard? The customer keeps it.`
+            : `Permanently delete ${job.reference}? Its files, ${hasPayments ? 'payment record, ' : ''}messages, notes and activity log are deleted too. This cannot be undone.`
+        }
         confirmLabel="Yes, delete job"
         onConfirm={remove}
       >
@@ -366,6 +375,7 @@ export function DeleteJobPanel({ job, hasPayments }: { job: JobRow; hasPayments:
 const EVENT_LABELS: Record<string, (details: Record<string, unknown>) => string> = {
   submitted: (d) => `Job submitted (${d.files ?? '?'} file${d.files === 1 ? '' : 's'})`,
   status_changed: (d) => `Status changed from ${d.from} to ${d.to}`,
+  removed_from_admin: () => 'Removed from the admin dashboard (the customer keeps it)',
   messages_deleted: (d) => `Conversation deleted (${d.count} message${d.count === 1 ? '' : 's'})`,
   quotation_sent: (d) => `Quotation sent: ${formatMoney(Number(d.amount), String(d.currency ?? 'EUR'))}`,
   payment_link_updated: (d) => (d.set ? 'Payment link saved' : 'Payment link removed'),

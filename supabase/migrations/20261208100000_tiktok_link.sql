@@ -13,7 +13,7 @@ ALTER TABLE public.admin_settings ADD COLUMN IF NOT EXISTS tiktok_url text NOT N
 
 ALTER TABLE public.admin_settings DROP CONSTRAINT IF EXISTS admin_settings_tiktok_url_check;
 ALTER TABLE public.admin_settings ADD CONSTRAINT admin_settings_tiktok_url_check
-  CHECK (tiktok_url = '' OR (tiktok_url ~ '^https://S+$' AND length(tiktok_url) <= 300));
+  CHECK (tiktok_url = '' OR (tiktok_url ~ '^https://\S+$' AND length(tiktok_url) <= 300));
 
 UPDATE public.admin_settings
    SET tiktok_url = 'https://www.tiktok.com/@zeroonemod'

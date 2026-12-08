@@ -61,7 +61,7 @@ export function AboutPage() {
           carried out appropriately, we will communicate this before proceeding.
         </p>
         <p className="mt-4 text-base leading-[1.5] text-neutral-400">
-          Your original file is retained for reference and possible restoration, and every completed job receives
+          Your original file is retained for one year for reference and possible restoration, and every completed job receives
           individual attention before delivery.
         </p>
       </section>

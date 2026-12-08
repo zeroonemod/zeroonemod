@@ -34,6 +34,8 @@ export function CustomerProfile() {
   const [confirmingDeletion, setConfirmingDeletion] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deletionNotice, setDeletionNotice] = useState<Notice>(null);
+  /** Jobs the customer has paid for but not received yet; named in the confirmation question. */
+  const [paidWaiting, setPaidWaiting] = useState<string[]>([]);
 
   useEffect(() => {
     if (isReset) document.getElementById('password')?.scrollIntoView({ block: 'center' });
@@ -80,6 +82,14 @@ export function CustomerProfile() {
     }
     setPasswords({ next: '', confirm: '' });
     setPasswordNotice({ tone: 'success', text: 'Your password has been changed.' });
+  };
+
+  const askDeletion = async () => {
+    if (!user) return;
+    setDeletionNotice(null);
+    const { data } = await supabase.from('jobs').select('reference').eq('user_id', user.id).eq('payment_status', 'paid').is('delivered_at', null);
+    setPaidWaiting((data ?? []).map((job) => job.reference as string));
+    setConfirmingDeletion(true);
   };
 
   const deleteAccount = async () => {
@@ -146,7 +156,14 @@ export function CustomerProfile() {
           <NoticeLine notice={deletionNotice} />
           {confirmingDeletion ? (
             <div className="flex flex-col gap-4 rounded-lg border border-red-500/30 bg-red-500/5 p-4">
-              <p className="text-sm text-neutral-200">Are you sure? Download any file you still need first. This cannot be undone.</p>
+              {paidWaiting.length > 0 && (
+                <p role="alert" className="text-sm font-medium text-red-400">
+                  You have paid for {paidWaiting.join(', ')} and have not received the file yet. If you delete your account now, you will not be able to download it here.
+                </p>
+              )}
+              <p className="text-sm text-neutral-200">
+                {paidWaiting.length > 0 ? 'Do you still want to delete your account? This cannot be undone.' : 'Are you sure? Download any file you still need first. This cannot be undone.'}
+              </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button variant="secondary" onClick={() => setConfirmingDeletion(false)} disabled={deleting} className="w-full sm:w-auto">
                   Cancel
@@ -158,7 +175,7 @@ export function CustomerProfile() {
               </div>
             </div>
           ) : (
-            <Button variant="secondary" onClick={() => setConfirmingDeletion(true)} className="w-full sm:w-auto sm:self-start">
+            <Button variant="secondary" onClick={askDeletion} className="w-full sm:w-auto sm:self-start">
               Delete account
             </Button>
           )}

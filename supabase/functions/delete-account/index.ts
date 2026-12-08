@@ -34,6 +34,8 @@ Deno.serve(async (req) => {
     if (needsSecondStep && loginLevel(req) !== 'aal2') return json(req, { error: 'Please log in again.' }, 401);
 
     const email = profile?.email ?? caller.user.email ?? '';
+    // Noted before erasing, so the business knows about money taken for work not yet delivered.
+    const { data: waiting } = await admin.from('jobs').select('reference').eq('user_id', caller.user.id).eq('payment_status', 'paid').is('delivered_at', null);
     const jobs = await eraseCustomer(admin, caller.user.id, caller.user.id);
 
     try {
@@ -53,6 +55,7 @@ Deno.serve(async (req) => {
           ['Email', email || '-'],
           ...(profile?.company_name ? ([['Company', profile.company_name]] as [string, string][]) : []),
           ['Jobs anonymised', String(jobs)],
+          ...(waiting?.length ? ([['Paid, not delivered', waiting.map((job) => job.reference).join(', ')]] as [string, string][]) : []),
         ],
         button: { label: 'Open admin', url: `${siteUrl()}/admin/customers` },
       });

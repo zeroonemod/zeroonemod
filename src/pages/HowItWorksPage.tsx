@@ -25,7 +25,7 @@ const STEPS = [
   {
     number: '05',
     title: 'Secure delivery',
-    description: 'Your completed file is delivered through a secure, time-limited download link, together with a summary of the work performed. Your original file is retained for reference and possible restoration',
+    description: 'Your completed file is delivered through a secure, time-limited download link, together with a summary of the work performed. Your original file is retained for one year for reference and possible restoration',
   },
 ];
 

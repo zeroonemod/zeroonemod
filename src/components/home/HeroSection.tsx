@@ -24,7 +24,7 @@ export function HeroSection() {
 
         <p className="-mb-2 max-w-xs text-sm leading-relaxed text-neutral-300 [text-wrap:balance] sm:max-w-none">
           <Globe className="mr-1.5 inline h-4 w-4 -translate-y-px align-middle text-brand-500" aria-hidden="true" />
-          We reply in English, Spanish or Italian.
+          We reply in English, Spanish, Italian or Albanian.
         </p>
 
         <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">

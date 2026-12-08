@@ -15,13 +15,13 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Cpu,
     title: 'ECU File Services',
-    description: 'Engine control file editing and decodings, reviewed individually against your vehicle and file.',
+    description: 'ECU file modification and corrections, with individual attention to every file and its specific requirements',
     to: '/ecu-services',
   },
   {
     icon: Gauge,
     title: 'TCU File Services',
-    description: 'Gearbox control file calibration and supported transmission adjustments.',
+    description: 'TCU file calibration and transmission adjustments, tailored to the specific gearbox and requested service',
     to: '/tcu-services',
   },
 ];

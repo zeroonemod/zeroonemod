@@ -9,7 +9,7 @@ import { useDocumentMeta } from '@/lib/useDocumentMeta';
 interface ContentPageProps {
   label: string;
   title: string;
-  intro?: string;
+  intro?: ReactNode;
   description: string;
   /** Optional button shown on the right of the heading. */
   action?: ReactNode;

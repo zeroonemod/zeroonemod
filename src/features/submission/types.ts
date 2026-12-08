@@ -16,7 +16,7 @@ export const SERVICE_OPTIONS: { value: RequestedService; label: string; descript
   { value: 'other_modification', label: 'Custom request', description: 'Please describe your request in the comment section.', wide: true },
 ];
 
-export const FUEL_OPTIONS = ['Petrol', 'Diesel', 'Hybrid', 'Other'] as const;
+export const FUEL_OPTIONS = ['Petrol', 'Diesel', 'Hybrid'] as const;
 
 export type GearboxType = 'manual' | 'automatic' | 'dual_clutch' | 'cvt' | 'other';
 

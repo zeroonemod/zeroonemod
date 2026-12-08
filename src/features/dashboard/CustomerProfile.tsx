@@ -11,6 +11,7 @@ import { countryOptions } from '@/lib/countries';
 import { useAuth } from '@/features/auth/useAuth';
 import { TwoFactorSettings } from '@/features/auth/TwoFactorSettings';
 import { supabase } from '@/lib/supabase';
+import { callFunction, errorMessage } from '@/lib/api';
 
 export function CustomerProfile() {
   const { user, profile, refreshProfile } = useAuth();
@@ -30,9 +31,8 @@ export function CustomerProfile() {
   const [passwordNotice, setPasswordNotice] = useState<Notice>(null);
   const [passwordErrors, setPasswordErrors] = useState<{ next?: string; confirm?: string }>({});
 
-  const [deletionRequested, setDeletionRequested] = useState(false);
   const [confirmingDeletion, setConfirmingDeletion] = useState(false);
-  const [deletionSending, setDeletionSending] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [deletionNotice, setDeletionNotice] = useState<Notice>(null);
 
   useEffect(() => {
@@ -82,20 +82,18 @@ export function CustomerProfile() {
     setPasswordNotice({ tone: 'success', text: 'Your password has been changed.' });
   };
 
-  const requestDeletion = async () => {
-    if (!user) return;
-    setDeletionSending(true);
+  const deleteAccount = async () => {
+    setDeleting(true);
     setDeletionNotice(null);
-    const { error } = await supabase.from('data_deletion_requests').insert({
-      details: 'Requested from the customer profile page.',
-    });
-    setDeletionSending(false);
-    if (error) {
-      setDeletionNotice({ tone: 'error', text: 'Your request could not be sent. Please try again.' });
+    try {
+      await callFunction('delete-account', { confirm: 'DELETE' });
+    } catch (error) {
+      setDeleting(false);
+      setDeletionNotice({ tone: 'error', text: errorMessage(error) });
       return;
     }
-    setDeletionRequested(true);
-    setConfirmingDeletion(false);
+    await supabase.auth.signOut({ scope: 'local' });
+    window.location.assign('/login?deleted=1');
   };
 
   return (
@@ -140,30 +138,28 @@ export function CustomerProfile() {
       </Card>
 
       <Card padding="lg">
-        <h2 className="text-lg font-semibold text-white">Your data</h2>
+        <h2 className="text-lg font-semibold text-white">Delete account</h2>
         <p className="mt-2 text-sm leading-[1.5] text-neutral-400">
-          You can ask us to delete your personal data. We will review the request and confirm once it is complete. Some records may be kept where the law requires it.
+          Your account, files and personal details are deleted immediately. Some records may be kept where the law requires it.
         </p>
         <div className="mt-6 flex flex-col gap-4">
           <NoticeLine notice={deletionNotice} />
-          {deletionRequested ? (
-            <p role="status" className="text-sm text-neutral-200">Your deletion request has been received. We will be in touch by email.</p>
-          ) : confirmingDeletion ? (
+          {confirmingDeletion ? (
             <div className="flex flex-col gap-4 rounded-lg border border-red-500/30 bg-red-500/5 p-4">
-              <p className="text-sm text-neutral-200">Are you sure? This request cannot be undone once it is processed.</p>
+              <p className="text-sm text-neutral-200">Are you sure? Download any file you still need first. This cannot be undone.</p>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button variant="secondary" onClick={() => setConfirmingDeletion(false)} className="w-full sm:w-auto">
+                <Button variant="secondary" onClick={() => setConfirmingDeletion(false)} disabled={deleting} className="w-full sm:w-auto">
                   Cancel
                 </Button>
-                <Button onClick={requestDeletion} disabled={deletionSending} className="w-full sm:w-auto">
-                  {deletionSending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                  Confirm deletion request
+                <Button onClick={deleteAccount} disabled={deleting} className="w-full sm:w-auto">
+                  {deleting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                  Yes, delete my account
                 </Button>
               </div>
             </div>
           ) : (
             <Button variant="secondary" onClick={() => setConfirmingDeletion(true)} className="w-full sm:w-auto sm:self-start">
-              Request deletion of my data
+              Delete account
             </Button>
           )}
         </div>

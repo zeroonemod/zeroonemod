@@ -4,6 +4,7 @@
 import { EMAIL, json, oneOf, optionalText, preflight, readJson, siteUrl, text } from '../_shared/http.ts';
 import { adminClient, type AdminClient, emailAddresses, getCaller } from '../_shared/supabase.ts';
 import { sendEmail } from '../_shared/email.ts';
+import { eraseCustomer } from '../_shared/erase.ts';
 
 const BUCKET = 'job-files';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -106,10 +107,6 @@ async function setActive(admin: AdminClient, body: Record<string, unknown>, call
 }
 
 /**
- * GDPR erasure: deletes the customer's files and login, and anonymises their job records.
- * Payment amounts and dates are kept because accounting law may require them.
- */
-/**
  * Permanently deletes one job: its storage files, then the job row. Messages, notes, file records
  * and the activity log go with it (ON DELETE CASCADE). Jobs with a recorded payment are kept for
  * the accounting records.
@@ -176,44 +173,12 @@ async function deleteCustomerData(admin: AdminClient, body: Record<string, unkno
   if (!userId) throw new Error('Invalid request');
   if (userId === callerId) throw new Error('You cannot delete your own account here.');
 
-  const { data: jobs, error: jobsError } = await admin.from('jobs').select('id').eq('user_id', userId);
-  if (jobsError) throw jobsError;
-  const jobIds = (jobs ?? []).map((job) => job.id as string);
-
-  if (jobIds.length > 0) {
-    const { data: files } = await admin.from('job_files').select('storage_path').in('job_id', jobIds);
-    const paths = (files ?? []).map((file) => file.storage_path as string);
-    for (let i = 0; i < paths.length; i += 100) {
-      const { error } = await admin.storage.from(BUCKET).remove(paths.slice(i, i + 100));
-      if (error) throw error;
-    }
-    await admin.from('job_files').delete().in('job_id', jobIds);
-    await admin.from('job_messages').delete().in('job_id', jobIds);
-    const { error: anonymiseError } = await admin
-      .from('jobs')
-      .update({
-        customer_first_name: 'Deleted',
-        customer_last_name: 'customer',
-        customer_email: 'deleted@invalid',
-        customer_phone: null,
-        company_name: null,
-        vehicle_vin: 'DELETED',
-        service_comments: null,
-        ecu_identification_numbers: null,
-        files_deleted_at: new Date().toISOString(),
-      })
-      .in('id', jobIds);
-    if (anonymiseError) throw anonymiseError;
-    await admin.from('job_events').insert(jobIds.map((id) => ({ job_id: id, actor_id: callerId, action: 'customer_data_deleted', details: {} })));
-  }
-
-  const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
-  if (deleteError) throw deleteError;
+  const jobs = await eraseCustomer(admin, userId, callerId);
 
   if (requestId) {
     await admin.from('data_deletion_requests').update({ status: 'completed', processed_at: new Date().toISOString() }).eq('id', requestId);
   }
-  return { ok: true, jobs: jobIds.length };
+  return { ok: true, jobs };
 }
 
 const VIN = /^[A-HJ-NPR-Z0-9]{17}$/;

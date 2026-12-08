@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, MapPin } from 'lucide-react';
+import { Instagram, MapPin } from 'lucide-react';
+import { TikTokIcon } from '@/components/ui/TikTokIcon';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { FOOTER_LEGAL_LINKS, FOOTER_NAV_COLUMNS } from '@/lib/navigation';
 import { SITE_CONFIG } from '@/lib/siteConfig';
@@ -9,7 +10,7 @@ import { Wordmark } from '@/components/layout/Wordmark';
 const linkClass = 'text-sm text-neutral-300 transition-colors duration-200 hover:text-brand-400';
 const headingClass = 'text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400';
 
-const SOCIAL_ICONS = { WhatsApp: WhatsAppIcon, Instagram, Facebook } as const;
+const SOCIAL_ICONS = { WhatsApp: WhatsAppIcon, Instagram, TikTok: TikTokIcon } as const;
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -18,7 +19,7 @@ export function SiteFooter() {
   const SOCIAL_LINKS: { label: keyof typeof SOCIAL_ICONS; href: string }[] = [
     { label: 'WhatsApp', href: whatsappLink(social.whatsapp) },
     { label: 'Instagram', href: social.instagram },
-    { label: 'Facebook', href: social.facebook },
+    { label: 'TikTok', href: social.tiktok },
   ];
 
   return (

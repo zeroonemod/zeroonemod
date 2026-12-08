@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { AnimatedCheck } from '@/components/ui/AnimatedCheck';
@@ -95,16 +95,11 @@ export function LoginPage() {
                 Create account
               </button>
             </div>
+            {params.get('deleted') === '1' && <p role="status" className="mb-5 text-sm text-neutral-200">Your account has been deleted.</p>}
             {tab === 'create' ? <CreateAccountForm onCreated={() => setJustCreated(true)} onLogIn={() => showTab('login')} /> : <LoginForm />}
           </Card>
         )}
 
-        <p className="text-center text-sm leading-[1.5] text-neutral-400">
-          Workshop or business?{' '}
-          <Link to="/b2b-partnerships" className="text-white underline underline-offset-4 hover:text-neutral-300">
-            Become a client
-          </Link>
-        </p>
         {from === '/submit' && status !== 'mfa_required' && (
           <button type="button" onClick={() => navigate('/submit?as=guest')} className="-mt-4 text-center text-sm text-neutral-400 underline underline-offset-4 hover:text-white">
             Continue as guest instead

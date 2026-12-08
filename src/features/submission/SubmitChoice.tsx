@@ -32,7 +32,7 @@ export function SubmitChoice({ onGuest, onAccount }: SubmitChoiceProps) {
         </Button>
       </div>
 
-      <p className="text-sm leading-[1.5] text-neutral-400">Submit your file without creating an account. Our team will review your request and contact you with the next steps.</p>
+      <p className="text-sm leading-[1.5] text-neutral-400">Submit your file without creating an account. We’ll review your request and contact you with the next steps</p>
     </Card>
   );
 }

@@ -114,18 +114,18 @@ function EmailSettings({ settings, onSaved }: { settings: AdminSettings; onSaved
 const SOCIAL_URL = /^https:\/\/\S+$/;
 const WHATSAPP_NUMBER = /^\+?[0-9 ]{6,20}$/;
 
-/** Instagram, Facebook and WhatsApp in the footer. Empty field = icon without a link. */
+/** Instagram, TikTok and WhatsApp in the footer. Empty field = icon without a link. */
 function SocialLinksSettings({ settings, onSaved }: { settings: AdminSettings; onSaved: () => void }) {
   const [instagram, setInstagram] = useState(settings.instagram_url);
-  const [facebook, setFacebook] = useState(settings.facebook_url);
+  const [tiktok, setTiktok] = useState(settings.tiktok_url);
   const [whatsapp, setWhatsapp] = useState(settings.whatsapp_number);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const values = { instagram_url: instagram.trim(), facebook_url: facebook.trim(), whatsapp_number: whatsapp.trim() };
-    if ([values.instagram_url, values.facebook_url].some((url) => url && (!SOCIAL_URL.test(url) || url.length > 300))) {
+    const values = { instagram_url: instagram.trim(), tiktok_url: tiktok.trim(), whatsapp_number: whatsapp.trim() };
+    if ([values.instagram_url, values.tiktok_url].some((url) => url && (!SOCIAL_URL.test(url) || url.length > 300))) {
       return setNotice({ tone: 'error', text: 'Links must start with https://' });
     }
     if (values.whatsapp_number && !WHATSAPP_NUMBER.test(values.whatsapp_number)) {
@@ -146,7 +146,7 @@ function SocialLinksSettings({ settings, onSaved }: { settings: AdminSettings; o
       <form onSubmit={save} noValidate className="flex flex-col gap-5">
         <div className="grid gap-5 lg:grid-cols-3">
           <TextInput id="social-instagram" label="Instagram" type="url" placeholder="https://www.instagram.com/…" value={instagram} onChange={(e) => setInstagram(e.target.value)} />
-          <TextInput id="social-facebook" label="Facebook" type="url" placeholder="https://www.facebook.com/…" value={facebook} onChange={(e) => setFacebook(e.target.value)} />
+          <TextInput id="social-tiktok" label="TikTok" type="url" placeholder="https://www.tiktok.com/@…" value={tiktok} onChange={(e) => setTiktok(e.target.value)} />
           <TextInput
             id="social-whatsapp"
             label="WhatsApp number"
@@ -354,13 +354,12 @@ function DeletionRequestsPanel() {
     setVersion((v) => v + 1);
   };
 
+  // Customers now delete their account themselves; this only lists requests made before that.
+  if (!requests?.length) return null;
+
   return (
     <Panel title="GDPR deletion requests">
-      {!requests ? (
-        <LoadingState label="Loading requests" />
-      ) : requests.length === 0 ? (
-        <p className="text-sm text-neutral-400">No deletion requests.</p>
-      ) : (
+      {(
         <ul className="flex flex-col divide-y divide-white/[0.06]">
           {requests.map((request) => (
             <li key={request.id} className="flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">

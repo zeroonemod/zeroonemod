@@ -14,8 +14,8 @@ export function ContactPage() {
   return (
     <ContentPage
       label="Contact"
-      title="Contact"
-      intro="Questions about a service, your vehicle or an existing job? Send us a message and we will reply by email."
+      title="Get in touch"
+      intro="Have a question about our services, your vehicle or an existing job? We're here to help. Send us a message and we'll get back to you by email"
       description="Contact ZEROONEMOD about ECU and TCU file services, your vehicle or an existing job."
     >
       <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
@@ -54,7 +54,7 @@ export function ContactPage() {
               <div className="flex flex-col gap-1">
                 <p className="text-sm font-semibold text-white">Response time</p>
                 <p className="text-sm leading-[1.5] text-neutral-400">
-                  We aim to reply to every message within one working day.
+                  We respond to enquiries during business hours
                 </p>
               </div>
             </div>

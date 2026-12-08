@@ -9,6 +9,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { isProfileComplete, profileToForm } from '@/features/submission/accountDetails';
 import { useSubmissionFiles } from '@/features/submission/SubmissionFilesContext';
 import { submitGuest, submitJob, type SubmitResult } from '@/features/submission/submitJob';
+import { PrivacyConsent } from '@/features/submission/PrivacyConsent';
 import { GuestConfirmation } from '@/features/submission/GuestConfirmation';
 import { GuestContactStep } from '@/features/submission/steps/GuestContactStep';
 import { usePreviousVehicles } from '@/features/submission/usePreviousVehicles';
@@ -19,8 +20,6 @@ import { VehicleStep } from '@/features/submission/steps/VehicleStep';
 import { AboutStep } from '@/features/submission/steps/AboutStep';
 import { GUEST_WIZARD_STEPS, INITIAL_FORM, WIZARD_STEPS, type FormErrors, type StepProps, type WizardForm } from '@/features/submission/types';
 
-const LAST_STEP = WIZARD_STEPS.length - 1;
-
 const STEP_TITLES = [
   { title: 'Your file', description: 'Choose the control unit, attach your decrypted file and tell us what you need.' },
   { title: 'Vehicle and ECU', description: '' },
@@ -30,16 +29,14 @@ const STEP_TITLES = [
 const GUEST_STEP_3 = { title: 'Contact and confirm', description: 'Leave an email or a phone number so we can contact you, then send your file.' };
 
 /**
- * The 3-step submission form. Customers, partners and guests fill in the same steps 1 and 2.
+ * The submission form. Customers, partners and guests fill in the same steps 1 and 2.
  * Step 3: guests leave an email and/or phone (no account); everyone else gives their details,
- * or only confirms when they are signed in with a complete profile.
+ * Signed-in customers with a complete profile skip step 3: they accept the privacy terms in step 2 and send.
  */
 export function SubmitWizard({ guest = false }: { guest?: boolean }) {
   const { files, photos, clearFiles } = useSubmissionFiles();
   const { user, profile } = useAuth();
   const signedIn = Boolean(user && profile) && !guest;
-  const stepLabels = guest ? GUEST_WIZARD_STEPS : WIZARD_STEPS;
-  const mode: SubmitMode = guest ? 'guest' : signedIn ? 'signed_in' : 'new_account';
   const [reference, setReference] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<WizardForm>(INITIAL_FORM);
@@ -54,6 +51,9 @@ export function SubmitWizard({ guest = false }: { guest?: boolean }) {
   // Signed-in customers: prefill step 3 from their profile, never overwriting what they typed.
   const accountFields = signedIn && user && profile ? profileToForm(user.email ?? '', profile) : null;
   const accountComplete = accountFields ? isProfileComplete(accountFields) : false;
+  const stepLabels = guest ? GUEST_WIZARD_STEPS : accountComplete ? WIZARD_STEPS.slice(0, 2) : WIZARD_STEPS;
+  const mode: SubmitMode = guest ? 'guest' : !signedIn ? 'new_account' : accountComplete ? 'account_complete' : 'signed_in';
+  const lastStep = stepLabels.length - 1;
   useEffect(() => {
     if (!accountFields) return;
     setForm((current) => {
@@ -124,7 +124,7 @@ export function SubmitWizard({ guest = false }: { guest?: boolean }) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (step !== LAST_STEP || isSubmitting) return;
+    if (step !== lastStep || isSubmitting) return;
 
     const allErrors = validateAllSteps(effectiveForm, files.length > 0, mode, photos.length > 0);
     if (Object.keys(allErrors).length > 0) {
@@ -194,6 +194,7 @@ export function SubmitWizard({ guest = false }: { guest?: boolean }) {
             ) : (
               <AboutStep {...baseProps} files={files} photos={photos} accountComplete={accountComplete} signedIn={signedIn} />
             ))}
+          {step === 1 && accountComplete && <PrivacyConsent {...baseProps} />}
 
           {submitError && <Alert>{submitError}</Alert>}
 
@@ -203,13 +204,13 @@ export function SubmitWizard({ guest = false }: { guest?: boolean }) {
               Back
             </Button>
 
-            {step < LAST_STEP ? (
-              <Button variant="primary" onClick={handleNext} className="sm:min-w-40">
+            {step < lastStep ? (
+              <Button key="next" variant="primary" onClick={handleNext} className="sm:min-w-40">
                 Next
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             ) : (
-              <Button type="submit" variant="primary" disabled={isSubmitting} className="sm:min-w-52">
+              <Button key="submit" type="submit" variant="primary" disabled={isSubmitting} className="sm:min-w-52">
                 {isSubmitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

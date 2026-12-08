@@ -4,11 +4,11 @@ import { supabase } from '@/lib/supabase';
 /** Footer social links, set by the admin in Settings. Empty string = no link yet. */
 export interface SocialLinks {
   instagram: string;
-  facebook: string;
+  tiktok: string;
   whatsapp: string;
 }
 
-const EMPTY: SocialLinks = { instagram: '', facebook: '', whatsapp: '' };
+const EMPTY: SocialLinks = { instagram: '', tiktok: '', whatsapp: '' };
 
 let cached: Promise<SocialLinks> | null = null;
 
@@ -17,7 +17,7 @@ function loadSocialLinks(): Promise<SocialLinks> {
   cached ??= Promise.resolve(supabase.rpc('site_social_links')).then(({ data, error }) => {
     if (error || !data || typeof data !== 'object') return EMPTY;
     const value = data as Partial<SocialLinks>;
-    return { instagram: value.instagram ?? '', facebook: value.facebook ?? '', whatsapp: value.whatsapp ?? '' };
+    return { instagram: value.instagram ?? '', tiktok: value.tiktok ?? '', whatsapp: value.whatsapp ?? '' };
   }, () => EMPTY);
   return cached;
 }

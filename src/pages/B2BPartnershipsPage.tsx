@@ -5,33 +5,33 @@ import { ButtonLink } from '@/components/ui/Button';
 const BENEFITS = [
   {
     icon: Briefcase,
-    title: 'Dedicated B2B services',
-    description: 'Service terms and handling planned around the volume and workflow of professional businesses.',
+    title: 'A service built around your business',
+    description: 'A working relationship designed around the needs of automotive professionals, with individual file handling, clear processes and attention to every submission',
   },
   {
     icon: History,
-    title: 'Recurring customer relationships',
-    description: 'Work for your own customers is tracked against your business, so repeat jobs are easy to follow.',
+    title: 'A reliable long-term partner',
+    description: 'Build an ongoing working relationship with a service that understands your requirements and provides consistent support as your business grows',
   },
   {
     icon: MessageSquare,
     title: 'Direct communication',
-    description: 'Talk to the engineers handling your files, without a call centre in between.',
+    description: 'Communicate directly with the engineers handling your files. Clear answers, practical communication and no unnecessary intermediaries',
   },
   {
     icon: Send,
-    title: 'File submission and delivery',
-    description: 'Submit files for your customers and receive the finished work through a clear, traceable process.',
+    title: 'Straightforward file handling',
+    description: 'Submit original files, follow the progress of your jobs and receive completed files through a simple, organised process',
   },
   {
     icon: Lock,
-    title: 'Private partner accounts',
-    description: 'Partner accounts, once approved by ZEROONEMOD, keep your jobs and customer details separate from others.',
+    title: 'Your own private partner account',
+    description: 'Approved partners receive a dedicated account where their submissions, customer details and completed jobs remain organised and accessible',
   },
   {
     icon: FolderOpen,
-    title: 'Job history and file management',
-    description: 'A record of every job, its status and the files involved, kept in one place for your own records.',
+    title: 'Complete job history',
+    description: 'Keep track of previous submissions, job statuses and associated files, giving you a clear record of the work handled through ZEROONEMOD',
   },
 ];
 

@@ -109,8 +109,11 @@ export function validateNewAccount(form: WizardForm): FormErrors {
   return errors;
 }
 
-/** guest: contact only. new_account: details and a password. signed_in: details from the profile. */
-export type SubmitMode = 'guest' | 'new_account' | 'signed_in';
+/**
+ * guest: contact only. new_account: details and a password. signed_in: details still missing in the profile.
+ * account_complete: signed in with all details, so there is no step 3 and consent is given in step 2.
+ */
+export type SubmitMode = 'guest' | 'new_account' | 'signed_in' | 'account_complete';
 
 export function validateStep(step: number, form: WizardForm, hasFiles: boolean, mode: SubmitMode, hasPhotos: boolean): FormErrors {
   const errors: FormErrors = {};
@@ -123,8 +126,10 @@ export function validateStep(step: number, form: WizardForm, hasFiles: boolean, 
       validateVehicle(form, errors);
       validateVehicleExtras(form, errors);
       validateEcu(form, hasPhotos, errors);
+      if (mode === 'account_complete') validateReview(form, errors);
       break;
     case 2:
+      if (mode === 'account_complete') break;
       if (mode === 'guest') validateGuestContact(form, errors);
       else validateAbout(form, errors);
       if (mode === 'new_account') validatePassword(form, errors);

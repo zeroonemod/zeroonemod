@@ -16,8 +16,9 @@ export function B2BSection() {
             </IconBadge>
             <h2 className="text-2xl font-bold leading-[1.2] sm:text-3xl">Dedicated services for workshops and automotive professionals</h2>
             <p className="text-sm leading-[1.5] text-neutral-400 sm:text-base">
-              Recurring customer relationships, direct communication and a private partner area with job history and
-              file management. Partner access is set up by our team after review.
+              Built for ongoing partnerships, with direct communication, dedicated support and a private partner area to manage
+              submissions, access completed files and keep track of previous jobs. Partner access is provided following a brief
+              review by our team
             </p>
           </div>
           <ButtonLink to="/b2b-partnerships" variant="secondary" size="lg" className="w-full md:w-auto">

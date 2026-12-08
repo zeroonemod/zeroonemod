@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
-import { CheckboxField, TextInput } from '@/components/ui/FormField';
+import { TextInput } from '@/components/ui/FormField';
 import { SelectInput } from '@/components/ui/Select';
 import { PhoneField } from '@/components/ui/PhoneInput';
 import { countryOptions } from '@/lib/countries';
 import { HoneypotField } from '@/components/ui/HoneypotField';
+import { PrivacyConsent } from '@/features/submission/PrivacyConsent';
 import { ConfirmSummary } from '@/features/submission/ConfirmSummary';
 import { CUSTOMER_TYPE_OPTIONS, type CustomerType, type StepProps } from '@/features/submission/types';
 
@@ -120,18 +120,7 @@ export function AboutStep({ form, errors, update, files, photos, accountComplete
         <ConfirmSummary form={form} files={files} photos={photos} />
       </div>
 
-      <CheckboxField
-        id="privacyConsent"
-        checked={form.privacyConsent}
-        onChange={(checked) => update('privacyConsent', checked)}
-        error={errors.privacyConsent}
-      >
-        I agree that ZEROONEMOD may process my personal data and my submitted files to review and carry out this request, as described in the{' '}
-        <Link to="/privacy-policy" className="text-white underline underline-offset-4 hover:text-neutral-300">
-          Privacy Policy
-        </Link>
-        . <span className="text-neutral-500">Required.</span>
-      </CheckboxField>
+      <PrivacyConsent form={form} errors={errors} update={update} />
     </div>
   );
 }

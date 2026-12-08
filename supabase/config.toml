@@ -26,3 +26,6 @@ verify_jwt = false
 
 [functions.stripe-payment-link]
 verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false

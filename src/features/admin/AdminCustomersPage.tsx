@@ -17,7 +17,8 @@ export function usePeople(role: 'customer' | 'partner') {
     supabase
       .from('profiles')
       .select(PROFILE_COLUMNS)
-      .eq('role', role)
+      // Customers include partner accounts: there is no separate Partners list in the menu any more.
+      .in('role', role === 'customer' ? ['customer', 'partner'] : ['partner'])
       .order('created_at', { ascending: false })
       .then(({ data, error: queryError }) => {
         if (!active) return;
@@ -81,7 +82,16 @@ export function AdminCustomersPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <AdminPageHeader title="Customers" description="Accounts are created automatically when someone submits a file." />
+      <AdminPageHeader
+        title="Customers"
+        description="Accounts are created automatically when someone submits a file."
+        actions={
+          <p className="rounded-xl border border-white/[0.08] bg-surface px-5 py-3 text-right">
+            <span className="block text-2xl font-semibold text-white">{people.length}</span>
+            <span className="text-xs text-neutral-400">Total customers</span>
+          </p>
+        }
+      />
       <SearchInput id="customer-search" label="Search customers" placeholder="Name, email, company or country" value={query} onChange={(e) => setQuery(e.target.value)} />
       {visible.length === 0 ? <EmptyRow>{people.length === 0 ? 'No customers yet.' : 'No customers match your search.'}</EmptyRow> : <PeopleList people={visible} basePath="/admin/customers" jobCounts={jobCounts} />}
     </div>

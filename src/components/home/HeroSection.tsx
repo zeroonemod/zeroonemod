@@ -1,5 +1,5 @@
 import { Globe } from 'lucide-react';
-import { ButtonLink, buttonClasses } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/Button';
 
 export function HeroSection() {
   return (
@@ -14,13 +14,12 @@ export function HeroSection() {
       />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-8 px-5 pb-16 pt-20 text-center sm:px-8 sm:pb-20 sm:pt-28">
         <h1 className="text-4xl font-bold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Engineering-led ECU &amp; TCU File Services.
+          Engineering-led ECU &amp; TCU File Services
         </h1>
 
         <p className="max-w-2xl text-base leading-[1.5] text-neutral-400 sm:text-lg">
-          Professional remote ECU and TCU file editing, handled individually by an engineering team. Send us your
-          original file, we review it against your vehicle, and you receive the completed file through a secure
-          download link.
+          Every file receives individual attention, careful processing and a quality-focused approach. Efficient turnaround
+          times, starting from 45 minutes
         </p>
 
         <p className="-mb-2 max-w-xs text-sm leading-relaxed text-neutral-300 [text-wrap:balance] sm:max-w-none">
@@ -28,14 +27,9 @@ export function HeroSection() {
           We reply in English, Spanish or Italian.
         </p>
 
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-          <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">
-            Submit File
-          </ButtonLink>
-          <a href="#services" className={buttonClasses('secondary', 'lg', 'w-full sm:w-auto')}>
-            Explore our services
-          </a>
-        </div>
+        <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">
+          Submit File / No Account Needed
+        </ButtonLink>
       </div>
     </section>
   );

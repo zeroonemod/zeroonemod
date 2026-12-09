@@ -26,7 +26,7 @@ const BENEFITS = [
   {
     icon: Lock,
     title: 'Your own private partner account',
-    description: 'Approved partners receive a dedicated account where their submissions, customer details and completed jobs remain organised and accessible',
+    description: 'Partners receive a dedicated account where their submissions, customer details and completed jobs remain organised and accessible',
   },
   {
     icon: FolderOpen,

@@ -29,6 +29,7 @@ export function AboutPage() {
     <ContentPage
       label="About"
       title="About ZEROONEMOD"
+      hideTitle
       intro={
         <>
           ZEROONEMOD is an independent engineering-led service specialising in remote ECU and TCU file modification for

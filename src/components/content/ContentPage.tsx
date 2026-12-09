@@ -10,13 +10,15 @@ interface ContentPageProps {
   label: string;
   title: string;
   intro?: ReactNode;
+  /** Keep the title for search engines and screen readers, but do not show it. */
+  hideTitle?: boolean;
   description: string;
   /** Optional button shown on the right of the heading. */
   action?: ReactNode;
   children: ReactNode;
 }
 
-export function ContentPage({ label, title, intro, description, action, children }: ContentPageProps) {
+export function ContentPage({ label, title, intro, hideTitle, description, action, children }: ContentPageProps) {
   useDocumentMeta({ title: `${title} | ZEROONEMOD`, description });
 
   return (
@@ -25,7 +27,7 @@ export function ContentPage({ label, title, intro, description, action, children
         <header className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="flex max-w-3xl flex-col gap-4">
             <p className="eyebrow">{label}</p>
-            <h1 className="text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl">{title}</h1>
+            <h1 className={hideTitle ? 'sr-only' : 'text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl'}>{title}</h1>
             {intro && <p className="text-base leading-[1.5] text-neutral-400 sm:text-lg">{intro}</p>}
           </div>
           {action && <div className="shrink-0 md:pt-16">{action}</div>}

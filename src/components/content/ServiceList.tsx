@@ -1,14 +1,8 @@
 import { FilePlus2, type LucideIcon } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
+import type { CatalogService } from '@/lib/serviceCatalog';
 
-export interface NumberedService {
-  title: string;
-  icon: LucideIcon;
-  /** Shown on the right, e.g. "From €100". Left out until the price is agreed. */
-  price?: string;
-  /** Anchor for links such as /ecu-services#stage-1. */
-  id?: string;
-}
+export type NumberedService = Pick<CatalogService, 'label' | 'icon' | 'anchor' | 'price'>;
 
 /**
  * Compact numbered service list (01, 02, ...) with an icon and an optional price per service,
@@ -21,13 +15,13 @@ export function NumberedServiceGrid({ services, custom }: { services: NumberedSe
         {services.map((service, index) => {
           const Icon = service.icon;
           return (
-            <li key={service.title} className="min-w-0">
+            <li key={service.label} className="min-w-0">
               <Card padding="sm" className="flex h-full items-center justify-between gap-4">
                 <div className="flex min-w-0 flex-col gap-3">
                   <Icon className="h-5 w-5 text-brand-400" aria-hidden="true" />
-                  <h3 id={service.id} className="scroll-mt-40 text-base font-semibold leading-snug text-white">
+                  <h3 id={service.anchor} className="scroll-mt-40 text-base font-semibold leading-snug text-white">
                     <span className="mr-2 font-mono text-xs font-semibold text-brand-400">{String(index + 1).padStart(2, '0')}</span>
-                    {service.title}
+                    {service.label}
                   </h3>
                 </div>
                 {service.price && <span className="shrink-0 text-sm font-semibold text-neutral-300">{service.price}</span>}

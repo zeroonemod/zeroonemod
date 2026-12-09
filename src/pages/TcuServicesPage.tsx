@@ -1,14 +1,6 @@
-import { Flag, Gauge, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { ContentPage, NoticeCard, SubmitCta } from '@/components/content/ContentPage';
-import { NumberedServiceGrid, type NumberedService } from '@/components/content/ServiceList';
-
-// Services and wording as agreed on 2026-12-09. Everything else goes through "Additional TCU File Services".
-const SERVICES: NumberedService[] = [
-  { title: 'TCU Performance Calibration', icon: SlidersHorizontal },
-  { title: 'Torque Limit Adjustment', icon: Gauge },
-  { title: 'Restore to Original (ORI)', icon: RotateCcw },
-  { title: 'Launch Control Calibration', icon: Flag },
-];
+import { NumberedServiceGrid } from '@/components/content/ServiceList';
+import { TCU_SERVICES } from '@/lib/serviceCatalog';
 
 const CUSTOM = {
   title: 'Additional TCU File Services',
@@ -25,7 +17,7 @@ export function TcuServicesPage() {
       intro="Professional transmission calibration and file editing for passenger vehicles."
       description="TCU file services from ZEROONEMOD: TCU performance calibration, torque limit adjustment, restore to original and launch control calibration."
     >
-      <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
+      <NumberedServiceGrid services={TCU_SERVICES} custom={CUSTOM} />
       <NoticeCard title="Compatibility Notice">
         <span className="block">
           TCU services depend on the transmission, control unit and software version. Compatibility is confirmed after reviewing the

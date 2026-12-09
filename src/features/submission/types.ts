@@ -43,7 +43,8 @@ export const CUSTOMER_TYPE_OPTIONS: { value: CustomerType; label: string }[] = [
 
 export interface WizardForm {
   fileType: FileType | '';
-  requestedServices: RequestedService[];
+  /** Keys from src/lib/serviceCatalog.ts. */
+  requestedServices: string[];
   serviceComments: string;
   make: string;
   model: string;

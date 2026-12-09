@@ -1,3 +1,4 @@
+import { selectedChoices } from '@/lib/serviceCatalog';
 import type { FormErrors, WizardForm } from '@/features/submission/types';
 
 const VIN_PATTERN = /^[A-HJ-NPR-Z0-9]{17}$/i;
@@ -15,7 +16,7 @@ function validateFileType(form: WizardForm, hasFiles: boolean, errors: FormError
 }
 
 function validateService(form: WizardForm, errors: FormErrors) {
-  if (!form.requestedServices.length) errors.requestedServices = 'Choose at least one service.';
+  if (!selectedChoices(form.fileType, form.requestedServices).length) errors.requestedServices = 'Choose at least one service.';
   if (form.serviceComments.length > 1000) errors.serviceComments = 'Please keep comments under 1000 characters.';
 }
 

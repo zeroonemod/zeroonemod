@@ -1,5 +1,6 @@
 import { formatFileSize } from '@/lib/uploadLimits';
-import { CUSTOMER_TYPE_OPTIONS, GEARBOX_OPTIONS, SERVICE_OPTIONS, type StepProps } from '@/features/submission/types';
+import { selectedChoices } from '@/lib/serviceCatalog';
+import { CUSTOMER_TYPE_OPTIONS, GEARBOX_OPTIONS, type StepProps } from '@/features/submission/types';
 
 interface ConfirmSummaryProps {
   form: StepProps['form'];
@@ -9,7 +10,7 @@ interface ConfirmSummaryProps {
 }
 
 export function ConfirmSummary({ form, files, photos, guest = false }: ConfirmSummaryProps) {
-  const serviceLabel = SERVICE_OPTIONS.filter((option) => form.requestedServices.includes(option.value)).map((option) => option.label).join(', ');
+  const serviceLabel = selectedChoices(form.fileType, form.requestedServices).map((choice) => choice.label).join(', ');
   const customerTypeLabel = CUSTOMER_TYPE_OPTIONS.find((option) => option.value === form.customerType)?.label ?? '';
   const gearboxLabel = GEARBOX_OPTIONS.find((option) => option.value === form.gearboxType)?.label ?? '';
   const power = form.power.trim() ? `${form.power.trim()} ${form.powerUnit}` : '';

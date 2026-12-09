@@ -1,7 +1,8 @@
 import { callFunction } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { JOB_FILES_BUCKET as BUCKET, toStorageFileName } from '@/lib/storagePaths';
-import { SERVICE_OPTIONS, type WizardForm } from '@/features/submission/types';
+import { selectedChoices } from '@/lib/serviceCatalog';
+import type { WizardForm } from '@/features/submission/types';
 
 export type AccountStatus = 'signed_in' | 'created' | 'exists' | 'invited' | 'unavailable';
 
@@ -28,7 +29,7 @@ function jobDetailsPayload(form: WizardForm) {
   const power = form.power.trim().replace(',', '.');
   return {
     fileType: form.fileType,
-    requestedService: form.requestedServices[0],
+    requestedService: selectedChoices(form.fileType, form.requestedServices)[0]?.stored,
     serviceComments: serviceCommentsFor(form),
     vehicle: {
       make: form.make.trim(),
@@ -122,9 +123,9 @@ export async function submitJob(form: WizardForm, files: File[], photos: File[],
   return { reference: result.reference, accountStatus: result.accountStatus as AccountStatus };
 }
 
-/** The job stores one main service; any extra choices are listed at the start of the comments. */
+/** The job stores one main service; the exact choices are listed at the start of the comments. */
 function serviceCommentsFor(form: WizardForm): string {
-  const labels = SERVICE_OPTIONS.filter((option) => form.requestedServices.includes(option.value)).map((option) => option.label);
-  const note = labels.length > 1 ? `Services requested: ${labels.join(', ')}.` : '';
+  const labels = selectedChoices(form.fileType, form.requestedServices).map((choice) => choice.label);
+  const note = labels.length ? `Services requested: ${labels.join(', ')}.` : '';
   return [note, form.serviceComments.trim()].filter(Boolean).join('\n').slice(0, 1000);
 }

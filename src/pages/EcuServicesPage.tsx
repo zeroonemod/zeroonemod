@@ -1,33 +1,25 @@
+import { Droplets, Filter, Gauge, RotateCcw, Radio, ScanSearch, SquareActivity, Volume1, Wind } from 'lucide-react';
 import { ContentPage, NoticeCard, SubmitCta } from '@/components/content/ContentPage';
 import { NumberedServiceGrid, type NumberedService } from '@/components/content/ServiceList';
 
-// Order and wording as agreed in "ECU services.pdf" (2026-11-30).
+// The 10 services shown, in the order and wording agreed on 2026-12-09. Everything else goes through "Additional ECU File Services".
 const SERVICES: NumberedService[] = [
-  { id: 'stage-1', title: 'Stage 1 Calibration', description: 'Engine performance calibration for improved power, torque and driving performance.' },
-  { title: 'Restore to Original', description: 'Restore modified ECU software to its original factory configuration.' },
-  { title: 'DTC Solutions', description: 'Software-related corrections for supported diagnostic trouble-code issues.' },
-  { title: 'AdBlue / SCR Corrections', description: 'Software-related correction of supported AdBlue and SCR system issues.' },
-  { title: 'EGR Corrections', description: 'Software-related correction of supported exhaust gas recirculation system issues.' },
-  { title: 'DPF / FAP Corrections', description: 'Software-related correction of supported diesel particulate filter system issues.' },
-  { title: 'GPF / OPF Corrections', description: 'Software-related correction of supported petrol particulate filter system issues.' },
-  { title: 'NOx System Corrections', description: 'Software-related correction of supported NOx system issues.' },
-  { title: 'Lambda / O2 Sensor Corrections', description: 'Software-related correction of supported oxygen sensor issues.' },
-  { title: 'EVAP System Corrections', description: 'Software-related correction of supported evaporative emission system issues.' },
-  { title: 'Pops & Bangs', description: 'Exhaust overrun sound calibration for compatible petrol engines.' },
-  { title: 'Launch Control', description: 'Launch-control calibration for compatible ECU applications.' },
-  { title: 'Hardcut / Popcorn', description: 'Rev-limiter behaviour calibration for supported applications.' },
-  { title: 'Start/Stop Adjustment', description: 'Supported adjustments to automatic engine start/stop behaviour.' },
-  { title: 'Exhaust Flap Control', description: 'Software adjustments for compatible exhaust flap systems.' },
-  {
-    title: 'Vmax Adjustment',
-    description: 'Adjustment or removal of the electronic vehicle speed limiter, where technically and legally permitted.',
-  },
+  { id: 'stage-1', title: 'Stage 1 – Engine Calibration', icon: Gauge },
+  { title: 'Restore to Original (ORI)', icon: RotateCcw },
+  { title: 'DTC Solutions', icon: ScanSearch },
+  { title: 'DPF / FAP', icon: Filter },
+  { title: 'EGR', icon: Wind },
+  { title: 'AdBlue / SCR', icon: Droplets },
+  { title: 'GPF / OPF', icon: SquareActivity },
+  { title: 'NOx / Lambda / O2', icon: Radio },
+  { title: 'Pops & Bangs', icon: Volume1 },
+  { title: 'Vmax / Limiter Adjustment', icon: Gauge },
 ];
 
 const CUSTOM = {
-  title: 'Custom file editing',
+  title: 'Additional ECU File Services',
   description:
-    'Have a specific ECU modification or calibration requirement? Tell us what you need. We will review your request and assess technical compatibility.',
+    'Looking for an ECU service not listed above? Tell us what you need and submit your original file. We’ll review your request and assess technical compatibility',
 };
 
 export function EcuServicesPage() {
@@ -37,7 +29,7 @@ export function EcuServicesPage() {
       title="ECU File Services"
       hideTitle
       intro="Professional ECU calibration and file editing for passenger vehicles."
-      description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, AdBlue/SCR, EGR, DPF/FAP, GPF/OPF, NOx, lambda, pops & bangs, launch control, Vmax and custom file editing."
+      description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, DPF/FAP, EGR, AdBlue/SCR, GPF/OPF, NOx/lambda/O2, pops & bangs and Vmax/limiter adjustment."
     >
       <NumberedServiceGrid services={SERVICES} custom={CUSTOM} />
       <NoticeCard title="Compatibility & Compliance Notice">

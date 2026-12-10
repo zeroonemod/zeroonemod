@@ -1,6 +1,7 @@
 import { PageLayout } from '@/components/layout/PageLayout';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ServicesSection } from '@/components/home/ServicesSection';
+import { MapViewSection } from '@/components/home/MapViewSection';
 import { WhySection } from '@/components/home/WhySection';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
 import { B2BSection } from '@/components/home/B2BSection';
@@ -19,6 +20,7 @@ export function HomePage() {
     <PageLayout>
       <HeroSection />
       <ServicesSection />
+      <MapViewSection />
       <WhySection />
       <HowItWorksSection />
       <B2BSection />

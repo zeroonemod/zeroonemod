@@ -42,9 +42,11 @@ export function CheckboxCards<T extends string>({ legend, hint, name, options, v
               }`}
             >
               <input id={id} type="checkbox" name={name} value={option.value} checked={checked} onChange={() => toggle(option.value)} className="sr-only" />
-              <span className="flex flex-col gap-1">
-                {option.icon && <span className="mb-1.5 text-brand-400">{option.icon}</span>}
-                <span className="text-sm font-medium text-white">{option.label}</span>
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="flex items-center gap-3">
+                  {option.icon && <span className="shrink-0 text-brand-400">{option.icon}</span>}
+                  <span className="text-sm font-medium text-white">{option.label}</span>
+                </span>
                 {option.description && <span className="text-xs leading-relaxed text-neutral-400">{option.description}</span>}
               </span>
               <span

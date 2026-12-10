@@ -17,8 +17,8 @@ export function ServiceGrid({ services, custom }: { services: ListedService[]; c
           return (
             <li key={service.label} className="min-w-0">
               <Card padding="sm" className="flex h-full items-center justify-between gap-4">
-                <div className="flex min-w-0 flex-col gap-3">
-                  <Icon className="h-5 w-5 text-brand-400" aria-hidden="true" />
+                <div className="flex min-w-0 items-center gap-3">
+                  <Icon className="h-5 w-5 shrink-0 text-brand-400" aria-hidden="true" />
                   <h3 id={service.anchor} className="scroll-mt-40 text-base font-semibold leading-snug text-white">
                     {service.label}
                   </h3>

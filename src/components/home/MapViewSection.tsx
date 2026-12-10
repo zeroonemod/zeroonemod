@@ -75,7 +75,7 @@ function MapChart() {
             textAnchor="middle"
             className="fill-neutral-500 text-[11px] uppercase tracking-[0.14em]"
           >
-            Torque ({UNIT})
+            Torque <tspan className="normal-case">({UNIT})</tspan>
           </text>
           {Y_TICKS.map((tick) => (
             <g key={tick}>

@@ -29,7 +29,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4">
           <Wordmark className="h-5" />
           <p className="max-w-xs text-sm leading-relaxed text-neutral-400">{SITE_CONFIG.descriptor}</p>
-          <TrustpilotLink label="Review us on Trustpilot" className="mt-2 inline-flex w-fit rounded-lg border border-white/10 px-4 py-2.5 text-sm text-neutral-300 hover:border-[#00B67A]" />
+          <TrustpilotLink label="Review us on Trustpilot" className="mt-2 inline-flex w-fit rounded-lg border border-brand-500 px-4 py-2.5 text-sm text-neutral-300 hover:bg-brand-500/10" />
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-3">

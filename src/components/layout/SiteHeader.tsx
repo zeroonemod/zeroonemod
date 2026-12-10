@@ -106,7 +106,7 @@ export function SiteHeader() {
 
         <div className="col-start-3 flex items-center justify-end gap-5">
           {/* Sits in the free space between the logo and the account link on wide screens. */}
-          <TrustpilotLink label="Trustpilot" className="mx-auto hidden text-xs font-medium uppercase tracking-[0.14em] text-neutral-400 xl:inline-flex" />
+          <TrustpilotLink label="Trustpilot" className="mx-auto hidden h-9 rounded-lg border border-brand-500 px-3 text-xs font-medium uppercase tracking-[0.14em] text-neutral-300 xl:inline-flex" />
           <Link
             to="/login"
             className="hidden text-xs font-medium uppercase tracking-[0.14em] text-neutral-400 transition-colors duration-200 hover:text-white lg:inline-block"

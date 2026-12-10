@@ -14,7 +14,7 @@ const MODIFIED_COLOR = '#E11D2E';
 /** Gray and dashed: the original is the reference the modified line is read against. */
 const ORIGINAL_COLOR = '#8A8A8A';
 
-const MARGIN = { top: 16, right: 16, bottom: 28, left: 44 };
+const MARGIN = { top: 16, right: 16, bottom: 44, left: 44 };
 
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
@@ -88,6 +88,10 @@ function MapChart() {
               )}
             </g>
           ))}
+          <text x={MARGIN.left + innerWidth / 2} y={height - 6} textAnchor="middle" className="fill-neutral-500 text-[11px] uppercase tracking-[0.14em]">
+            Engine speed (rpm)
+          </text>
+
           {/* The shaded band is the difference between the two maps. */}
           <path d={`${path(MODIFIED)} ${ORIGINAL.map((value, i) => `L${x(i)},${y(value)}`).reverse().join(' ')} Z`} fill={MODIFIED_COLOR} fillOpacity="0.1" />
           <path d={path(ORIGINAL)} fill="none" stroke={ORIGINAL_COLOR} strokeWidth="2" strokeDasharray="6 4" strokeLinejoin="round" />
@@ -140,14 +144,32 @@ function MapChart() {
   );
 }
 
-/** Shown as a picture of our work, without headings or captions around it. */
+function LegendItem({ color, label, dashed = false }: { color: string; label: string; dashed?: boolean }) {
+  return (
+    <li className="flex items-center gap-2 text-xs text-neutral-300">
+      <span className="w-6 border-t-2" style={{ borderColor: color, borderStyle: dashed ? 'dashed' : 'solid' }} aria-hidden="true" />
+      {label}
+    </li>
+  );
+}
+
 export function MapViewSection() {
   return (
     <section aria-label="Example calibration map" className="border-t border-white/[0.06] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto w-full max-w-4xl rounded-2xl border border-white/[0.08] border-t-2 border-t-brand-500/60 bg-surface p-4 sm:p-6">
+        <figure className="mx-auto w-full max-w-4xl rounded-2xl border border-white/[0.08] border-t-2 border-t-brand-500/60 bg-surface p-4 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-white">Torque limiter map · 2D view ({UNIT})</p>
+            <ul className="flex gap-5">
+              <LegendItem color={ORIGINAL_COLOR} label="Original" dashed />
+              <LegendItem color={MODIFIED_COLOR} label="Modified" />
+            </ul>
+          </div>
           <MapChart />
-        </div>
+          <figcaption className="mt-4 text-xs leading-relaxed text-neutral-500">
+            Illustrative example. Actual values depend on the vehicle, control unit and original file.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

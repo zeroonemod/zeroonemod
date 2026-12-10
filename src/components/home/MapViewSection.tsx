@@ -14,7 +14,7 @@ const MODIFIED_COLOR = '#E11D2E';
 /** Gray and dashed: the original is the reference the modified line is read against. */
 const ORIGINAL_COLOR = '#8A8A8A';
 
-const MARGIN = { top: 16, right: 16, bottom: 44, left: 44 };
+const MARGIN = { top: 16, right: 16, bottom: 44, left: 60 };
 
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
@@ -70,6 +70,13 @@ function MapChart() {
           onBlur={() => setActive(null)}
           className="block touch-pan-y select-none rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
         >
+          <text
+            transform={`translate(12 ${MARGIN.top + innerHeight / 2}) rotate(-90)`}
+            textAnchor="middle"
+            className="fill-neutral-500 text-[11px] uppercase tracking-[0.14em]"
+          >
+            Torque ({UNIT})
+          </text>
           {Y_TICKS.map((tick) => (
             <g key={tick}>
               <line x1={MARGIN.left} x2={width - MARGIN.right} y1={y(tick)} y2={y(tick)} stroke="white" strokeOpacity="0.07" />
@@ -159,7 +166,7 @@ export function MapViewSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <figure className="mx-auto w-full max-w-4xl rounded-2xl border border-white/[0.08] border-t-2 border-t-brand-500/60 bg-surface p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-white">Torque map · 2D view ({UNIT})</p>
+            <p className="text-sm font-semibold text-white">Torque Map</p>
             <ul className="flex gap-5">
               <LegendItem color={ORIGINAL_COLOR} label="Original" dashed />
               <LegendItem color={MODIFIED_COLOR} label="Modified" />

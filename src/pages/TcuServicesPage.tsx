@@ -1,5 +1,5 @@
 import { ContentPage, NoticeCard, SubmitCta } from '@/components/content/ContentPage';
-import { NumberedServiceGrid } from '@/components/content/ServiceList';
+import { ServiceGrid } from '@/components/content/ServiceList';
 import { TCU_SERVICES } from '@/lib/serviceCatalog';
 
 const CUSTOM = {
@@ -17,7 +17,7 @@ export function TcuServicesPage() {
       intro="Professional transmission calibration and file editing for passenger vehicles."
       description="TCU file services from ZEROONEMOD: TCU performance calibration, torque limit adjustment, restore to original and launch control calibration."
     >
-      <NumberedServiceGrid services={TCU_SERVICES} custom={CUSTOM} />
+      <ServiceGrid services={TCU_SERVICES} custom={CUSTOM} />
       <NoticeCard title="Compatibility Notice">
         <span className="block">
           TCU services depend on the transmission, control unit and software version. Compatibility is confirmed after reviewing the

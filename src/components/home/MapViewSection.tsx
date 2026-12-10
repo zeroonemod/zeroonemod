@@ -159,7 +159,7 @@ export function MapViewSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <figure className="mx-auto w-full max-w-4xl rounded-2xl border border-white/[0.08] border-t-2 border-t-brand-500/60 bg-surface p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-white">Torque limiter map · 2D view ({UNIT})</p>
+            <p className="text-sm font-semibold text-white">Torque map · 2D view ({UNIT})</p>
             <ul className="flex gap-5">
               <LegendItem color={ORIGINAL_COLOR} label="Original" dashed />
               <LegendItem color={MODIFIED_COLOR} label="Modified" />

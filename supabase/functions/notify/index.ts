@@ -107,6 +107,7 @@ Deno.serve(async (req) => {
           details: [['Job reference', job.reference], ...links.map(([name]) => ['File', name] as [string, string])],
           button: { label: links.length === 1 ? 'Download your file' : 'Download first file', url: links[0][1] },
           footnote: links.length > 1 ? links.map(([name, url]) => `${name}: ${url}`).join('\n') : undefined,
+          reviewRequest: true,
         };
         const sent = await sendEmail({ ...message, fromAddress: addresses.support });
         if (sent) {
@@ -192,6 +193,7 @@ Deno.serve(async (req) => {
             ? { label: links.length === 1 ? 'Download your file' : 'Download first file', url: links[0][1] }
             : { label: 'Open your account', url: jobUrl(job.reference) },
           footnote: links.length > 1 ? links.map(([name, url]) => `${name}: ${url}`).join('\n') : undefined,
+          reviewRequest: true,
         };
         break;
       }

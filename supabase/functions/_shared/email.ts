@@ -1,6 +1,10 @@
 import { siteUrl } from './http.ts';
 
 const RESEND_URL = 'https://api.resend.com/emails';
+const REVIEW_URL = 'https://www.trustpilot.com/review/zeroonemod.com';
+const REVIEW_TEXT = 'If you are satisfied with our service, we would appreciate it if you could share your experience by leaving us a review on Trustpilot.';
+const REVIEW_LINK = 'Leave a review on Trustpilot';
+const REVIEW_THANKS = 'Thank you for your trust.\nZEROONEMOD';
 
 export interface EmailContent {
   subject: string;
@@ -9,6 +13,8 @@ export interface EmailContent {
   details?: [string, string][];
   button?: { label: string; url: string };
   footnote?: string;
+  /** Ends the email with the invitation to review us on Trustpilot (used when the file is delivered). */
+  reviewRequest?: boolean;
 }
 
 export interface EmailMessage extends EmailContent {
@@ -49,6 +55,14 @@ export function renderEmail(content: EmailContent): { html: string; text: string
         </td></tr></table>`
     : '';
 
+  const review = content.reviewRequest
+    ? `<div style="margin:28px 0 0;padding-top:24px;border-top:1px solid #e5e5e5;">
+        <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#262626;">${REVIEW_TEXT}</p>
+        <p style="margin:0 0 18px;"><a href="${REVIEW_URL}" style="display:inline-block;padding:12px 20px;border:1px solid #d4d4d4;border-radius:8px;font-size:14px;font-weight:700;color:#0a0a0a;text-decoration:none;"><span style="color:#00B67A;">&#9733;</span>&nbsp; ${REVIEW_LINK}</a></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#262626;">${paragraphHtml(REVIEW_THANKS)}</p>
+      </div>`
+    : '';
+
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(content.subject)}</title></head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:Inter,Helvetica,Arial,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 12px;">
@@ -63,6 +77,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
           ${details}
           ${button}
           ${content.footnote ? `<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#737373;">${paragraphHtml(content.footnote)}</p>` : ''}
+          ${review}
         </td></tr>
         <tr><td style="padding:20px 28px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.6;color:#737373;">
           ZEROONEMOD · ECU &amp; TCU File Services<br>
@@ -80,6 +95,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
     ...(content.details ?? []).map(([label, value]) => `${label}: ${value}`),
     content.button ? `\n${content.button.label}: ${content.button.url}` : '',
     content.footnote ?? '',
+    content.reviewRequest ? `\n${REVIEW_TEXT}\n${REVIEW_LINK}: ${REVIEW_URL}\n\n${REVIEW_THANKS}` : '',
     '\nZEROONEMOD · ECU & TCU File Services',
   ].join('\n');
 

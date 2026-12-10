@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { HEADER_LINKS, type HeaderLink } from '@/lib/navigation';
 import { buttonClasses } from '@/components/ui/Button';
+import { TrustpilotLink } from '@/components/ui/TrustpilotLink';
 import { Wordmark } from '@/components/layout/Wordmark';
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -99,11 +100,13 @@ export function SiteHeader() {
         </div>
 
         {/* A real page load, so clicking the logo refreshes everything. */}
-          <a href="/" aria-label="ZEROONEMOD home" className="col-start-2 justify-self-center rounded-sm">
+        <a href="/" aria-label="ZEROONEMOD home" className="col-start-2 justify-self-center rounded-sm">
           <Wordmark />
         </a>
 
         <div className="col-start-3 flex items-center justify-end gap-5">
+          {/* Sits in the free space between the logo and the account link on wide screens. */}
+          <TrustpilotLink label="Trustpilot" className="mx-auto hidden text-xs font-medium uppercase tracking-[0.14em] text-neutral-400 xl:inline-flex" />
           <Link
             to="/login"
             className="hidden text-xs font-medium uppercase tracking-[0.14em] text-neutral-400 transition-colors duration-200 hover:text-white lg:inline-block"
@@ -148,6 +151,9 @@ export function SiteHeader() {
               <NavLink to="/login" onClick={closeMenu} className={mobileLinkClass}>
                 Log in / Create account
               </NavLink>
+            </li>
+            <li>
+              <TrustpilotLink label="Review us on Trustpilot" className="flex min-h-14 border-b border-white/[0.08] text-sm font-medium uppercase tracking-[0.14em] text-neutral-300" />
             </li>
             <li className="py-4">
               <Link to="/submit" onClick={closeMenu} className={buttonClasses('primary', 'lg', 'w-full')}>

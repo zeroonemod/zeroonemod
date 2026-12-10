@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram, MapPin } from 'lucide-react';
 import { TikTokIcon } from '@/components/ui/TikTokIcon';
+import { TrustpilotLink } from '@/components/ui/TrustpilotLink';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { FOOTER_LEGAL_LINKS, FOOTER_NAV_COLUMNS } from '@/lib/navigation';
 import { SITE_CONFIG } from '@/lib/siteConfig';
@@ -28,6 +29,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4">
           <Wordmark className="h-5" />
           <p className="max-w-xs text-sm leading-relaxed text-neutral-400">{SITE_CONFIG.descriptor}</p>
+          <TrustpilotLink label="Review us on Trustpilot" className="mt-2 inline-flex w-fit rounded-lg border border-white/10 px-4 py-2.5 text-sm text-neutral-300 hover:border-[#00B67A]" />
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-3">

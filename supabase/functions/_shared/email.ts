@@ -63,6 +63,14 @@ export function renderEmail(content: EmailContent): { html: string; text: string
       </div>`
     : '';
 
+  // The delivery email already ends with our signature, so it has no company strip underneath.
+  const footer = content.reviewRequest
+    ? ''
+    : `<tr><td style="padding:20px 28px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.6;color:#737373;">
+          ZEROONEMOD · ECU &amp; TCU File Services<br>
+          <a href="${site}" style="color:#737373;">${escapeHtml(site.replace(/^https?:\/\//, ''))}</a> · info@zeroonemod.com
+        </td></tr>`;
+
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(content.subject)}</title></head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:Inter,Helvetica,Arial,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 12px;">
@@ -79,10 +87,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
           ${content.footnote ? `<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#737373;">${paragraphHtml(content.footnote)}</p>` : ''}
           ${review}
         </td></tr>
-        <tr><td style="padding:20px 28px;border-top:1px solid #e5e5e5;font-size:12px;line-height:1.6;color:#737373;">
-          ZEROONEMOD · ECU &amp; TCU File Services<br>
-          <a href="${site}" style="color:#737373;">${escapeHtml(site.replace(/^https?:\/\//, ''))}</a> · info@zeroonemod.com
-        </td></tr>
+        ${footer}
       </table>
     </td></tr>
   </table>
@@ -96,7 +101,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
     content.button ? `\n${content.button.label}: ${content.button.url}` : '',
     content.footnote ?? '',
     content.reviewRequest ? `\n${REVIEW_TEXT}\n${REVIEW_LINK}: ${REVIEW_URL}\n\n${REVIEW_THANKS}` : '',
-    '\nZEROONEMOD · ECU & TCU File Services',
+    content.reviewRequest ? '' : '\nZEROONEMOD · ECU & TCU File Services',
   ].join('\n');
 
   return { html, text };

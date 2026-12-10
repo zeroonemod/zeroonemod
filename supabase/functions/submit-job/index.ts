@@ -106,8 +106,12 @@ Deno.serve(async (req) => {
     const summary = vehicleSummary(details);
     const serviceLine = summary[0][1];
 
+    // Customers who are signed in (or just created their account) follow the job there, so they get
+    // no "we received your file" email. It is still sent when the visitor could not be signed in.
+    const needsReceipt = accountStatus !== 'signed_in' && accountStatus !== 'created';
+
     await Promise.all([
-      sendEmail({
+      needsReceipt && sendEmail({
         to: email,
         subject: `We received your file · ${job.reference}`,
         heading: 'Your file has been submitted',

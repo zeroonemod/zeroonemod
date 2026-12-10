@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { JOB_COLUMNS, type JobRow } from '@/features/jobs/jobTypes';
 import { supabase } from '@/lib/supabase';
+import { useAutoRefresh } from '@/lib/useAutoRefresh';
 
 export function useAdminJobs() {
   const [jobs, setJobs] = useState<JobRow[] | null>(null);
@@ -19,6 +20,7 @@ export function useAdminJobs() {
   useEffect(() => {
     void reload();
   }, [reload]);
+  useAutoRefresh(reload);
 
   return { jobs, error, reload };
 }

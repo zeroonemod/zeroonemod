@@ -15,7 +15,7 @@ const SERVICES: ServiceItem[] = [
   {
     icon: Cpu,
     title: 'ECU File Services',
-    description: 'ECU file modification and corrections, with individual attention to every file and its specific requirements',
+    description: 'ECU file modification, with individual attention to every file and its specific requirements',
     to: '/ecu-services',
   },
   {

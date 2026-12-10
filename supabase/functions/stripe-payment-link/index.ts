@@ -10,9 +10,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SERVICE_NAMES: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original file restoration',
-  decoding: 'Corrections',
+  decoding: 'modification',
   dtc_solutions: 'DTC Solutions',
-  other_modification: 'Custom request',
+  other_modification: 'modification',
   not_sure: 'File service',
 };
 
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
       payment_intent_data: { description: label, metadata: { job_reference: job.reference, job_id: job.id } },
       invoice_creation: {
         enabled: true,
-        invoice_data: { description: `${label} · ${service}`, metadata: { job_reference: job.reference } },
+        invoice_data: { description: `${label} · ${job.file_type ?? 'ECU/TCU'} ${service}`, metadata: { job_reference: job.reference } },
       },
       after_completion: { type: 'redirect', redirect: { url: `${siteUrl()}/payment-complete?ref=${encodeURIComponent(job.reference)}` } },
       restrictions: { completed_sessions: { limit: 1 } },

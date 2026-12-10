@@ -98,9 +98,10 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <Link to="/" aria-label="ZEROONEMOD home" className="col-start-2 justify-self-center rounded-sm">
+        {/* A real page load, so clicking the logo refreshes everything. */}
+          <a href="/" aria-label="ZEROONEMOD home" className="col-start-2 justify-self-center rounded-sm">
           <Wordmark />
-        </Link>
+        </a>
 
         <div className="col-start-3 flex items-center justify-end gap-5">
           <Link

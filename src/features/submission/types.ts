@@ -8,12 +8,13 @@ export type RequestedService =
   | 'not_sure';
 export type CustomerType = 'individual' | 'workshop';
 
-export const SERVICE_OPTIONS: { value: RequestedService; label: string; description: string; wide?: boolean }[] = [
-  { value: 'stage1_calibration', label: 'Stage 1 calibration', description: 'Performance calibration for supported files.' },
-  { value: 'original_restoration', label: 'Original file restoration', description: 'Revert to stock.' },
-  { value: 'decoding', label: 'Corrections (DPF, AdBlue, EGR)', description: 'Check all other supported corrections on our ECU Services page.' },
-  { value: 'dtc_solutions', label: 'DTC Solutions', description: 'Software-related corrections for supported diagnostic trouble-code issues.' },
-  { value: 'other_modification', label: 'Custom request', description: 'Please describe your request in the comment section.', wide: true },
+/** The main service stored on a job; used where the admin picks one (converting a guest request). */
+export const SERVICE_OPTIONS: { value: RequestedService; label: string }[] = [
+  { value: 'stage1_calibration', label: 'Stage 1 calibration' },
+  { value: 'original_restoration', label: 'Original file restoration' },
+  { value: 'decoding', label: 'Modification' },
+  { value: 'dtc_solutions', label: 'DTC Solutions' },
+  { value: 'other_modification', label: 'Custom request' },
 ];
 
 export const FUEL_OPTIONS = ['Petrol', 'Diesel', 'Hybrid'] as const;

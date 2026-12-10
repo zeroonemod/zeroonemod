@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { LoadingState } from '@/components/ui/LoadingState';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { supabase } from '@/lib/supabase';
+import { useAutoRefresh } from '@/lib/useAutoRefresh';
 import { Panel } from '@/features/admin/adminShared';
 import { GuestRequestDetail } from '@/features/admin/adminGuest';
 import { useIsAdmin } from '@/features/auth/RequireAuth';
@@ -75,6 +76,11 @@ export function AdminJobDetail() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+  // Background updates (payment received, new file...) never replace the page with an error.
+  useAutoRefresh(async () => {
+    const result = await loadBundle(reference);
+    if (typeof result !== 'string') setBundle(result);
+  });
 
   if (state === 'loading') return <LoadingState label="Loading job" />;
   if (state !== 'ready' || !bundle) {

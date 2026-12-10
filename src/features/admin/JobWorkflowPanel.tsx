@@ -5,7 +5,7 @@ import { Button, buttonClasses } from '@/components/ui/Button';
 import { ConfirmButton } from '@/components/ui/ConfirmButton';
 import { TextArea, TextInput } from '@/components/ui/FormField';
 import { SelectInput } from '@/components/ui/Select';
-import { callFunction, errorMessage, notify } from '@/lib/api';
+import { callFunction, errorMessage } from '@/lib/api';
 import { copyText } from '@/lib/clipboard';
 import { Panel } from '@/features/admin/adminShared';
 import { runRpc, SecureLinkActions, StatusControl } from '@/features/admin/adminJobPanels';
@@ -368,8 +368,10 @@ function PaymentStep({ job, events, onChanged }: { job: JobRow; events: JobEvent
 function DeliveryStep({ job, completed, onChanged }: Omit<JobWorkflowPanelProps, 'events'>) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
+  const [note, setNote] = useState('');
   const hasFile = completed.length > 0;
   const hasAccount = Boolean(job.user_id);
+  const canEmail = hasAccount || Boolean(job.customer_email);
 
   const send = async () => {
     setBusy(true);
@@ -377,8 +379,10 @@ function DeliveryStep({ job, completed, onChanged }: Omit<JobWorkflowPanelProps,
     try {
       await runRpc('admin_set_job_status', { p_job: job.id, p_status: 'Delivered' });
       // Account holders download from their dashboard; others get the secure link by email.
-      if (hasAccount) notify(job.id, 'delivered');
-      else void callFunction('notify', { jobId: job.id, event: 'download_link' }).catch(() => undefined);
+      // The job is delivered even if the email fails, so a failed email must not stop the refresh.
+      await callFunction('notify', { jobId: job.id, event: hasAccount ? 'delivered' : 'download_link', note: note.trim() }).catch((error) =>
+        console.warn('delivery email not sent', error),
+      );
       onChanged();
     } catch (error) {
       setNotice({ tone: 'error', text: errorMessage(error) });
@@ -398,6 +402,17 @@ function DeliveryStep({ job, completed, onChanged }: Omit<JobWorkflowPanelProps,
         description="The customer receives it when you press Send."
         onUploaded={onChanged}
       />
+      {canEmail && (
+        <TextArea
+          id="delivery-note"
+          label="Message to the customer"
+          optional
+          hint="Added to the email that goes with the file, after “Note from ZEROONEMOD:”."
+          maxLength={1000}
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+        />
+      )}
       <NoticeLine notice={notice} />
       <ConfirmButton
         variant="primary"

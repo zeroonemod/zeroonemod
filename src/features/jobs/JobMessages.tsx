@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useAutoRefresh } from '@/lib/useAutoRefresh';
 import { Loader2, Send } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { controlClass } from '@/components/ui/FormField';
@@ -66,9 +67,12 @@ export function JobMessages({ jobId, viewer, templates = [] }: JobMessagesProps)
     };
   }, [jobId, viewer, reloadKey]);
 
+  // New replies appear while the conversation is open.
+  useAutoRefresh(() => setReloadKey((key) => key + 1));
+
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages]);
+  }, [messages?.length]);
 
   const handleSend = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

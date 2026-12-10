@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, X } from 'lucide-react';
 import { Wordmark } from '@/components/layout/Wordmark';
 import { useAuth } from '@/features/auth/useAuth';
-import { useMessageThreads } from '@/features/jobs/useMessageThreads';
+import { announceMessagesChanged, useMessageThreads } from '@/features/jobs/useMessageThreads';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 interface AccountShellProps {
@@ -43,6 +43,13 @@ export function AccountShell({ title, children }: AccountShellProps) {
   const { signOut } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Clicking a menu item loads that screen again, also when you are already on it.
+  const [visit, setVisit] = useState(0);
+  const openScreen = () => {
+    setMenuOpen(false);
+    setVisit((value) => value + 1);
+    announceMessagesChanged();
+  };
   const { unreadTotal } = useMessageThreads('customer');
 
   const handleLogout = async () => {
@@ -62,12 +69,13 @@ export function AccountShell({ title, children }: AccountShellProps) {
       <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-canvas/95 backdrop-blur">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-8">
           <div className="hidden md:block" aria-hidden="true" />
-          <Link to="/" aria-label="ZEROONEMOD home" className="col-start-2 justify-self-center">
+          {/* A real page load, so clicking the logo refreshes everything. */}
+          <a href="/" aria-label="ZEROONEMOD home" className="col-start-2 justify-self-center">
             <Wordmark />
-          </Link>
+          </a>
           <nav aria-label="Account" className="hidden items-center justify-self-end gap-1 md:flex">
             {NAV_ITEMS.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end} className={desktopLinkClass}>
+              <NavLink key={item.to} to={item.to} end={item.end} onClick={openScreen} className={desktopLinkClass}>
                 {item.label}
                 {item.to === '/dashboard/messages' && <UnreadDot count={unreadTotal} />}
               </NavLink>
@@ -99,7 +107,7 @@ export function AccountShell({ title, children }: AccountShellProps) {
             <ul className="flex flex-col px-4">
               {NAV_ITEMS.map((item) => (
                 <li key={item.to}>
-                  <NavLink to={item.to} end={item.end} onClick={() => setMenuOpen(false)} className={mobileLinkClass}>
+                  <NavLink to={item.to} end={item.end} onClick={openScreen} className={mobileLinkClass}>
                     {item.label}
                     {item.to === '/dashboard/messages' && <UnreadDot count={unreadTotal} />}
                   </NavLink>
@@ -119,7 +127,7 @@ export function AccountShell({ title, children }: AccountShellProps) {
           </nav>
         )}
       </header>
-      <main id="main" className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-14">
+      <main key={visit} id="main" className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-14">
         {children}
       </main>
     </div>

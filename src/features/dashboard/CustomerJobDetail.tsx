@@ -8,6 +8,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { StatusStepper } from '@/components/ui/Stepper';
 import { notify } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
+import { useAutoRefresh } from '@/lib/useAutoRefresh';
 import { FileDownloadList, FileUploader } from '@/features/jobs/JobFileActions';
 import { JobVehicleDetails } from '@/features/jobs/JobInfo';
 import { JobMessages } from '@/features/jobs/JobMessages';
@@ -46,6 +47,10 @@ export function CustomerJobDetail({ reference }: { reference: string }) {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+  useAutoRefresh(async () => {
+    const result = await loadJob(reference);
+    if (result !== 'not_found' && result !== 'error') setLoaded(result);
+  });
 
   if (state === 'loading') return <LoadingState label="Loading your job" />;
 
@@ -190,7 +195,7 @@ export function CustomerJobDetail({ reference }: { reference: string }) {
             ) : (
               <div className="flex items-center gap-3 rounded-lg border border-dashed border-white/15 px-4 py-4 text-sm text-neutral-400">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{isPaid ? 'Your requested file will appear here when it is ready.' : 'Available after payment'}</span>
+                <span>{isPaid ? 'Your requested file will appear here when it is ready.' : 'Job starts after the payment is completed'}</span>
               </div>
             )}
           </Card>

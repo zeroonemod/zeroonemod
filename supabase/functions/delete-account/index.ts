@@ -1,7 +1,9 @@
-// A signed-in customer deletes their own account. It happens at once, without the admin;
+// A signed-in customer deletes their own account, after typing their password (and the two-step code
+// if they use it) again. It happens at once, without the admin;
 // the business only receives an email saying who deleted their account.
+import { createClient, type User } from 'npm:@supabase/supabase-js@2';
 import { json, preflight, readJson, siteUrl } from '../_shared/http.ts';
-import { adminClient, emailAddresses, getCaller } from '../_shared/supabase.ts';
+import { adminClient, emailAddresses, getCaller, isRateLimited } from '../_shared/supabase.ts';
 import { sendEmail } from '../_shared/email.ts';
 import { eraseCustomer } from '../_shared/erase.ts';
 
@@ -32,6 +34,15 @@ Deno.serve(async (req) => {
     // With two-step verification switched on, the session must have passed it.
     const needsSecondStep = caller.user.factors?.some((factor) => factor.status === 'verified');
     if (needsSecondStep && loginLevel(req) !== 'aal2') return json(req, { error: 'Please log in again.' }, 401);
+
+    // Asked again at this moment, so a screen left open is not enough to delete the account.
+    if (await isRateLimited(admin, `delete-account:${caller.user.id}`, 8, 3600)) {
+      return json(req, { error: 'Too many attempts. Please try again in an hour.' }, 429);
+    }
+    const password = typeof body.password === 'string' ? body.password : '';
+    const code = typeof body.code === 'string' ? body.code.replace(/s/g, '') : '';
+    const wrong = await checkAgain(caller.user, password, code);
+    if (wrong) return json(req, { error: wrong }, 403);
 
     const email = profile?.email ?? caller.user.email ?? '';
     // Noted before erasing, so the business knows about money taken for work not yet delivered.
@@ -70,6 +81,25 @@ Deno.serve(async (req) => {
     return json(req, { error: 'Your account could not be deleted. Please try again or contact us.' }, 500);
   }
 });
+
+/** Signs in once more on a throwaway client. Returns the message to show, or null when all is right. */
+async function checkAgain(user: User, password: string, code: string): Promise<string | null> {
+  if (!password || !user.email) return 'Enter your password.';
+  const check = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { error } = await check.auth.signInWithPassword({ email: user.email, password });
+  if (error) return 'The password is not correct.';
+  try {
+    const factor = user.factors?.find((item) => item.status === 'verified');
+    if (!factor) return null;
+    if (!/^d{6}$/.test(code)) return 'Enter the 6-digit code from your authenticator app.';
+    const { error: codeError } = await check.auth.mfa.challengeAndVerify({ factorId: factor.id, code });
+    return codeError ? 'The verification code is not correct.' : null;
+  } finally {
+    await check.auth.signOut({ scope: 'local' });
+  }
+}
 
 /** The login level (aal) inside the token that getCaller has already verified. */
 function loginLevel(req: Request): string | null {

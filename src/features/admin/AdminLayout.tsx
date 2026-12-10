@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Briefcase, HelpCircle, LayoutDashboard, LogOut, Menu, MessageSquare, Settings, Users, X } from 'lucide-react';
 import { Wordmark } from '@/components/layout/Wordmark';
 import { useAuth } from '@/features/auth/useAuth';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
-import { useMessageThreads } from '@/features/jobs/useMessageThreads';
+import { announceMessagesChanged, useMessageThreads } from '@/features/jobs/useMessageThreads';
 
 const ADMIN_NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, staff: true },
@@ -28,6 +28,13 @@ export function AdminLayout() {
   const nav = ADMIN_NAV.filter((item) => isAdmin || item.staff);
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Clicking a menu item loads that screen again, also when you are already on it.
+  const [visit, setVisit] = useState(0);
+  const openScreen = () => {
+    setDrawerOpen(false);
+    setVisit((value) => value + 1);
+    announceMessagesChanged();
+  };
 
   const handleLogout = async () => {
     setDrawerOpen(false);
@@ -40,9 +47,10 @@ export function AdminLayout() {
       <aside className="border-b border-white/[0.08] bg-surface-sunken lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r">
         {/* Desktop sidebar: badge under the logo, so the logo keeps its full size in the 240px column. */}
         <div className="flex h-16 items-center justify-between gap-4 px-4 lg:h-auto lg:flex-col lg:items-start lg:justify-start lg:gap-3 lg:px-6 lg:pb-6 lg:pt-7">
-          <Link to="/" aria-label="ZEROONEMOD home" className="shrink-0">
+          {/* A real page load, so clicking the logo refreshes everything. */}
+          <a href="/" aria-label="ZEROONEMOD home" className="shrink-0">
             <Wordmark className="h-5" />
-          </Link>
+          </a>
           <div className="flex shrink-0 items-center gap-3">
             <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 sm:inline-block lg:inline-block">
               {isAdmin ? 'Admin' : 'Staff'}
@@ -65,7 +73,7 @@ export function AdminLayout() {
               const Icon = item.icon;
               return (
                 <li key={item.to}>
-                  <NavLink to={item.to} end={item.end} className={navLinkClass}>
+                  <NavLink to={item.to} end={item.end} onClick={openScreen} className={navLinkClass}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     {item.label}
                     {item.to === '/admin/messages' && unreadTotal > 0 && <span className="ml-auto rounded-full bg-brand-500 px-1.5 text-[11px] font-semibold text-white">{unreadTotal}</span>}
@@ -119,7 +127,7 @@ export function AdminLayout() {
                   const Icon = item.icon;
                   return (
                     <li key={item.to}>
-                      <NavLink to={item.to} end={item.end} onClick={() => setDrawerOpen(false)} className={navLinkClass}>
+                      <NavLink to={item.to} end={item.end} onClick={openScreen} className={navLinkClass}>
                         <Icon className="h-4 w-4" aria-hidden="true" />
                         {item.label}
                         {item.to === '/admin/messages' && unreadTotal > 0 && <span className="ml-auto rounded-full bg-brand-500 px-1.5 text-[11px] font-semibold text-white">{unreadTotal}</span>}
@@ -144,7 +152,7 @@ export function AdminLayout() {
       )}
 
       <main id="main" className="min-w-0 px-4 py-8 sm:px-8 lg:px-10 lg:py-12">
-        <Outlet />
+        <Outlet key={visit} />
       </main>
     </div>
   );

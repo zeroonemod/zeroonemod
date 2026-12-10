@@ -22,7 +22,7 @@ export function statusesFor(current: string): JobStatus[] {
 export const SERVICE_LABELS: Record<string, string> = {
   stage1_calibration: 'Stage 1 calibration',
   original_restoration: 'Original restoration',
-  decoding: 'Corrections',
+  decoding: 'Modification',
   dtc_solutions: 'DTC Solutions',
   other_modification: 'Custom request',
   not_sure: 'Not sure yet',

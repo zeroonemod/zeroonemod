@@ -73,9 +73,12 @@ Deno.serve(async (req) => {
 
     const hello = job.customer_first_name ? `Hello ${job.customer_first_name},` : 'Hello,';
     const addresses = await emailAddresses(admin);
-    // Payment emails come from finance, file delivery from admin (technical), everything else from info (support).
+    // Payment emails come from finance, everything else (file delivery included) from info (support).
+    // Optional message the admin types next to "Send file to customer"; only read for the delivery emails,
+    // which only the admin may trigger.
+    const deliveryNote = typeof body?.note === 'string' ? body.note.trim().slice(0, 1000) : '';
+    const noteParagraphs = deliveryNote ? [`Note from ZEROONEMOD: ${deliveryNote}`] : [];
     const FINANCE_EVENTS: NotifyEvent[] = ['quotation_sent', 'payment_link'];
-    const DELIVERY_EVENTS: NotifyEvent[] = ['delivered', 'download_link'];
     let message: EmailMessage | null = null;
 
     switch (event) {
@@ -98,15 +101,16 @@ Deno.serve(async (req) => {
           paragraphs: [
             hello,
             `Your completed file is ready. The secure download link below is valid for ${DOWNLOAD_LINK_DAYS} days.`,
-            'If you need to download it again after the link has expired, simply reply to this email and we will send you a new link.',
+            'If you need to download it again after the link has expired, please contact us by email and provide the exact job reference number.',
+            ...noteParagraphs,
           ],
           details: [['Job reference', job.reference], ...links.map(([name]) => ['File', name] as [string, string])],
           button: { label: links.length === 1 ? 'Download your file' : 'Download first file', url: links[0][1] },
           footnote: links.length > 1 ? links.map(([name, url]) => `${name}: ${url}`).join('\n') : undefined,
         };
-        const sent = await sendEmail({ ...message, fromAddress: addresses.notification });
+        const sent = await sendEmail({ ...message, fromAddress: addresses.support });
         if (sent) {
-          await admin.from('job_events').insert({ job_id: job.id, actor_id: caller.user.id, action: 'download_link_sent', details: { files: links.length, days: DOWNLOAD_LINK_DAYS } });
+          await admin.from('job_events').insert({ job_id: job.id, actor_id: caller.user.id, action: 'download_link_sent', details: { files: links.length, days: DOWNLOAD_LINK_DAYS, ...(deliveryNote ? { note: deliveryNote } : {}) } });
         }
         return json(req, { sent });
       }
@@ -137,7 +141,7 @@ Deno.serve(async (req) => {
           details: [
             ['Job reference', job.reference],
             ['Price', formatMoney(Number(job.quote_amount), job.quote_currency)],
-            ...(job.quote_notes ? [['Notes', job.quote_notes] as [string, string]] : []),
+            ...(job.quote_notes ? [['Note from ZEROONEMOD', job.quote_notes] as [string, string]] : []),
           ],
           button: hasAccount
             ? { label: job.payment_link ? 'View and pay' : 'View your job', url: jobUrl(job.reference) }
@@ -154,8 +158,8 @@ Deno.serve(async (req) => {
           heading: 'Your quotation and payment link',
           paragraphs: [
             hello,
-            'We have reviewed your file. Pay securely with card or PayPal using the button below. We complete your file and send it to you as soon as the payment is confirmed. You receive the invoice by email after paying.',
-            ...(job.quote_notes ? [job.quote_notes] : []),
+            'We have reviewed your file. Pay securely by Card or PayPal using the button below. You will receive the invoice by email after paying.',
+            ...(job.quote_notes ? [`Note from ZEROONEMOD: ${job.quote_notes}`] : []),
           ],
           details: [
             ['Job reference', job.reference],
@@ -181,6 +185,7 @@ Deno.serve(async (req) => {
               ? `Your completed file is ready. The download link below is valid for ${DOWNLOAD_LINK_DAYS} days.`
               : 'Your completed file is ready in your account.',
             `If you need to download it again after the link has expired, log in to your account: your file stays there for ${FILE_KEEP}. ${jobUrl(job.reference)}`,
+            ...noteParagraphs,
           ],
           details: [['Job reference', job.reference], ...links.map(([name]) => ['File', name] as [string, string])],
           button: links.length
@@ -201,12 +206,14 @@ Deno.serve(async (req) => {
         };
         break;
       case 'customer_message':
+        // No email to the business: new customer messages show in the admin dashboard.
+        break;
       case 'additional_files':
         message = {
           to: addresses.notification,
           replyTo: customerEmail ?? undefined,
-          subject: event === 'customer_message' ? `New customer message · ${job.reference}` : `Additional files uploaded · ${job.reference}`,
-          heading: event === 'customer_message' ? 'New message from a customer' : 'The customer uploaded additional files',
+          subject: `Additional files uploaded · ${job.reference}`,
+          heading: 'The customer uploaded additional files',
           paragraphs: [`${job.customer_first_name ?? ''} ${job.customer_last_name ?? ''} (${customerEmail ?? 'no email'})`],
           details: [['Job reference', job.reference], ['Status', job.status]],
           button: { label: 'Open in admin', url: adminJobUrl(job.reference) },
@@ -215,11 +222,7 @@ Deno.serve(async (req) => {
     }
 
     if (message && message.to !== addresses.notification) {
-      message.fromAddress = FINANCE_EVENTS.includes(event)
-        ? addresses.billing
-        : DELIVERY_EVENTS.includes(event)
-          ? addresses.notification
-          : addresses.support;
+      message.fromAddress = FINANCE_EVENTS.includes(event) ? addresses.billing : addresses.support;
     }
     const sent = message ? await sendEmail(message) : false;
     return json(req, { sent });

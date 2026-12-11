@@ -1,17 +1,12 @@
 import { Card } from '@/components/ui/Card';
-import { ButtonLink } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const STEPS = [
-  { number: '01', title: 'Submit your original file', description: 'Provide your vehicle and control unit details, then upload your original file' },
-  { number: '02', title: 'Technical review', description: 'We review your information, check file compatibility and confirm that we can carry out the requested work' },
-  {
-    number: '03',
-    title: 'Payment',
-    description: 'Once the service is confirmed, you receive a quotation. Payment is completed before work begins',
-  },
-  { number: '04', title: 'File modification', description: 'Your file is individually processed according to the requested service and carefully checked by our engineering team' },
-  { number: '05', title: 'Secure file delivery', description: 'Your completed file is delivered through a secure download link, available for a limited time' },
+  { number: '01', title: 'Submit your file', description: 'Provide your vehicle and control unit details, then upload your ECU or TCU file' },
+  { number: '02', title: 'Technical review', description: 'We review your submitted file and vehicle information, then send you a quotation for the requested service' },
+  { number: '03', title: 'Payment', description: 'Once you approve the quotation, you can complete your payment using the provided payment instructions' },
+  { number: '04', title: 'File modification', description: 'Your file is individually modified according to the requested service and carefully checked before delivery.' },
+  { number: '05', title: 'Secure file delivery', description: 'Your completed file is delivered through a secure download link. You receive an email notification when your file is ready.' },
 ];
 
 export function HowItWorksSection() {
@@ -35,11 +30,6 @@ export function HowItWorksSection() {
             </li>
           ))}
         </ol>
-        <div className="flex justify-center">
-          <ButtonLink to="/how-it-works" variant="secondary">
-            See the full process
-          </ButtonLink>
-        </div>
       </div>
     </section>
   );

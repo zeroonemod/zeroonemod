@@ -14,11 +14,9 @@ export function B2BSection() {
             <IconBadge>
               <Briefcase className="h-5 w-5" aria-hidden="true" />
             </IconBadge>
-            <h2 className="text-2xl font-bold leading-[1.2] sm:text-3xl">Dedicated services for workshops and automotive professionals</h2>
-            <p className="text-sm leading-[1.5] text-neutral-400 sm:text-base">
-              Built for ongoing partnerships, with direct communication, dedicated support and a private partner area to manage
-              submissions, access completed files and keep track of previous jobs
-            </p>
+            <h2 className="text-2xl font-bold leading-[1.25] sm:text-3xl">
+              Build a working relationship with ZEROONEMOD for your workshop’s ongoing ECU and TCU file needs
+            </h2>
           </div>
           <ButtonLink to="/b2b-partnerships" variant="secondary" size="lg" className="w-full md:w-auto">
             Explore

@@ -16,14 +16,14 @@ const REASONS: ReasonItem[] = [
     description: 'Our work is grounded in electronic engineering expertise and a practical understanding of automotive electronic control systems',
   },
   {
-    icon: Wrench,
-    title: 'Technical approach',
-    description: 'Every file is assessed for its structure, compatibility and requested modifications before processing begins',
-  },
-  {
     icon: FileSearch,
     title: 'Individual file review',
     description: 'No generic, one-size-fits-all processing. Every submitted file receives individual attention according to its specific vehicle, control unit and requirements',
+  },
+  {
+    icon: Wrench,
+    title: 'Technical approach',
+    description: 'Every file is reviewed for its structure, compatibility and requested modifications before processing begins',
   },
   {
     icon: ShieldCheck,
@@ -39,7 +39,7 @@ export function WhySection() {
         <SectionHeading
           eyebrow="Why ZEROONEMOD"
           title="Careful engineering, clear communication"
-          description="An independent service built around accuracy, file quality and efficiency"
+          description="An independent service built around accuracy, quality and efficiency"
         />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {REASONS.map((reason) => (

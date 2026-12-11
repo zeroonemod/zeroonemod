@@ -5,6 +5,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/how-it-works", "destination": "/#how-it-works", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/login", "destination": "/app" },
     { "source": "/payment-complete", "destination": "/app" },

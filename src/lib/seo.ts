@@ -30,12 +30,6 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       'Remote TCU file service: transmission and DSG calibration, torque limit adjustment, launch control and restore to original files.',
   },
-  '/how-it-works': {
-    name: 'How it works',
-    title: 'How Our Remote ECU File Service Works | ZEROONEMOD',
-    description:
-      'Submit your original file, receive a technical review and quotation, pay, and download your modified ECU or TCU file through a secure link.',
-  },
   '/b2b-partnerships': {
     name: 'B2B Partnerships',
     title: 'ECU File Service for Workshops & Garages | ZEROONEMOD',

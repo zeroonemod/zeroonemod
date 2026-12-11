@@ -5,7 +5,7 @@ import { ECU_SERVICES } from '@/lib/serviceCatalog';
 const CUSTOM = {
   title: 'Additional ECU File Services',
   description:
-    'Looking for an ECU service not listed above? Tell us what you need and submit your original file. We’ll review your request and assess technical compatibility',
+    'Looking for an ECU service not listed above? Tell us what you need and submit your file. We’ll review your request and assess technical compatibility',
 };
 
 export function EcuServicesPage() {
@@ -19,7 +19,7 @@ export function EcuServicesPage() {
     >
       <ServiceGrid services={ECU_SERVICES} custom={CUSTOM} />
       <section className="flex max-w-3xl flex-col gap-3">
-        <h2 className="text-xl font-bold text-white">Other ECU requests we can review</h2>
+        <h2 className="text-xl font-bold text-white">Other ECU file requests</h2>
         <p className="text-sm leading-[1.6] text-neutral-400">
           Start/stop system, exhaust flap control, cold start and hot start behaviour, rev limiter, torque monitoring and torque
           limits, MAP sensor and high pressure fuel pump (HPFP) recalibration, throttle valve actuator (TVA), mass air flow (MAF)

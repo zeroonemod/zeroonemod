@@ -41,7 +41,7 @@ export function ServicePage() {
           ))}
           <p className={TEXT}>
             See{' '}
-            <Link to="/how-it-works" className="text-white underline underline-offset-4">
+            <Link to="/#how-it-works" className="text-white underline underline-offset-4">
               how it works
             </Link>
             .

@@ -25,7 +25,6 @@ const ContactPage = page(() => import('@/pages/ContactPage'), 'ContactPage');
 const PaymentCompletePage = page(() => import('@/pages/PaymentCompletePage'), 'PaymentCompletePage');
 const EcuServicesPage = page(() => import('@/pages/EcuServicesPage'), 'EcuServicesPage');
 const TcuServicesPage = page(() => import('@/pages/TcuServicesPage'), 'TcuServicesPage');
-const HowItWorksPage = page(() => import('@/pages/HowItWorksPage'), 'HowItWorksPage');
 const B2BPartnershipsPage = page(() => import('@/pages/B2BPartnershipsPage'), 'B2BPartnershipsPage');
 const PrivacyPolicyPage = page(() => import('@/pages/PrivacyPolicyPage'), 'PrivacyPolicyPage');
 const TermsPage = page(() => import('@/pages/TermsPage'), 'TermsPage');
@@ -55,7 +54,6 @@ const PUBLIC_PAGES: Record<string, { preload: () => Promise<unknown> }> = {
   '/contact': ContactPage,
   '/ecu-services': EcuServicesPage,
   '/tcu-services': TcuServicesPage,
-  '/how-it-works': HowItWorksPage,
   '/b2b-partnerships': B2BPartnershipsPage,
   '/privacy-policy': PrivacyPolicyPage,
   '/terms': TermsPage,
@@ -108,7 +106,7 @@ export function AppShell() {
               <Route path="/tcu-services" element={<TcuServicesPage />} />
               <Route path="/ecu-services/:slug" element={<ServicePage />} />
               <Route path="/tcu-services/:slug" element={<ServicePage />} />
-              <Route path="/how-it-works" element={<HowItWorksPage />} />
+              <Route path="/how-it-works" element={<Navigate to="/#how-it-works" replace />} />
               <Route path="/b2b-partnerships" element={<B2BPartnershipsPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="/terms" element={<TermsPage />} />

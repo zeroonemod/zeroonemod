@@ -1,4 +1,3 @@
-import { Globe } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 
 export function HeroSection() {
@@ -22,14 +21,12 @@ export function HeroSection() {
           times, starting from 45 minutes
         </p>
 
-        <p className="-mb-2 max-w-xs text-sm leading-relaxed text-neutral-300 [text-wrap:balance] sm:max-w-none">
-          <Globe className="mr-1.5 inline h-4 w-4 -translate-y-px align-middle text-brand-500" aria-hidden="true" />
-          We reply in English, Spanish, Italian or Albanian.
-        </p>
-
-        <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">
-          Submit File / No Account Needed
-        </ButtonLink>
+        <div className="flex w-full flex-col items-center gap-3 sm:w-auto">
+          <ButtonLink to="/submit" size="lg" className="w-full sm:w-auto">
+            Submit File
+          </ButtonLink>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-neutral-500">No account needed</p>
+        </div>
       </div>
     </section>
   );

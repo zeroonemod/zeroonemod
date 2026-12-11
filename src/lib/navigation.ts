@@ -30,7 +30,7 @@ export const FOOTER_NAV_COLUMNS = [
     { label: 'B2B Partnerships', to: '/b2b-partnerships' },
   ],
   [
-    { label: 'Workflow', to: '/how-it-works' },
+    { label: 'Workflow', to: '/#how-it-works' },
     { label: 'Why ZEROONEMOD', to: '/#why' },
     { label: 'About', to: '/about' },
     { label: 'FAQ', to: '/#faq' },

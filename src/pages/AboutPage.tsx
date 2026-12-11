@@ -1,26 +1,21 @@
-import { Cpu, Gauge, ShieldCheck, Headset } from 'lucide-react';
+import { Cpu, Gauge, ShieldCheck } from 'lucide-react';
 import { ContentPage, FeatureCard, SubmitCta } from '@/components/content/ContentPage';
 
 const PILLARS = [
   {
     icon: Cpu,
-    title: 'Electronic engineering background',
-    description: 'Our work is grounded in electronic engineering, providing a solid foundation for understanding the electronic systems and control units used in modern vehicles.',
+    title: 'Engineering background',
+    description: 'Electronic engineering is at the foundation of ZEROONEMOD. It provides the knowledge and understanding behind our work with vehicle electronics, control units and software',
   },
   {
     icon: Gauge,
-    title: 'Understanding automotive control systems',
-    description: 'We work with ECU and TCU software, taking into account the specific control unit, original file and requirements of each requested service.',
+    title: 'Automotive control systems',
+    description: 'We work with ECU and TCU software, understanding how engine and transmission control systems operate and how software modifications affect their behaviour',
   },
   {
     icon: ShieldCheck,
-    title: 'Accuracy and quality control',
-    description: 'Every file is handled individually and carefully checked against the original and the agreed scope of work before delivery.',
-  },
-  {
-    icon: Headset,
-    title: 'Direct communication',
-    description: 'You communicate directly with the person handling your file. We believe in clear answers, practical communication and knowing exactly who is responsible for your work.',
+    title: 'Individual attention to every file',
+    description: 'Every file is handled individually according to the requested service and vehicle configuration. Each completed file undergoes a technical check before delivery',
   },
 ];
 
@@ -32,11 +27,10 @@ export function AboutPage() {
       hideTitle
       intro={
         <>
-          ZEROONEMOD is an independent engineering-led service specialising in remote ECU and TCU file modification for
-          workshops, garages and automotive professionals.
+          ZEROONEMOD provides remote ECU and TCU file services for workshops, automotive professionals and tuning businesses.
           <span className="mt-4 block">
-            Our approach combines electronic engineering knowledge, an understanding of automotive control systems and
-            individual attention to every file.
+            Built on an electronic engineering background and a strong understanding of automotive control systems, ZEROONEMOD
+            brings a careful, individual approach to every file, with a focus on quality, accuracy and reliable results.
           </span>
         </>
       }
@@ -46,25 +40,11 @@ export function AboutPage() {
         <h2 id="pillars-heading" className="text-2xl font-bold leading-[1.2] sm:text-3xl">
           How we work
         </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map((pillar) => (
             <FeatureCard key={pillar.title} icon={pillar.icon} title={pillar.title} description={pillar.description} />
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="commitment-heading" className="max-w-3xl border-t border-white/[0.08] pt-14">
-        <h2 id="commitment-heading" className="text-2xl font-bold leading-[1.2] sm:text-3xl">
-          Our commitment
-        </h2>
-        <p className="mt-5 text-base leading-[1.5] text-neutral-400">
-          We only accept work that falls within our supported services and technical capabilities. If a request cannot be
-          carried out appropriately, we will communicate this before proceeding.
-        </p>
-        <p className="mt-4 text-base leading-[1.5] text-neutral-400">
-          Your original file is retained for one year for reference and possible restoration, and every completed job receives
-          individual attention before delivery.
-        </p>
       </section>
 
       <SubmitCta />

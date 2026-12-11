@@ -154,7 +154,7 @@ await write(
     ...Object.keys(PAGE_SEO).filter((path) => path.startsWith('/ecu-services') || path.startsWith('/tcu-services')).map(link),
     '',
     '## Company',
-    ...['/how-it-works', '/b2b-partnerships', '/about', '/contact', '/submit'].map(link),
+    ...['/b2b-partnerships', '/about', '/contact', '/submit'].map(link),
     ...(faq?.length ? ['', '## Frequently asked questions', ...faq.flatMap((item) => ['', `### ${item.question}`, item.answer])] : []),
     '',
   ].join('\n'),

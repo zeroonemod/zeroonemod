@@ -75,11 +75,14 @@ function structuredData(path, seo, url) {
     { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: SITE_CONFIG.name, inLanguage: 'en', publisher: { '@id': organization['@id'] } },
     { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: seo.title, description: seo.description, isPartOf: { '@id': `${site}/#website` } },
   ];
-  const service = SERVICE_PAGES.find((page) => servicePagePath(page.slug) === path);
+  const service = SERVICE_PAGES.find((page) => servicePagePath(page) === path);
 
   if (path !== '/') {
     const trail = [['Home', `${site}/`]];
-    if (service) trail.push([PAGE_SEO['/ecu-services'].name, `${site}/ecu-services`]);
+    if (service) {
+      const parent = `/${service.unit.toLowerCase()}-services`;
+      trail.push([PAGE_SEO[parent].name, `${site}${parent}`]);
+    }
     trail.push([seo.name, url]);
     graph.push({
       '@type': 'BreadcrumbList',
@@ -148,7 +151,7 @@ await write(
     'Emissions-related modifications are for motorsport and off-road use only, where legally permitted.',
     '',
     '## Services',
-    ...Object.keys(PAGE_SEO).filter((path) => path.startsWith('/ecu-services') || path === '/tcu-services').map(link),
+    ...Object.keys(PAGE_SEO).filter((path) => path.startsWith('/ecu-services') || path.startsWith('/tcu-services')).map(link),
     '',
     '## Company',
     ...['/how-it-works', '/b2b-partnerships', '/about', '/contact', '/submit'].map(link),

@@ -32,7 +32,7 @@ export function ServiceGrid({ services, custom }: { services: ListedService[]; c
           return (
             <li key={service.label} className="min-w-0">
               {page ? (
-                <Link to={servicePagePath(page.slug)} className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50">
+                <Link to={servicePagePath(page)} className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50">
                   {card}
                 </Link>
               ) : (

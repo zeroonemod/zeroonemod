@@ -66,7 +66,7 @@ const PUBLIC_PAGES: Record<string, { preload: () => Promise<unknown> }> = {
 export async function preloadRoute(path: string) {
   const clean = path.replace(/\/+$/, '') || '/';
   if (clean === '/') return;
-  const target = clean.startsWith('/ecu-services/') ? ServicePage : (PUBLIC_PAGES[clean] ?? NotFoundPage);
+  const target = /^\/(ecu|tcu)-services\//.test(clean) ? ServicePage : (PUBLIC_PAGES[clean] ?? NotFoundPage);
   await target.preload();
 }
 
@@ -107,6 +107,7 @@ export function AppShell() {
               <Route path="/ecu-services" element={<EcuServicesPage />} />
               <Route path="/tcu-services" element={<TcuServicesPage />} />
               <Route path="/ecu-services/:slug" element={<ServicePage />} />
+              <Route path="/tcu-services/:slug" element={<ServicePage />} />
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/b2b-partnerships" element={<B2BPartnershipsPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

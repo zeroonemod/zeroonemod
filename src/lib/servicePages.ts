@@ -1,241 +1,446 @@
 /**
- * One page per ECU service (/ecu-services/<slug>). The text is what search engines and AI assistants read,
- * so keep it specific, factual and free of promises we cannot keep.
+ * One page per service (/ecu-services/<slug> and /tcu-services/<slug>).
+ * The visible text is the client's own wording (PDFs of 11 December 2026); do not rewrite it without asking.
  */
 export interface ServicePageContent {
+  unit: 'ECU' | 'TCU';
   slug: string;
-  /** Key of the card in ECU_SERVICES that links here. */
+  /** Key of the card in ECU_SERVICES / TCU_SERVICES that links here. */
   key: string;
   heading: string;
+  /** Search result title and description. */
   title: string;
   description: string;
-  intro: string;
+  intro: string[];
   covers: string[];
-  send: string;
+  send: string[];
   faq: { question: string; answer: string }[];
   /** Emissions-related work carries the motorsport / off-road notice. */
   emissions?: boolean;
 }
 
+const ECU_FILE = 'Send your ECU file together with the vehicle make, model, year, engine and ECU identification.';
+const TCU_FILE = 'Send your TCU file together with the vehicle make, model, year, engine, gearbox type and TCU identification.';
+const REVIEW_FILE = 'We review your file and vehicle information, then send you a quotation before starting the work.';
+const REVIEW_INFO = 'We review the supplied information and send you a quotation before starting the work.';
+
 export const SERVICE_PAGES: ServicePageContent[] = [
   {
+    unit: 'ECU',
     slug: 'stage-1-tuning',
     key: 'ecu_stage1',
     heading: 'Stage 1 ECU Tuning Files',
     title: 'Stage 1 ECU Tuning & Remap Files | ZEROONEMOD',
     description:
       'Remote Stage 1 remap files for diesel and petrol engines. Send your original ECU file for individual engine calibration and secure delivery.',
-    intro:
-      'Stage 1 is a software-only engine calibration for a vehicle with its standard hardware. We prepare each Stage 1 tuning file individually from your original ECU file.',
-    covers: [
-      'A Stage 1 remap adjusts the engine maps held in the engine control unit, such as torque, boost pressure, fuelling and the related limiters, according to the engine, gearbox and software version in your file. Diesel and petrol (gasoline) applications are reviewed one by one.',
-      'We do not apply a generic file. The requested calibration is checked against your original software before the work is confirmed, and the finished file goes through a final technical check before delivery.',
+    intro: [
+      'Stage 1 is a software-based engine calibration designed to improve engine performance without requiring hardware modifications. Each tuning file is prepared individually according to the engine, vehicle configuration and ECU software.',
     ],
-    send: 'The original ECU file, the vehicle and engine details, the ECU type and the gearbox. Tell us about the fuel used and any hardware that is not standard.',
+    covers: [
+      'A Stage 1 calibration involves adjusting engine maps such as torque, boost pressure, fuelling and related limiters to improve power delivery, torque and throttle response.',
+      'We work with both diesel and petrol (gasoline) engines. Every file is individually reviewed and undergoes a final technical check before delivery.',
+    ],
+    send: [
+      'Send your ECU file together with the vehicle make, model, year, engine, ECU type and gearbox information. Include details of any hardware modifications and your performance objectives.',
+      REVIEW_FILE,
+    ],
     faq: [
       {
-        question: 'Does Stage 1 need hardware changes?',
-        answer: 'No. Stage 1 is intended for standard hardware in good mechanical condition.',
+        question: 'Does Stage 1 require hardware modifications?',
+        answer: 'No. Stage 1 is designed for vehicles retaining their standard engine hardware and in good mechanical condition.',
       },
       {
-        question: 'How much power will I gain?',
-        answer: 'It depends on the engine, the software version and the condition of the vehicle. We confirm what is realistic after reviewing your file.',
+        question: 'How much power can I gain?',
+        answer: 'Power and torque gains depend on the engine, software version and vehicle configuration.',
       },
     ],
   },
   {
+    unit: 'ECU',
     slug: 'original-file-restoration',
     key: 'ecu_restore',
-    heading: 'ECU Original File (ORI) Restoration',
+    heading: 'Original ECU File Restoration',
     title: 'Restore ECU to Original (ORI) File | ZEROONEMOD',
-    description:
-      'Return your ECU or TCU software to original. Stock file restoration for jobs we have handled and individual review for other requests.',
-    intro: 'Restoring to original (ORI) returns the control unit software to its stock state, for example before a sale, a warranty visit or further diagnostics.',
-    covers: [
-      'If we handled your file, we keep your original for one year for reference and restoration.',
-      'If the vehicle was modified elsewhere, send us what you have: the current file, any earlier backup, the ECU type and the software version. We review it and tell you whether restoring a factory calibration is possible.',
+    description: 'Original ECU file restoration: return remapped or modified software to its factory calibration, prepared remotely.',
+    intro: [
+      'Original file restoration returns your ECU software to its factory calibration. It is suitable for vehicles that have previously been remapped, modified or incorrectly calibrated and need their original software configuration restored.',
     ],
-    send: 'The current ECU file, your job reference if you ordered from us, the vehicle details, ECU type and software or part numbers.',
+    covers: [
+      'We prepare restoration files based on the appropriate factory calibration for your ECU and software version. This includes restoring standard engine maps and original calibration settings.',
+      'Whether you need to reverse a previous Stage 1 remap or restore a modified ECU file, we work towards the correct factory software configuration.',
+    ],
+    send: ['Send your ECU file together with the vehicle make, model, year, engine and ECU identification numbers.', REVIEW_INFO],
     faq: [
       {
-        question: 'Can you recover an original file I never saved?',
-        answer: 'Not always. It depends on the control unit and software version, which we check before confirming.',
+        question: 'Can you restore a previously tuned ECU?',
+        answer: 'Yes. Original file restoration is intended for vehicles that have previously received software modifications and need their factory calibration restored.',
       },
       {
-        question: 'Can a TCU file also be restored?',
-        answer: 'Yes, restore to original is offered for transmission control units too, subject to the same review.',
+        question: 'Do I need to provide the factory file?',
+        answer: 'No. Send us your available ECU file and vehicle information. We review the software reference needed for the restoration.',
       },
     ],
   },
   {
+    unit: 'ECU',
     slug: 'dtc-solutions',
     key: 'ecu_dtc',
-    heading: 'DTC Solutions & Fault Code File Service',
+    heading: 'ECU DTC Diagnostics & Solutions',
     title: 'DTC Solutions: Fault Code (DTC OFF) File Service | ZEROONEMOD',
     description:
       'DTC file service for specific diagnostic trouble codes. Send your original ECU file and the fault codes for individual technical review.',
-    intro: 'A DTC solution changes how the engine control unit handles specific diagnostic trouble codes (DTCs), where this is technically and legally appropriate.',
-    covers: [
-      'We work on the exact codes you list, for example codes that remain after a component has been changed on a motorsport or off-road build. Check engine and warning light requests are assessed code by code.',
-      'A software change does not repair a mechanical or electrical fault. Diagnose the vehicle first; ignoring a real fault can damage the engine.',
+    intro: [
+      'Diagnostic Trouble Codes (DTCs) are generated by vehicle control units when a fault or abnormal operating condition is detected. They help identify issues affecting engine operation and vehicle systems.',
     ],
-    send: 'The original ECU file, the full list of fault codes (for example P0000 format), the vehicle details and what has been checked or changed.',
+    covers: [
+      'We provide ECU software solutions related to diagnostic fault codes, including reviewing fault information and associated ECU parameters.',
+      'For dedicated off-road and motorsport applications, we also offer relevant DTC modifications.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include the relevant DTC fault codes and diagnostic information, preferably with a description of the symptoms.',
+      REVIEW_INFO,
+    ],
     faq: [
       {
-        question: 'Can you remove any fault code?',
-        answer: 'No. Each code is reviewed. We tell you if it cannot be handled appropriately, before any payment.',
+        question: 'Can you work with specific DTC fault codes?',
+        answer: 'Yes. Provide the fault codes and relevant ECU information so we can review the required software modifications.',
       },
       {
-        question: 'Will it fix the cause of the check engine light?',
-        answer: 'No. It is a software change, not a repair.',
+        question: 'Does removing a DTC fix the underlying mechanical problem?',
+        answer: 'No. A diagnostic code can indicate an underlying electrical, mechanical or software-related issue. Correct diagnosis and repair may still be necessary.',
       },
     ],
   },
   {
+    unit: 'ECU',
     slug: 'dpf-fap',
     key: 'ecu_dpf',
-    heading: 'DPF / FAP File Service',
+    heading: 'DPF / FAP Software Solutions',
     title: 'DPF / FAP ECU File Service | ZEROONEMOD',
     description:
       'Diesel particulate filter (DPF / FAP) ECU file service for motorsport and off-road use, with individual review of every original file.',
-    intro: 'Software solutions for the diesel particulate filter (DPF, also called FAP) in the engine control unit, for motorsport and off-road applications.',
-    covers: [
-      'The particulate filter is managed by the ECU through pressure and temperature monitoring and regeneration strategies. A DPF file addresses these functions in the specific software of your control unit.',
-      'Compatibility differs between ECU types and software versions, so we confirm it from your original file before quoting.',
+    intro: [
+      'The Diesel Particulate Filter (DPF), also known as FAP, is an emissions-control component fitted to diesel vehicles. It captures particulate matter from exhaust gases and uses regeneration processes to manage accumulated soot.',
     ],
-    send: 'The original ECU file, vehicle and engine details, ECU type, current fault codes and the intended use of the vehicle.',
+    covers: [
+      'We provide ECU software solutions related to DPF/FAP operation, diagnostics and calibration, including regeneration strategies, differential pressure monitoring and associated fault codes.',
+      'For dedicated off-road and motorsport applications, we also offer DPF/FAP system modifications.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include any relevant DPF-related fault codes, diagnostic reports and information about previous repairs or modifications.',
+      REVIEW_FILE,
+    ],
     faq: [
       {
-        question: 'Can it be used on a road car?',
-        answer: 'No. Removing or disabling emissions equipment is not permitted on public roads. This service is for motorsport and off-road use only, where legally permitted.',
+        question: 'What is the difference between DPF and FAP?',
+        answer: 'Both terms refer to diesel particulate filters. DPF is the internationally recognised abbreviation, while FAP is commonly used in French automotive terminology.',
+      },
+      {
+        question: 'Can ECU software affect DPF regeneration?',
+        answer: 'Yes. The ECU manages regeneration strategies and monitors several parameters involved in DPF operation.',
       },
     ],
     emissions: true,
   },
   {
+    unit: 'ECU',
     slug: 'egr',
     key: 'ecu_egr',
-    heading: 'EGR File Service',
+    heading: 'EGR System Software Solutions',
     title: 'EGR ECU File Service | ZEROONEMOD',
     description:
       'Exhaust gas recirculation (EGR) ECU file service for motorsport and off-road use. Individual review of your original file.',
-    intro: 'Software solutions for exhaust gas recirculation (EGR) control in the engine control unit, for motorsport and off-road applications.',
-    covers: [
-      'The EGR valve returns part of the exhaust gas to the intake, controlled by maps and monitoring functions in the ECU. An EGR file addresses these functions in your particular software.',
-      'A sticking or blocked EGR system should be diagnosed first. We confirm what is technically possible after reviewing the file.',
+    intro: [
+      'The Exhaust Gas Recirculation (EGR) system reduces nitrogen oxide (NOx) emissions by redirecting a controlled amount of exhaust gas back into the engine’s intake system.',
     ],
-    send: 'The original ECU file, vehicle and engine details, ECU type, current fault codes and the intended use of the vehicle.',
+    covers: [
+      'We provide ECU software solutions related to EGR operation, diagnostics and calibration, including EGR control parameters and associated fault codes.',
+      'For dedicated off-road and motorsport applications, we also offer EGR system modifications.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include any EGR-related DTC codes, diagnostic reports and details of previous repairs or modifications.',
+      REVIEW_INFO,
+    ],
     faq: [
       {
-        question: 'Is an EGR file legal on public roads?',
-        answer: 'No. Emissions-related modifications are for motorsport and off-road use only, where legally permitted.',
+        question: 'What causes EGR-related faults?',
+        answer: 'Common causes include carbon accumulation, valve malfunction, electrical problems and sensor faults.',
+      },
+      {
+        question: 'Does the ECU control EGR operation?',
+        answer: 'Yes. The ECU manages EGR operation according to engine load, temperature, speed and other operating conditions.',
       },
     ],
     emissions: true,
   },
   {
+    unit: 'ECU',
     slug: 'adblue-scr',
     key: 'ecu_adblue',
-    heading: 'AdBlue / SCR File Service',
+    heading: 'AdBlue / SCR Software Solutions',
     title: 'AdBlue / SCR ECU File Service | ZEROONEMOD',
     description:
       'AdBlue and selective catalytic reduction (SCR) ECU file service for off-road and motorsport applications, reviewed file by file.',
-    intro: 'Software solutions for the AdBlue dosing and selective catalytic reduction (SCR) system, for motorsport and off-road applications.',
-    covers: [
-      'SCR systems use AdBlue to reduce NOx. The ECU or a dosing module controls the injection and monitors the system, so the work depends on how your vehicle is built.',
-      'Tell us which control units your vehicle uses. We confirm from the files whether the request can be carried out.',
+    intro: [
+      'Selective Catalytic Reduction (SCR) is an emissions-control technology used in modern diesel vehicles to reduce nitrogen oxide (NOx) emissions. It uses AdBlue fluid and electronically controlled components to manage the treatment process.',
     ],
-    send: 'The original ECU file, the dosing control unit details if separate, vehicle details, fault codes and the intended use of the vehicle.',
+    covers: [
+      'We provide ECU software solutions related to AdBlue/SCR operation, diagnostics and calibration, including NOx sensor monitoring, AdBlue dosing and associated fault codes.',
+      'For dedicated off-road and motorsport applications, we also offer AdBlue/SCR system modifications.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include any AdBlue/SCR warning messages, relevant DTC codes and diagnostic information. Details of previous repairs or component replacements are also useful.',
+      REVIEW_INFO,
+    ],
     faq: [
       {
-        question: 'Can AdBlue changes be used on road vehicles?',
-        answer: 'No. They are for motorsport and off-road use only, where legally permitted.',
+        question: 'What is the difference between AdBlue and SCR?',
+        answer: 'SCR is the emissions-control technology, while AdBlue is the fluid used in the system to reduce NOx emissions.',
+      },
+      {
+        question: 'Can an ECU software issue trigger an AdBlue warning?',
+        answer: 'Yes. Software faults, sensor readings, communication problems and component failures can all contribute to AdBlue/SCR warnings.',
       },
     ],
     emissions: true,
   },
   {
+    unit: 'ECU',
     slug: 'gpf-opf',
     key: 'ecu_gpf',
-    heading: 'GPF / OPF File Service',
+    heading: 'GPF / OPF Software Solutions',
     title: 'GPF / OPF Petrol Particulate Filter File Service | ZEROONEMOD',
     description:
       'Gasoline particulate filter (GPF / OPF) ECU file service for motorsport and off-road use, with individual file review.',
-    intro: 'Software solutions for the gasoline (petrol) particulate filter, known as GPF or OPF, for motorsport and off-road applications.',
-    covers: [
-      'Newer petrol engines monitor the particulate filter and adapt engine operation to it. A GPF / OPF file addresses these functions in the software of your control unit.',
-      'Support depends strongly on the ECU and software version, which we verify from the original file.',
+    intro: [
+      'The Gasoline Particulate Filter (GPF), also known as the Otto Particulate Filter (OPF), is fitted to many modern petrol vehicles to reduce particulate emissions.',
+      'The ECU monitors filter operation and manages the relevant strategies according to engine conditions.',
     ],
-    send: 'The original ECU file, vehicle and engine details, ECU type, fault codes and the intended use of the vehicle.',
+    covers: [
+      'We provide ECU software solutions related to GPF/OPF operation, diagnostics and calibration, including filter monitoring, differential pressure readings and associated fault codes.',
+      'For dedicated off-road and motorsport applications, we also offer GPF/OPF system modifications.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include any GPF/OPF-related fault codes, diagnostic reports and information about previous repairs or modifications.',
+      REVIEW_FILE,
+    ],
     faq: [
       {
         question: 'Is GPF the same as OPF?',
-        answer: 'Yes. Both names describe the particulate filter fitted to petrol engines.',
+        answer: 'Yes. Both terms refer to gasoline particulate filters. GPF is the internationally common abbreviation, while OPF is frequently used in European automotive terminology.',
+      },
+      {
+        question: 'Do petrol vehicles have particulate filters?',
+        answer: 'Many modern direct-injection petrol vehicles are equipped with GPF/OPF systems to reduce particulate emissions.',
       },
     ],
     emissions: true,
   },
   {
+    unit: 'ECU',
     slug: 'nox-lambda-o2',
     key: 'ecu_nox',
-    heading: 'NOx, Lambda & O2 Sensor Solutions',
+    heading: 'NOx, Lambda & O2 Sensor Software Solutions',
     title: 'NOx, Lambda & O2 Sensor ECU File Service | ZEROONEMOD',
     description:
       'ECU file service for NOx, lambda / oxygen sensor and catalyst monitoring functions, for motorsport and off-road use.',
-    intro: 'Software solutions for NOx sensor, lambda (O2) sensor and catalyst monitoring functions, for motorsport and off-road applications.',
-    covers: [
-      'These sensors report exhaust composition to the engine control unit. Requests usually follow a change to the exhaust or after-treatment system on a competition or off-road vehicle.',
-      'A failed sensor on a road vehicle should be replaced. We review the codes and the file before confirming anything.',
+    intro: [
+      'NOx, Lambda and oxygen (O2) sensors provide important information to the ECU about exhaust gas composition and combustion conditions. Their readings help manage fuelling, emissions control and engine operation.',
     ],
-    send: 'The original ECU file, vehicle and engine details, ECU type, fault codes and what has been changed on the exhaust system.',
+    covers: [
+      'We provide ECU software solutions related to NOx, Lambda and O2 sensor diagnostics and control, including sensor monitoring, signal interpretation and associated fault codes.',
+      'For dedicated off-road and motorsport applications, we also offer sensor monitoring modifications.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include the relevant fault codes, sensor information and diagnostic reports. If a sensor has already been replaced, please provide those details as well.',
+      REVIEW_INFO,
+    ],
     faq: [
       {
-        question: 'Should I replace a faulty sensor instead?',
-        answer: 'For a road vehicle, yes. Software changes to emissions monitoring are for motorsport and off-road use only.',
+        question: 'What is the difference between NOx and Lambda sensors?',
+        answer: 'NOx sensors measure nitrogen oxide levels in exhaust gases. Lambda sensors measure oxygen content, helping the ECU regulate the air-fuel mixture.',
+      },
+      {
+        question: 'Can sensor faults affect engine performance?',
+        answer: 'Yes. Incorrect sensor readings can affect fuelling, emissions control, engine operation and diagnostic monitoring.',
       },
     ],
     emissions: true,
   },
   {
+    unit: 'ECU',
     slug: 'pops-and-bangs',
     key: 'ecu_pops',
-    heading: 'Pops & Bangs Files',
+    heading: 'Pops & Bangs ECU Calibration',
     title: 'Pops & Bangs (Crackle / Burble Tune) Files | ZEROONEMOD',
     description:
       'Pops and bangs, crackle and burble tune files for supported petrol ECUs, prepared individually from your original file.',
-    intro: 'A pops and bangs file, also called a crackle or burble tune, changes overrun fuelling and ignition so the exhaust produces audible pops when you lift off the throttle.',
-    covers: [
-      'It is offered for supported petrol applications. The behaviour available depends on the ECU, the software version and the exhaust system.',
-      'This calibration adds heat and stress to the exhaust, turbocharger and catalytic converter, and can exceed noise limits. We recommend it for track or off-road use.',
+    intro: [
+      'Pops & Bangs, also known as crackles or overrun sounds, are exhaust sounds produced under certain engine operating conditions, particularly when the driver releases the accelerator.',
+      'They are associated with specific engine calibration strategies and are most commonly requested for petrol performance vehicles.',
     ],
-    send: 'The original ECU file, vehicle and engine details, ECU type, exhaust setup and the intensity you are looking for.',
+    covers: [
+      'Pops & Bangs calibration involves adjusting relevant engine management parameters associated with overrun behaviour and exhaust sound.',
+      'The calibration is prepared according to the engine, ECU software and exhaust configuration, with attention to the vehicle’s hardware and operating characteristics.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include information about your exhaust system and any existing engine modifications. If you have a particular sound preference, describe it when submitting your request.',
+      REVIEW_FILE,
+    ],
     faq: [
       {
-        question: 'Does every car support pops and bangs?',
-        answer: 'No. Support depends on the engine and control unit, confirmed after file review.',
+        question: 'Does Pops & Bangs work on diesel engines?',
+        answer: 'This type of calibration is primarily associated with petrol engines. Application depends on the engine and ECU configuration.',
+      },
+      {
+        question: 'Does the exhaust system affect the result?',
+        answer: 'Yes. The exhaust configuration and installed components influence the resulting sound.',
       },
     ],
   },
   {
+    unit: 'ECU',
     slug: 'vmax-limiter',
     key: 'ecu_vmax',
-    heading: 'Vmax & Limiter Adjustment',
+    heading: 'Vmax & Speed Limiter Adjustment',
     title: 'Vmax, Speed & Rev Limiter Adjustment Files | ZEROONEMOD',
     description:
       'Speed limiter (Vmax) and rev limiter calibration files, prepared from your original ECU file where legally permitted.',
-    intro: 'Adjustment of the speed limiter (Vmax) or rev (RPM) limiter stored in the engine control unit, where legally permitted.',
-    covers: [
-      'Tell us the limit you need and why: track use, a corrected limiter after another change, or a specific working application.',
-      'Tyres, brakes and mechanical limits still apply. We confirm what is possible and appropriate after reviewing the file.',
+    intro: [
+      'Vmax adjustment involves changing the electronically managed maximum speed limit of a vehicle through ECU calibration.',
+      'Depending on the vehicle, speed restrictions may be programmed into the ECU or managed through other control modules.',
     ],
-    send: 'The original ECU file, vehicle details, ECU type, gearbox and the requested limit.',
+    covers: [
+      'We provide ECU calibration solutions for Vmax and speed limiter adjustments.',
+      'The work involves reviewing and modifying the relevant speed limitation parameters according to the ECU software and vehicle configuration.',
+    ],
+    send: [
+      ECU_FILE,
+      'Include the current speed limitation and your requested adjustment, along with any relevant information about the vehicle’s configuration.',
+      REVIEW_FILE,
+    ],
     faq: [
       {
-        question: 'Can I remove a speed limiter for road use?',
-        answer: 'Road speed limits always apply. Use of a modified limiter must comply with the law where the vehicle is driven.',
+        question: 'Can the factory speed limiter be adjusted?',
+        answer: 'Many vehicles have electronically managed speed limitations that can be adjusted through ECU calibration, depending on the vehicle and software configuration.',
+      },
+      {
+        question: 'Does Vmax adjustment increase engine power?',
+        answer: 'No. Vmax adjustment changes the programmed speed limitation. It does not independently increase engine power or torque.',
+      },
+    ],
+  },
+  {
+    unit: 'TCU',
+    slug: 'performance-calibration',
+    key: 'tcu_perf',
+    heading: 'TCU Performance Tuning Files',
+    title: 'TCU Performance Tuning Files (Gearbox) | ZEROONEMOD',
+    description: 'TCU performance calibration files: shift points, shift speeds, clutch pressure and torque management, prepared individually.',
+    intro: [
+      'TCU Performance Calibration focuses on optimising automatic transmission behaviour through software modifications. The objective is to improve gear changes, shift response and overall transmission performance.',
+    ],
+    covers: [
+      'We adjust relevant transmission maps and parameters, including shift points, shift speeds, clutch pressure and torque management, according to the gearbox and software version.',
+      'Each calibration is prepared individually to achieve improved transmission response and a balanced driving experience.',
+    ],
+    send: [TCU_FILE, 'Include details of any engine performance modifications or existing transmission upgrades.', REVIEW_FILE],
+    faq: [
+      {
+        question: 'Does TCU tuning increase engine power?',
+        answer: 'No. TCU tuning modifies transmission behaviour. However, it can help the gearbox manage increased engine torque when combined with ECU tuning.',
+      },
+      {
+        question: 'Can TCU tuning improve gear changes?',
+        answer: 'Yes. Adjustments to shift strategies, shift speeds and related parameters can improve gear-change response and transmission behaviour.',
+      },
+    ],
+  },
+  {
+    unit: 'TCU',
+    slug: 'torque-limit-adjustment',
+    key: 'tcu_torque',
+    heading: 'TCU Torque Limit Adjustment',
+    title: 'TCU Torque Limit Adjustment Files | ZEROONEMOD',
+    description: 'TCU torque limit adjustment for automatic gearboxes, often combined with Stage 1 ECU tuning. Prepared from your TCU file.',
+    intro: [
+      'Automatic transmissions use programmed torque limits to manage the amount of engine torque they can receive and transmit. These limits vary depending on the gearbox, software and vehicle configuration.',
+    ],
+    covers: [
+      'We adjust relevant TCU torque limitation parameters, torque monitoring thresholds and related transmission settings according to the gearbox specifications and vehicle configuration.',
+      'This service is particularly useful when combining ECU performance tuning with TCU calibration, helping the transmission manage increased engine torque appropriately.',
+    ],
+    send: [TCU_FILE, 'Include details of your current engine setup and any ECU performance modifications.', REVIEW_FILE],
+    faq: [
+      {
+        question: 'Why are torque limits programmed into the TCU?',
+        answer: 'Torque limits help protect the transmission and manage the torque delivered through the gearbox under different operating conditions.',
+      },
+      {
+        question: 'Is torque limit adjustment useful with Stage 1 tuning?',
+        answer: 'It can be useful when increased engine torque reaches the transmission’s programmed limits. Adjustments depend on the gearbox and its capabilities.',
+      },
+    ],
+  },
+  {
+    unit: 'TCU',
+    slug: 'original-file-restoration',
+    key: 'tcu_restore',
+    heading: 'Original TCU File Restoration',
+    title: 'Restore TCU to Original (ORI) File | ZEROONEMOD',
+    description: 'Original TCU file restoration: return modified gearbox software to its factory calibration, prepared remotely.',
+    intro: [
+      'Original TCU file restoration returns the transmission control unit software to its factory calibration. It is suitable for vehicles that have previously received transmission software modifications and need their original settings restored.',
+    ],
+    covers: [
+      'We prepare restoration files based on the appropriate factory calibration for your TCU and software version, restoring original transmission maps and settings.',
+      'This includes reversing previous TCU performance modifications and returning the transmission software to its factory configuration.',
+    ],
+    send: [TCU_FILE, 'If available, include any previous tuning files or factory backups.', REVIEW_INFO],
+    faq: [
+      {
+        question: 'Can you restore a previously tuned TCU?',
+        answer: 'Yes. Original TCU restoration is intended for transmissions that have previously received software modifications and need their factory calibration restored.',
+      },
+      {
+        question: 'Do I need to provide the factory file?',
+        answer: 'No. Send us your available TCU file and vehicle information. We review the software reference needed for the restoration.',
+      },
+    ],
+  },
+  {
+    unit: 'TCU',
+    slug: 'launch-control',
+    key: 'tcu_launch',
+    heading: 'Launch Control TCU Calibration',
+    title: 'Launch Control TCU Calibration Files | ZEROONEMOD',
+    description: 'Launch control calibration in the transmission software, including launch RPM, for supported automatic gearboxes.',
+    intro: [
+      'Launch Control is a performance feature designed to help a vehicle achieve a controlled and consistent standing start. Its operation depends on the transmission, engine management and vehicle configuration.',
+    ],
+    covers: [
+      'We calibrate relevant Launch Control parameters within the transmission software, including launch RPM settings and related transmission strategies, depending on the gearbox and vehicle configuration.',
+      'The objective is to achieve a more controlled launch and optimise transmission behaviour during acceleration from a standstill.',
+    ],
+    send: [TCU_FILE, 'Include details of any existing ECU tuning or transmission modifications.', REVIEW_FILE],
+    faq: [
+      {
+        question: 'Does every automatic gearbox support Launch Control?',
+        answer: 'No. Launch Control availability and calibration possibilities depend on the gearbox, transmission software and vehicle configuration.',
+      },
+      {
+        question: 'Can Launch Control RPM be adjusted?',
+        answer: 'On supported applications, relevant launch parameters can be adjusted through TCU calibration.',
       },
     ],
   },
 ];
 
-export const servicePagePath = (slug: string) => `/ecu-services/${slug}`;
+export const servicePagePath = (page: Pick<ServicePageContent, 'unit' | 'slug'>) => `/${page.unit.toLowerCase()}-services/${page.slug}`;

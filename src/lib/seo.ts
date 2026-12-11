@@ -22,7 +22,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       'Online ECU file service: Stage 1 remap files, restore to original, DTC, DPF/FAP, EGR, AdBlue/SCR, GPF/OPF, lambda, pops & bangs and Vmax.',
   },
   ...Object.fromEntries(
-    SERVICE_PAGES.map((page) => [servicePagePath(page.slug), { name: page.heading, title: page.title, description: page.description }]),
+    SERVICE_PAGES.map((page) => [servicePagePath(page), { name: page.heading, title: page.title, description: page.description }]),
   ),
   '/tcu-services': {
     name: 'TCU File Services',

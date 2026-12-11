@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ContentPage, NoticeCard, SubmitCta } from '@/components/content/ContentPage';
 import { SERVICE_PAGES, servicePagePath } from '@/lib/servicePages';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -7,12 +7,21 @@ const HEADING = 'text-2xl font-bold leading-[1.2] text-white';
 const TEXT = 'text-base leading-[1.6] text-neutral-400';
 
 export function ServicePage() {
-  const { slug } = useParams();
-  const page = SERVICE_PAGES.find((item) => item.slug === slug);
+  const { pathname } = useLocation();
+  const page = SERVICE_PAGES.find((item) => servicePagePath(item) === pathname.replace(/\/+$/, ''));
   if (!page) return <NotFoundPage />;
+  const intro = (
+    <>
+      {page.intro.map((paragraph) => (
+        <span key={paragraph} className="mb-3 block last:mb-0">
+          {paragraph}
+        </span>
+      ))}
+    </>
+  );
 
   return (
-    <ContentPage label="ECU file services" title={page.heading} intro={page.intro} description={page.description}>
+    <ContentPage label={`${page.unit} file services`} title={page.heading} intro={intro} description={page.description}>
       <div className="flex max-w-3xl flex-col gap-10">
         <section className="flex flex-col gap-4">
           <h2 className={HEADING}>What this service covers</h2>
@@ -25,9 +34,13 @@ export function ServicePage() {
 
         <section className="flex flex-col gap-4">
           <h2 className={HEADING}>What to send us</h2>
-          <p className={TEXT}>{page.send}</p>
+          {page.send.map((paragraph) => (
+            <p key={paragraph} className={TEXT}>
+              {paragraph}
+            </p>
+          ))}
           <p className={TEXT}>
-            We review the file, confirm compatibility and send you a quotation before any payment. See{' '}
+            See{' '}
             <Link to="/how-it-works" className="text-white underline underline-offset-4">
               how it works
             </Link>
@@ -48,16 +61,16 @@ export function ServicePage() {
 
       <NoticeCard title={page.emissions ? 'Compatibility & Compliance Notice' : 'Compatibility Notice'}>
         {page.emissions && <span className="mb-2 block">Emissions-related modifications are for motorsport and off-road use only, where legally permitted.</span>}
-        <span className="block">Service availability depends on vehicle and ECU compatibility, confirmed after file review.</span>
+        <span className="block">Service availability depends on vehicle and {page.unit} compatibility, confirmed after file review.</span>
       </NoticeCard>
 
-      <nav aria-label="Other ECU services" className="flex flex-col gap-4">
-        <h2 className={HEADING}>Other ECU services</h2>
+      <nav aria-label={`Other ${page.unit} services`} className="flex flex-col gap-4">
+        <h2 className={HEADING}>Other {page.unit} services</h2>
         <ul className="flex flex-wrap gap-3">
-          {SERVICE_PAGES.filter((item) => item.slug !== page.slug).map((item) => (
+          {SERVICE_PAGES.filter((item) => item.unit === page.unit && item !== page).map((item) => (
             <li key={item.slug}>
               <Link
-                to={servicePagePath(item.slug)}
+                to={servicePagePath(item)}
                 className="block rounded-lg border border-white/10 px-4 py-2 text-sm text-neutral-300 transition-colors duration-200 hover:border-brand-500/50 hover:text-white"
               >
                 {item.heading}

@@ -223,7 +223,7 @@ function PaymentStep({ job, events, onChanged }: { job: JobRow; events: JobEvent
   const linkAmount = latestLinkAmount(events);
   const outdated = Boolean(link) && linkAmount !== null && linkAmount !== Number(job.quote_amount);
   const name = job.customer_first_name ? ` ${job.customer_first_name}` : '';
-  const whatsappText = link ? `Hello${name}, the price for your file ${job.reference} is ${price}. You can pay securely by card or PayPal here: ${link}` : '';
+  const whatsappText = link ? `Hello${name}, the price for your file ${job.reference} is ${price}. You can pay securely by card here: ${link}` : '';
 
   const emailLink = async (): Promise<Notice> => {
     if (!email) return { tone: 'success', text: 'Payment link ready. This customer has no email: send it by WhatsApp or copy it.' };
@@ -300,7 +300,7 @@ function PaymentStep({ job, events, onChanged }: { job: JobRow; events: JobEvent
             {email ? `Send payment link · ${price}` : `Create payment link · ${price}`}
           </Button>
           <p className="text-xs leading-relaxed text-neutral-500">
-            Creates a secure Stripe page for {price} (card, PayPal, Apple Pay, Google Pay){email ? ` and emails it to ${email}` : ''}. The job turns Paid by itself when the customer pays, and Stripe emails the invoice.
+            Creates a secure Stripe page for {price} (card, Apple Pay, Google Pay){email ? ` and emails it to ${email}` : ''}. The job turns Paid by itself when the customer pays, and Stripe emails the invoice.
           </p>
         </div>
       ) : (

@@ -1,4 +1,4 @@
-// Admin only: creates a Stripe payment link for the job's price (card, PayPal and the other methods
+// Admin only: creates a Stripe payment link for the job's price (card and the other methods
 // switched on in the Stripe dashboard), saves it on the job and replaces any earlier link.
 // The browser then emails it with notify("payment_link"). When the customer pays, the
 // payment-webhook function marks the job as paid. Stripe creates the invoice after payment.

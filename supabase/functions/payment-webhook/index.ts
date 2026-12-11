@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
       details: [
         ['Job reference', job.reference],
         ['Amount', formatMoney(payment.amount, payment.currency.toUpperCase())],
-        ['Paid with', provider.name === 'stripe' ? 'Stripe (card / PayPal)' : provider.name],
+        ['Paid with', provider.name === 'stripe' ? 'Stripe (card)' : provider.name],
       ],
       button: { label: 'Open in admin', url: adminJobUrl(job.reference) },
     });

@@ -18,6 +18,15 @@ export function TcuServicesPage() {
       description="TCU file services from ZEROONEMOD: TCU performance calibration, torque limit adjustment, restore to original and launch control calibration."
     >
       <ServiceGrid services={TCU_SERVICES} custom={CUSTOM} />
+      <section className="flex max-w-3xl flex-col gap-3">
+        <h2 className="text-xl font-bold text-white">Remote gearbox tuning files</h2>
+        <p className="text-sm leading-[1.6] text-neutral-400">
+          We work on transmission control unit (TCU) software for supported automatic and dual-clutch (DSG) gearboxes. TCU
+          calibration can cover torque limits, shift behaviour and launch control, often alongside a Stage 1 engine calibration,
+          and restoration of the original TCU file. Workshops and garages send the file online and download the finished
+          calibration through a secure link.
+        </p>
+      </section>
       <NoticeCard title="Compatibility Notice">
         <span className="block">
           TCU services depend on the transmission, control unit and software version. Compatibility is confirmed after reviewing the

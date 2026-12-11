@@ -20,8 +20,14 @@ function isFaqItem(value: unknown): value is FaqItem {
   return typeof item.id === 'string' && typeof item.question === 'string' && typeof item.answer === 'string';
 }
 
+/** Questions written into the page at build time, shown until the live list arrives. */
+function initialState(): LoadState {
+  const items = (globalThis as { __ZOM_FAQ__?: unknown }).__ZOM_FAQ__;
+  return Array.isArray(items) && items.every(isFaqItem) ? { status: 'ready', items } : { status: 'loading' };
+}
+
 export function FaqSection() {
-  const [state, setState] = useState<LoadState>({ status: 'loading' });
+  const [state, setState] = useState<LoadState>(initialState);
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -34,7 +40,8 @@ export function FaqSection() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error || !Array.isArray(data) || !data.every(isFaqItem)) {
-          setState({ status: 'error' });
+          // Keep the built-in questions if the live list cannot be loaded.
+          setState((current) => (current.status === 'ready' ? current : { status: 'error' }));
           return;
         }
         setState({ status: 'ready', items: data });

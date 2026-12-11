@@ -1,8 +1,10 @@
-import { FilePlus2, type LucideIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, FilePlus2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import type { CatalogService } from '@/lib/serviceCatalog';
+import { SERVICE_PAGES, servicePagePath } from '@/lib/servicePages';
 
-export type ListedService = Pick<CatalogService, 'label' | 'icon' | 'anchor' | 'price'>;
+export type ListedService = Pick<CatalogService, 'key' | 'label' | 'icon' | 'anchor' | 'price'>;
 
 /**
  * Compact service list with an icon and an optional price per service,
@@ -14,9 +16,9 @@ export function ServiceGrid({ services, custom }: { services: ListedService[]; c
       <ul className="grid gap-4 sm:grid-cols-2">
         {services.map((service) => {
           const Icon = service.icon;
-          return (
-            <li key={service.label} className="min-w-0">
-              <Card padding="sm" className="flex h-full items-center justify-between gap-4">
+          const page = SERVICE_PAGES.find((item) => item.key === service.key);
+          const card = (
+              <Card padding="sm" className={`flex h-full items-center justify-between gap-4 ${page ? 'transition-colors duration-200 group-hover:border-brand-500/50' : ''}`}>
                 <div className="flex min-w-0 items-center gap-3">
                   <Icon className="h-5 w-5 shrink-0 text-brand-400" aria-hidden="true" />
                   <h3 id={service.anchor} className="scroll-mt-40 text-base font-semibold leading-snug text-white">
@@ -24,7 +26,18 @@ export function ServiceGrid({ services, custom }: { services: ListedService[]; c
                   </h3>
                 </div>
                 {service.price && <span className="shrink-0 text-sm font-semibold text-neutral-300">{service.price}</span>}
+                {page && <ArrowRight className="h-4 w-4 shrink-0 text-neutral-500 group-hover:text-white" aria-hidden="true" />}
               </Card>
+          );
+          return (
+            <li key={service.label} className="min-w-0">
+              {page ? (
+                <Link to={servicePagePath(page.slug)} className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50">
+                  {card}
+                </Link>
+              ) : (
+                card
+              )}
             </li>
           );
         })}

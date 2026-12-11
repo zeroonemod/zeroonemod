@@ -1,7 +1,9 @@
+# Search engines and AI assistants are welcome on the public pages.
 User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /login
+Disallow: /payment-complete
 
 Sitemap: https://zeroonemod.com/sitemap.xml

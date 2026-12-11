@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, type ComponentType } from 'react';
+import { createElement, lazy, Suspense, useEffect, type ComponentType } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from '@/pages/HomePage';
 import { CookieBanner } from '@/components/layout/CookieBanner';
@@ -7,9 +7,15 @@ import { SubmissionFilesProvider } from '@/features/submission/SubmissionFilesCo
 import { AuthProvider } from '@/features/auth/AuthContext';
 import { AdminOnly, RequireAuth } from '@/features/auth/RequireAuth';
 
-/** Lazy-loads a named export so each route ships as its own small chunk. */
+/**
+ * Lazy-loads a named export so each route ships as its own small chunk. A preloaded page renders at once,
+ * so the HTML built for search engines is not replaced by a loading spinner.
+ */
 function page<K extends string>(loader: () => Promise<Record<K, ComponentType>>, name: K) {
-  return lazy(() => loader().then((module) => ({ default: module[name] })));
+  let Loaded: ComponentType | null = null;
+  const preload = () => loader().then((module) => ({ default: (Loaded = module[name]) }));
+  const Lazy = lazy(preload);
+  return Object.assign(() => (Loaded ? createElement(Loaded) : createElement(Lazy)), { preload });
 }
 
 const SubmitPage = page(() => import('@/pages/SubmitPage'), 'SubmitPage');
@@ -25,6 +31,7 @@ const TermsPage = page(() => import('@/pages/TermsPage'), 'TermsPage');
 const CookiePolicyPage = page(() => import('@/pages/CookiePolicyPage'), 'CookiePolicyPage');
 const LoginPage = page(() => import('@/pages/LoginPage'), 'LoginPage');
 const NotFoundPage = page(() => import('@/pages/NotFoundPage'), 'NotFoundPage');
+const ServicePage = page(() => import('@/pages/ServicePage'), 'ServicePage');
 const DashboardPage = page(() => import('@/pages/DashboardPage'), 'DashboardPage');
 const JobDetailPage = page(() => import('@/pages/JobDetailPage'), 'JobDetailPage');
 const MessagesPage = page(() => import('@/pages/MessagesPage'), 'MessagesPage');
@@ -39,6 +46,28 @@ const AdminMessagesPage = page(() => import('@/features/admin/AdminMessagesPage'
 const AdminFaqPage = page(() => import('@/features/admin/AdminFaqPage'), 'AdminFaqPage');
 const AdminSettingsPage = page(() => import('@/features/admin/AdminSettingsPage'), 'AdminSettingsPage');
 const AdminPersonDetail = lazy(() => import('@/features/admin/AdminPersonDetail').then((m) => ({ default: m.AdminPersonDetail })));
+
+/** The public pages that are prerendered, by address. */
+const PUBLIC_PAGES: Record<string, { preload: () => Promise<unknown> }> = {
+  '/submit': SubmitPage,
+  '/about': AboutPage,
+  '/contact': ContactPage,
+  '/ecu-services': EcuServicesPage,
+  '/tcu-services': TcuServicesPage,
+  '/how-it-works': HowItWorksPage,
+  '/b2b-partnerships': B2BPartnershipsPage,
+  '/privacy-policy': PrivacyPolicyPage,
+  '/terms': TermsPage,
+  '/cookie-policy': CookiePolicyPage,
+};
+
+/** Loads the code of the page at this address before it is drawn. */
+export async function preloadRoute(path: string) {
+  const clean = path.replace(/\/+$/, '') || '/';
+  if (clean === '/') return;
+  const target = clean.startsWith('/ecu-services/') ? ServicePage : (PUBLIC_PAGES[clean] ?? NotFoundPage);
+  await target.preload();
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -56,6 +85,14 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
+  );
+}
+
+/** Everything inside the router; the build-time renderer wraps it in its own router. */
+export function AppShell() {
+  return (
       <AuthProvider>
         <SubmissionFilesProvider>
           <ScrollToTop />
@@ -68,6 +105,7 @@ export default function App() {
               <Route path="/payment-complete" element={<PaymentCompletePage />} />
               <Route path="/ecu-services" element={<EcuServicesPage />} />
               <Route path="/tcu-services" element={<TcuServicesPage />} />
+              <Route path="/ecu-services/:slug" element={<ServicePage />} />
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/b2b-partnerships" element={<B2BPartnershipsPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -101,6 +139,5 @@ export default function App() {
           <CookieBanner />
         </SubmissionFilesProvider>
       </AuthProvider>
-    </BrowserRouter>
   );
 }

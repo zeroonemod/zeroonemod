@@ -3,7 +3,16 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/login", "destination": "/app" },
+    { "source": "/payment-complete", "destination": "/app" },
+    { "source": "/dashboard", "destination": "/app" },
+    { "source": "/dashboard/:path*", "destination": "/app" },
+    { "source": "/admin", "destination": "/app" },
+    { "source": "/admin/:path*", "destination": "/app" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

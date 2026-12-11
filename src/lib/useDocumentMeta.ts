@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from '@/lib/siteConfig';
+import { PAGE_SEO } from '@/lib/seo';
 
 interface DocumentMeta {
   title: string;
@@ -20,8 +21,11 @@ function setMeta(selector: string, attribute: 'name' | 'property', key: string, 
 }
 
 /** Page title, description, canonical URL, Open Graph tags and robots for the current route. */
-export function useDocumentMeta({ title, description, noindex = false }: DocumentMeta) {
+export function useDocumentMeta(meta: DocumentMeta) {
   const { pathname } = useLocation();
+  // Public pages take their search title and description from one list (lib/seo.ts).
+  const { title, description } = PAGE_SEO[pathname] ?? meta;
+  const noindex = meta.noindex ?? false;
 
   useEffect(() => {
     const url = `${SITE_CONFIG.url}${pathname === '/' ? '/' : pathname}`;

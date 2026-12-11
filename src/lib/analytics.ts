@@ -7,8 +7,8 @@ import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, getCookieConsent } from '@/components/layout/CookieBanner';
 import { PAGE_SEO } from '@/lib/seo';
 
-/** The Measurement ID from Google Analytics (Admin > Data streams). It is public. Empty = switched off. */
-const GA_ID: string = import.meta.env.VITE_GA_ID || '';
+/** Measurement ID of the ZEROONEMOD data stream (public). VITE_GA_ID can override it. */
+const GA_ID: string = import.meta.env.VITE_GA_ID || 'G-7REKPR18CB';
 
 type Gtag = (...args: unknown[]) => void;
 type GaWindow = Window & { dataLayer?: unknown[]; gtag?: Gtag; [key: `ga-disable-${string}`]: boolean };
@@ -68,7 +68,9 @@ export function Analytics() {
   useEffect(() => {
     if (!GA_ID) return;
     const w = window as unknown as GaWindow;
-    const allowed = consent === 'all' && pathname in PAGE_SEO;
+    // Visits on localhost or preview addresses are not counted.
+    const live = /(^|\.)zeroonemod\.com$/.test(window.location.hostname);
+    const allowed = live && consent === 'all' && pathname in PAGE_SEO;
     w[`ga-disable-${GA_ID}`] = !allowed;
     if (consent === 'necessary') removeCookies();
     if (!allowed) return;

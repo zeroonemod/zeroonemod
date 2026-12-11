@@ -14,7 +14,7 @@ export function PrivacyPolicyPage() {
     <LegalDocument
       title="Privacy Policy"
       description="How ZEROONEMOD collects, uses, stores and protects personal data under the GDPR and Spanish data protection law."
-      updated="13 November 2026"
+      updated="11 December 2026"
       sections={[
         {
           heading: '1. Controller',
@@ -38,6 +38,7 @@ export function PrivacyPolicyPage() {
                   'Files you upload: original ECU or TCU files and the modified files we produce for you.',
                   'Messages you send through our contact and partner forms.',
                   'Account and job records if you create an account or submit a job, including job status and references.',
+                  'Website usage data collected by Google Analytics, only if you accept analytics cookies.',
                 ]}
               />
             </LegalParagraphs>
@@ -53,6 +54,7 @@ export function PrivacyPolicyPage() {
                   'Answering messages and partner requests you send: your consent, given when you tick the box (Article 6(1)(a) GDPR), or steps taken at your request before a contract.',
                   'Keeping accounting and tax records where the law requires it: legal obligation (Article 6(1)(c) GDPR).',
                   'Protecting our service against abuse and spam: our legitimate interest (Article 6(1)(f) GDPR).',
+                  'Measuring how the website is used: your consent (Article 6(1)(a) GDPR).',
                 ]}
               />
             </LegalParagraphs>

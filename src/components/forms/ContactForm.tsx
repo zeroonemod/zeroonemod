@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { CheckboxField, TextArea, TextInput } from '@/components/ui/FormField';
 import { HoneypotField } from '@/components/ui/HoneypotField';
 import { describeRequestError, isValidEmail, submitRequest } from '@/lib/requestForms';
+import { trackEvent } from '@/lib/analytics';
 
 interface ContactValues {
   name: string;
@@ -59,6 +60,7 @@ export function ContactForm() {
         consent: true,
       });
       setStatus('sent');
+      trackEvent('contact_message_sent');
     } catch (error) {
       setServerError(describeRequestError(error));
       setStatus('error');

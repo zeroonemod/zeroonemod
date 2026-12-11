@@ -7,7 +7,7 @@ export function CookiePolicyPage() {
     <LegalDocument
       title="Cookie Policy"
       description="How ZEROONEMOD uses cookies and similar storage, in line with the EU ePrivacy rules and Spanish law (LSSI-CE)."
-      updated="13 November 2026"
+      updated="11 December 2026"
       sections={[
         {
           heading: '1. What cookies are',
@@ -25,21 +25,28 @@ export function CookiePolicyPage() {
           body: (
             <LegalParagraphs>
               <p>
-                We use only storage that is strictly necessary for the website to work, such as keeping a signed-in
-                session and remembering your place in a form. This storage does not track you across other websites.
-                It does not require your consent under the ePrivacy rules.
+                Storage that is strictly necessary for the website to work keeps a signed-in session, remembers your place
+                in a form and records your cookie choice. This storage does not track you across other websites and does
+                not require your consent under the ePrivacy rules.
               </p>
             </LegalParagraphs>
           ),
         },
         {
-          heading: '3. Analytics and marketing',
+          heading: '3. Analytics (only with your consent)',
           body: (
             <LegalParagraphs>
               <p>
-                At present ZEROONEMOD does not use advertising or third-party tracking cookies. If we introduce
-                analytics or marketing cookies in future, we will ask for your consent first, and you will be able to
-                change or withdraw it at any time through this site.
+                If you press &quot;Accept&quot;, we use Google Analytics 4, a service of Google Ireland Limited, to count visits
+                and understand which public pages are useful. It sets the cookies &quot;_ga&quot; and &quot;_ga_&lt;ID&gt;&quot;, which can
+                last up to two years. It records pages viewed, approximate location, device and browser type, how you
+                reached the site and whether a form was sent. It is not loaded in the account area, and we do not send it
+                your files or what you type in forms. Google may process this data outside the EU under the safeguards in
+                its data processing terms.
+              </p>
+              <p>
+                If you press &quot;Necessary only&quot;, Google Analytics is not loaded. You can change or withdraw your choice
+                at any time. We do not use advertising or marketing cookies.
               </p>
             </LegalParagraphs>
           ),

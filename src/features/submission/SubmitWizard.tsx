@@ -9,6 +9,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { isProfileComplete, profileToForm } from '@/features/submission/accountDetails';
 import { useSubmissionFiles } from '@/features/submission/SubmissionFilesContext';
 import { submitGuest, submitJob, type SubmitResult } from '@/features/submission/submitJob';
+import { trackEvent } from '@/lib/analytics';
 import { PrivacyConsent } from '@/features/submission/PrivacyConsent';
 import { GuestConfirmation } from '@/features/submission/GuestConfirmation';
 import { GuestContactStep } from '@/features/submission/steps/GuestContactStep';
@@ -149,6 +150,7 @@ export function SubmitWizard({ guest = false }: { guest?: boolean }) {
         clearFiles();
         setResult(submitted);
       }
+      trackEvent('generate_lead'); // a file was submitted
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       setSubmitError(

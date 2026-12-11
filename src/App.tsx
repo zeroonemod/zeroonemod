@@ -2,6 +2,7 @@ import { createElement, lazy, Suspense, useEffect, type ComponentType } from 're
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from '@/pages/HomePage';
 import { CookieBanner } from '@/components/layout/CookieBanner';
+import { Analytics } from '@/lib/analytics';
 import { LoadingState } from '@/components/ui/LoadingState';
 import { SubmissionFilesProvider } from '@/features/submission/SubmissionFilesContext';
 import { AuthProvider } from '@/features/auth/AuthContext';
@@ -137,6 +138,7 @@ export function AppShell() {
             </Routes>
           </Suspense>
           <CookieBanner />
+          <Analytics />
         </SubmissionFilesProvider>
       </AuthProvider>
   );

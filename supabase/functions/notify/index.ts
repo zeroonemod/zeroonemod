@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
           heading: 'Your quotation and payment link',
           paragraphs: [
             hello,
-            'We have reviewed your file. Pay securely by card using the button below. You will receive the invoice by email after paying.',
+            'We have reviewed your file. Pay securely by Card using the button below. You will receive the invoice by email after paying.',
             ...(job.quote_notes ? [`Note from ZEROONEMOD: ${job.quote_notes}`] : []),
           ],
           details: [

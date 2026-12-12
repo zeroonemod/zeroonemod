@@ -223,7 +223,7 @@ function PaymentStep({ job, events, onChanged }: { job: JobRow; events: JobEvent
   const linkAmount = latestLinkAmount(events);
   const outdated = Boolean(link) && linkAmount !== null && linkAmount !== Number(job.quote_amount);
   const name = job.customer_first_name ? ` ${job.customer_first_name}` : '';
-  const whatsappText = link ? `Hello${name}, the price for your file ${job.reference} is ${price}. You can pay securely by card here: ${link}` : '';
+  const whatsappText = link ? `Hello${name}, the price for your file ${job.reference} is ${price}. You can pay securely by Card here: ${link}` : '';
 
   const emailLink = async (): Promise<Notice> => {
     if (!email) return { tone: 'success', text: 'Payment link ready. This customer has no email: send it by WhatsApp or copy it.' };

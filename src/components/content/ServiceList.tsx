@@ -13,7 +13,7 @@ export type ListedService = Pick<CatalogService, 'key' | 'label' | 'icon' | 'anc
 export function ServiceGrid({ services, custom }: { services: ListedService[]; custom?: { title: string; description: string } }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="flex w-fit items-center gap-2.5 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-sm font-medium italic text-amber-300">
+      <p className="flex w-fit items-center gap-2.5 text-sm font-medium italic text-amber-300">
         <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
         Final price provided after file review
       </p>

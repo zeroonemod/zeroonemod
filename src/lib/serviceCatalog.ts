@@ -30,7 +30,7 @@ export const ECU_SERVICES: CatalogService[] = [
 ];
 
 export const TCU_SERVICES: CatalogService[] = [
-  { key: 'tcu_perf', label: 'TCU Performance Calibration', icon: SlidersHorizontal, stored: 'other_modification', price: 'From €150' },
+  { key: 'tcu_perf', label: 'TCU Performance Calibration', icon: SlidersHorizontal, stored: 'other_modification', price: 'From €120' },
   { key: 'tcu_torque', label: 'Torque Limit Adjustment', icon: Gauge, stored: 'other_modification', price: 'From €90' },
   { key: 'tcu_restore', label: 'Restore to Original (ORI)', icon: RotateCcw, stored: 'original_restoration', price: 'From €60' },
   { key: 'tcu_launch', label: 'Launch Control Calibration', icon: Flag, stored: 'other_modification', price: 'From €90' },

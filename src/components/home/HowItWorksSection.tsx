@@ -5,8 +5,8 @@ const STEPS = [
   { number: '01', title: 'Submit your file', description: 'Provide your vehicle and control unit details, then upload your ECU or TCU file' },
   { number: '02', title: 'Technical review', description: 'We review your submitted file and vehicle information, then send you a quotation for the requested service' },
   { number: '03', title: 'Payment', description: 'Once you approve the quotation, you can complete your payment using the provided payment instructions' },
-  { number: '04', title: 'File modification', description: 'Your file is individually modified according to the requested service and carefully checked before delivery.' },
-  { number: '05', title: 'Secure file delivery', description: 'Your completed file is delivered through a secure download link. You receive an email notification when your file is ready.' },
+  { number: '04', title: 'File modification', description: 'Your file is individually modified according to the requested service and carefully checked before delivery' },
+  { number: '05', title: 'Secure file delivery', description: 'Your completed file is delivered through a secure download link. You receive an email notification when your file is ready' },
 ];
 
 export function HowItWorksSection() {

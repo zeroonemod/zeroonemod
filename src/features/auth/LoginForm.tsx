@@ -1,16 +1,15 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Loader2, Mail } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/FormField';
 import { isValidEmail } from '@/lib/requestForms';
 import { supabase } from '@/lib/supabase';
 
-type Mode = 'password' | 'magic' | 'reset';
+type Mode = 'password' | 'reset';
 
 const MODE_COPY: Record<Mode, { submit: string; intro: string }> = {
   password: { submit: 'Log in', intro: 'Log in with your email and password.' },
-  magic: { submit: 'Email me a login link', intro: 'We will email you a one-time link to sign in. No password needed.' },
   reset: { submit: 'Send reset link', intro: 'Enter your email and we will send you a link to choose a new password.' },
 };
 
@@ -55,7 +54,7 @@ export function LoginForm() {
     }
 
     if (mode === 'password' && Date.now() < lockedUntil.current) {
-      setFormError('Too many attempts. Please wait a minute and try again, or use a login link.');
+      setFormError('Too many attempts. Please wait a minute and try again, or reset your password.');
       return;
     }
 
@@ -73,13 +72,6 @@ export function LoginForm() {
           lockedUntil.current = Date.now() + 60_000;
         }
       }
-    } else if (mode === 'magic') {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: cleanEmail,
-        options: { emailRedirectTo: `${origin}/login`, shouldCreateUser: false },
-      });
-      if (error) setFormError('We could not send the link. Check the address or try again shortly.');
-      else setNotice('If an account exists for this email, a login link is on its way. Check your inbox.');
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
         redirectTo: `${origin}/dashboard/profile?reset=1`,
@@ -141,22 +133,13 @@ export function LoginForm() {
         )}
       </Button>
 
-      <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-sm">
-        {mode !== 'magic' ? (
-          <button
-            type="button"
-            onClick={() => switchMode('magic')}
-            className="flex items-center justify-center gap-2 text-neutral-300 transition-colors hover:text-white"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Email me a login link instead
-          </button>
-        ) : (
+      {mode === 'reset' && (
+        <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-sm">
           <button type="button" onClick={() => switchMode('password')} className="text-neutral-300 transition-colors hover:text-white">
             Back to password login
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </form>
   );
 }

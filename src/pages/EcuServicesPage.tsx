@@ -14,7 +14,7 @@ export function EcuServicesPage() {
       label="ZEROONEMOD – ECU file services"
       title="ECU File Services"
       hideTitle
-      intro="Professional ECU calibration and file editing for passenger vehicles."
+      intro="Professional ECU calibration and file editing for passenger vehicles"
       description="ECU file services from ZEROONEMOD: Stage 1, restore to original, DTC solutions, DPF/FAP, EGR, AdBlue/SCR, GPF/OPF, NOx/lambda/O2, pops & bangs and Vmax/limiter adjustment."
     >
       <ServiceGrid services={ECU_SERVICES} custom={CUSTOM} />

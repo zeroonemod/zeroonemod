@@ -14,7 +14,7 @@ export function TcuServicesPage() {
       label="ZEROONEMOD – TCU file services"
       title="TCU File Services"
       hideTitle
-      intro="Professional transmission calibration and file editing for passenger vehicles."
+      intro="Professional transmission calibration and file editing for passenger vehicles"
       description="TCU file services from ZEROONEMOD: TCU performance calibration, torque limit adjustment, restore to original and launch control calibration."
     >
       <ServiceGrid services={TCU_SERVICES} custom={CUSTOM} />

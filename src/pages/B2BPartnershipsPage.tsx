@@ -27,7 +27,7 @@ export function B2BPartnershipsPage() {
       title="B2B Partnerships"
       intro={
         <>
-          ZEROONEMOD works with workshops, automotive professionals and tuning businesses that need ECU and TCU file services for their customers.
+          ZEROONEMOD works with workshops, automotive professionals and tuning businesses that need ECU and TCU file services for their customers
           <span className="mt-4 block">
             Our B2B partnerships are designed for businesses that want a regular file service provider, with a simpler way to manage jobs and more flexible payment arrangements
           </span>

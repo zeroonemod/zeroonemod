@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
         ],
         details: [['Job reference', job.reference], summary[0], summary[1], ['Files', files.map((f) => f.originalName).join(', ')]],
         button: { label: 'View your job', url: jobUrl(job.reference) },
-        footnote: `Keep your job reference ${job.reference} for all future messages. To sign in later, use "Email me a login link" at ${siteUrl()}/login.`,
+        footnote: `Keep your job reference ${job.reference} for all future messages. To sign in later, log in at ${siteUrl()}/login; if you need a new password, use "Forgot password?" there.`,
       }),
       sendEmail({
         to: await notificationEmail(admin),

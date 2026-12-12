@@ -27,10 +27,10 @@ export function AboutPage() {
       hideTitle
       intro={
         <>
-          ZEROONEMOD provides remote ECU and TCU file services for workshops, automotive professionals and tuning businesses.
+          ZEROONEMOD provides remote ECU and TCU file services for workshops, automotive professionals and tuning businesses
           <span className="mt-4 block">
             Built on an electronic engineering background and a strong understanding of automotive control systems, ZEROONEMOD
-            brings a careful, individual approach to every file, with a focus on quality, accuracy and reliable results.
+            brings a careful, individual approach to every file, with a focus on quality, accuracy and reliable results
           </span>
         </>
       }

@@ -5,6 +5,8 @@ import { HEADER_LINKS, type HeaderLink } from '@/lib/navigation';
 import { buttonClasses } from '@/components/ui/Button';
 import { TrustpilotLink } from '@/components/ui/TrustpilotLink';
 import { Wordmark } from '@/components/layout/Wordmark';
+import { isTeamRole } from '@/features/auth/roles';
+import { useAuth } from '@/features/auth/useAuth';
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   `relative py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors duration-200 hover:text-white after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:bg-brand-500 after:transition-transform after:duration-200 ${
@@ -71,6 +73,14 @@ function DesktopDropdown({ link }: { link: HeaderLink }) {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const { status, profile } = useAuth();
+  // Signed-in visitors get a shortcut to their own area instead of the log in link.
+  const account =
+    status !== 'signed_in' || !profile
+      ? { to: '/login', label: 'Log in / Create account' }
+      : isTeamRole(profile.role)
+        ? { to: '/admin', label: 'Dashboard' }
+        : { to: '/dashboard', label: 'My Jobs' };
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-canvas backdrop-blur-md lg:bg-canvas/90">
@@ -108,10 +118,10 @@ export function SiteHeader() {
           {/* Sits in the free space between the logo and the account link on wide screens. */}
           <TrustpilotLink label="Trustpilot" className="mx-auto hidden h-9 px-3 text-xs font-medium uppercase tracking-[0.14em] text-neutral-300 xl:inline-flex" />
           <Link
-            to="/login"
+            to={account.to}
             className="hidden text-xs font-medium uppercase tracking-[0.14em] text-neutral-400 transition-colors duration-200 hover:text-white lg:inline-block"
           >
-            Log in / Create account
+            {account.label}
           </Link>
           <Link to="/submit" className={buttonClasses('primary', 'sm', 'hidden whitespace-nowrap lg:inline-flex')}>
             Submit File
@@ -148,8 +158,8 @@ export function SiteHeader() {
               )),
             )}
             <li>
-              <NavLink to="/login" onClick={closeMenu} className={mobileLinkClass}>
-                Log in / Create account
+              <NavLink to={account.to} onClick={closeMenu} className={mobileLinkClass}>
+                {account.label}
               </NavLink>
             </li>
             <li>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FilePlus2, TriangleAlert } from 'lucide-react';
+import { FilePlus2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import type { CatalogService } from '@/lib/serviceCatalog';
 import { SERVICE_PAGES, servicePagePath } from '@/lib/servicePages';
@@ -13,8 +13,7 @@ export type ListedService = Pick<CatalogService, 'key' | 'label' | 'icon' | 'anc
 export function ServiceGrid({ services, custom }: { services: ListedService[]; custom?: { title: string; description: string } }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="flex w-fit items-center gap-2.5 text-sm text-neutral-400">
-        <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <p className="rounded-2xl border border-brand-500/50 bg-brand-500/[0.06] px-5 py-3.5 text-sm text-neutral-300 sm:px-6">
         Final price provided after file review
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">

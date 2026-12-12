@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
             subject: `We received your file · ${job.reference}`,
             heading: 'Thank you for submitting your file',
             paragraphs: ['We will contact you.'],
-            details: [['Reference', job.reference]],
+            details: [['Job reference', job.reference]],
           })
         : Promise.resolve(false),
       sendEmail({

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FilePlus2, Info } from 'lucide-react';
+import { FilePlus2, TriangleAlert } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import type { CatalogService } from '@/lib/serviceCatalog';
 import { SERVICE_PAGES, servicePagePath } from '@/lib/servicePages';
@@ -13,8 +13,9 @@ export type ListedService = Pick<CatalogService, 'key' | 'label' | 'icon' | 'anc
 export function ServiceGrid({ services, custom }: { services: ListedService[]; custom?: { title: string; description: string } }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="flex items-center gap-2 text-sm font-medium italic text-brand-400">
-        <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {/* Georgia has a clearly slanted italic; only Inter's upright weights are loaded. */}
+      <p className="flex w-fit items-center gap-2.5 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 font-serif text-base italic text-amber-300">
+        <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
         Final price provided after file review
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">

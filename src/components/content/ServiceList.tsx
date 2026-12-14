@@ -14,7 +14,7 @@ export function ServiceGrid({ services, custom }: { services: ListedService[]; c
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-brand-400">
-        Final price provided after file review
+        Prices may vary depending on the vehicle. Your final price will be provided after reviewing your file.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {services.map((service) => {

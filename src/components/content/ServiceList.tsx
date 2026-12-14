@@ -13,9 +13,10 @@ export type ListedService = Pick<CatalogService, 'key' | 'label' | 'icon' | 'anc
 export function ServiceGrid({ services, custom }: { services: ListedService[]; custom?: { title: string; description: string } }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-brand-400">
-        Prices may vary depending on the vehicle. Your final price will be provided after reviewing your file.
-      </p>
+      <div className="flex flex-col gap-2 text-sm text-brand-400">
+        <p>Prices may vary depending on the vehicle. Your final price will be provided after reviewing your file.</p>
+        <p>All prices exclude VAT. Any applicable VAT will be added to your final quotation.</p>
+      </div>
       <ul className="grid gap-4 sm:grid-cols-2">
         {services.map((service) => {
           const Icon = service.icon;

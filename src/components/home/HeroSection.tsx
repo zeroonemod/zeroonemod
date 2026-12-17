@@ -18,7 +18,7 @@ export function HeroSection() {
 
         <p className="max-w-2xl text-base leading-[1.5] text-neutral-400 sm:text-lg">
           Every file is individually handled, checksum-verified and quality-checked, with modifications applied directly to your
-          file. No account, subscription or credits required. Efficient turnaround times, starting from 45 minutes, with
+          file. No account, subscription or credits required. Efficient turnaround times, starting from 30 minutes, with
           post-modification technical guidance when needed
         </p>
 

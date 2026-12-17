@@ -17,7 +17,7 @@ const REASONS: ReasonItem[] = [
   },
   {
     icon: FileSearch,
-    title: 'Individual file review',
+    title: 'Individual file processing',
     description: 'No generic, one-size-fits-all processing. Every submitted file receives individual attention according to its specific vehicle, control unit and requirements',
   },
   {

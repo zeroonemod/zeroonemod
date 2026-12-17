@@ -17,8 +17,9 @@ export function HeroSection() {
         </h1>
 
         <p className="max-w-2xl text-base leading-[1.5] text-neutral-400 sm:text-lg">
-          Every file receives individual attention, careful processing and a quality-focused approach. Efficient turnaround
-          times, starting from 45 minutes
+          Every file is individually handled, checksum-verified and quality-checked, with modifications applied directly to your
+          file. No account, subscription or credits required. Efficient turnaround times, starting from 45 minutes, with
+          post-modification technical guidance when needed
         </p>
 
         <div className="flex w-full flex-col items-center gap-3 sm:w-auto">

@@ -7,6 +7,13 @@ export type RequestedService =
   | 'other_modification'
   | 'not_sure';
 export type CustomerType = 'individual' | 'workshop';
+export type FileKind = 'flash' | 'full_backup';
+
+/** What the customer attaches: a flash file is preferred; the full backup is also accepted. */
+export const FILE_KIND_OPTIONS: { value: FileKind; label: string; description?: string }[] = [
+  { value: 'flash', label: 'Flash file (Maps / Calibration)', description: 'Strongly recommended' },
+  { value: 'full_backup', label: 'Full Backup file' },
+];
 
 /** The main service stored on a job; used where the admin picks one (converting a guest request). */
 export const SERVICE_OPTIONS: { value: RequestedService; label: string }[] = [
@@ -44,6 +51,9 @@ export const CUSTOMER_TYPE_OPTIONS: { value: CustomerType; label: string }[] = [
 
 export interface WizardForm {
   fileType: FileType | '';
+  fileKind: FileKind | '';
+  /** The tool used to read and write the file, in the customer's words. */
+  readWriteTool: string;
   /** Keys from src/lib/serviceCatalog.ts. */
   requestedServices: string[];
   serviceComments: string;
@@ -79,6 +89,8 @@ export type FormErrors = Partial<Record<keyof WizardForm | 'files' | 'photos' | 
 
 export const INITIAL_FORM: WizardForm = {
   fileType: '',
+  fileKind: '',
+  readWriteTool: '',
   requestedServices: [],
   serviceComments: '',
   make: '',

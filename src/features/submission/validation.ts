@@ -12,6 +12,9 @@ function requireText(errors: FormErrors, key: keyof WizardForm, value: string, m
 
 function validateFileType(form: WizardForm, hasFiles: boolean, errors: FormErrors) {
   if (!form.fileType) errors.fileType = 'Choose ECU or TCU.';
+  if (form.fileType && !form.fileKind) errors.fileKind = 'Choose the file type.';
+  if (form.fileType && !form.readWriteTool.trim()) errors.readWriteTool = 'Tell us which tool you used to read and write the file.';
+  else if (form.readWriteTool.trim().length > 120) errors.readWriteTool = 'Please keep this under 120 characters.';
   if (!hasFiles) errors.files = 'Upload at least one original file.';
 }
 

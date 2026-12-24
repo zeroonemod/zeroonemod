@@ -1,6 +1,6 @@
 import { formatFileSize } from '@/lib/uploadLimits';
 import { selectedChoices } from '@/lib/serviceCatalog';
-import { CUSTOMER_TYPE_OPTIONS, GEARBOX_OPTIONS, type StepProps } from '@/features/submission/types';
+import { CUSTOMER_TYPE_OPTIONS, FILE_KIND_OPTIONS, GEARBOX_OPTIONS, type StepProps } from '@/features/submission/types';
 
 interface ConfirmSummaryProps {
   form: StepProps['form'];
@@ -18,6 +18,8 @@ export function ConfirmSummary({ form, files, photos, guest = false }: ConfirmSu
 
   const rows: [string, string][] = [
     ['Control unit', form.fileType],
+    ['File type', FILE_KIND_OPTIONS.find((option) => option.value === form.fileKind)?.label ?? ''],
+    ['Read/write tool', form.readWriteTool.trim()],
     ['Files', files.map((file) => `${file.name} (${formatFileSize(file.size)})`).join(', ')],
     ...(photos.length ? [['Photos', `${photos.length} hardware photo${photos.length === 1 ? '' : 's'}`] as [string, string]] : []),
     ['Service', serviceLabel],

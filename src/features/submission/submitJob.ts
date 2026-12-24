@@ -2,7 +2,7 @@ import { callFunction } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { JOB_FILES_BUCKET as BUCKET, toStorageFileName } from '@/lib/storagePaths';
 import { selectedChoices } from '@/lib/serviceCatalog';
-import type { WizardForm } from '@/features/submission/types';
+import { FILE_KIND_OPTIONS, type WizardForm } from '@/features/submission/types';
 
 export type AccountStatus = 'signed_in' | 'created' | 'exists' | 'invited' | 'unavailable';
 
@@ -127,5 +127,7 @@ export async function submitJob(form: WizardForm, files: File[], photos: File[],
 function serviceCommentsFor(form: WizardForm): string {
   const labels = selectedChoices(form.fileType, form.requestedServices).map((choice) => choice.label);
   const note = labels.length ? `Services requested: ${labels.join(', ')}.` : '';
-  return [note, form.serviceComments.trim()].filter(Boolean).join('\n').slice(0, 1000);
+  const kind = FILE_KIND_OPTIONS.find((option) => option.value === form.fileKind)?.label;
+  const lines = [note, kind ? `File type: ${kind}` : '', form.readWriteTool.trim() ? `Tool used to read/write: ${form.readWriteTool.trim()}` : ''];
+  return [...lines, form.serviceComments.trim()].filter(Boolean).join('\n').slice(0, 1500);
 }

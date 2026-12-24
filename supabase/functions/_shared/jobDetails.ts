@@ -66,7 +66,7 @@ export function parseJobDetails(body: Record<string, unknown>): JobDetails | nul
   const engine = text(vehicle.engine, 80);
   const year = Number(vehicle.year);
   const vin = typeof vehicle.vin === 'string' ? vehicle.vin.trim().toUpperCase() : '';
-  const comments = optionalText(body.serviceComments, 1000);
+  const comments = optionalText(body.serviceComments, 1500);
   const manufacturer = optionalText(ecu.manufacturer, 80);
   const hardware = optionalText(ecu.hardwareNumber, 80);
   const software = optionalText(ecu.softwareNumber, 80);
